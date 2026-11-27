@@ -114,7 +114,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     function handleAuthExpired() {
-      const currentPath = `${window.location.pathname}${window.location.search}`;
+      const { pathname, search, hash } = window.location;
+      const currentPath = `${pathname}${search}${hash}`;
       const redirectTarget = currentPath.startsWith("/login") ? "/login?expired=1" : `/login?expired=1&redirect=${encodeURIComponent(currentPath)}`;
 
       clearPendingGetMeRequest();

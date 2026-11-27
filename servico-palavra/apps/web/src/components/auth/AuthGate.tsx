@@ -53,7 +53,9 @@ export function AuthGate({ children, requiredRole, unauthorizedRedirect = "/app"
         setAllowed(true);
       } catch {
         if (active) {
-          router.replace(`/login?redirect=${encodeURIComponent(pathname)}`);
+          const { search, hash } = window.location;
+          const returnPath = `${pathname}${search}${hash}`;
+          router.replace(`/login?redirect=${encodeURIComponent(returnPath)}`);
         }
       } finally {
         if (active) {

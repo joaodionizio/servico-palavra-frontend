@@ -26,6 +26,7 @@ const dashboard = {
 type ApiStats = {
   loginCalls: number;
   authMeCalls: number;
+  adminCategoryCalls: number;
   logoutCalls: number;
   forgotPasswordCalls: number;
   resetPasswordCalls: number;
@@ -33,6 +34,8 @@ type ApiStats = {
 
 type MockApiOptions = {
   forgotDelayMs?: number;
+  roles?: string[];
+  expireOnDashboard?: boolean;
 };
 
 async function json(route: Route, body: unknown, status = 200) {
@@ -44,9 +47,12 @@ async function json(route: Route, body: unknown, status = 200) {
 }
 
 async function mockApi(page: Page, authenticated = true, options: MockApiOptions = {}) {
+  const sessionUser = { ...usuario, roles: options.roles ?? usuario.roles };
+  let expireOnDashboard = options.expireOnDashboard ?? false;
   const stats: ApiStats = {
     loginCalls: 0,
     authMeCalls: 0,
+    adminCategoryCalls: 0,
     logoutCalls: 0,
     forgotPasswordCalls: 0,
     resetPasswordCalls: 0
@@ -62,7 +68,8 @@ async function mockApi(page: Page, authenticated = true, options: MockApiOptions
 
     if (path.endsWith("/api/auth/login") && request.method() === "POST") {
       stats.loginCalls += 1;
-      return json(route, { success: true, data: { usuario } });
+      authenticated = true;
+      return json(route, { success: true, data: { usuario: sessionUser } });
     }
 
     if (path.endsWith("/api/auth/password/forgot") && request.method() === "POST") {
@@ -99,12 +106,30 @@ async function mockApi(page: Page, authenticated = true, options: MockApiOptions
     if (path.endsWith("/api/auth/me")) {
       stats.authMeCalls += 1;
       return authenticated
-        ? json(route, { success: true, data: usuario })
+        ? json(route, { success: true, data: sessionUser })
         : json(route, { success: false, message: "Sessão expirada." }, 401);
     }
 
     if (path.endsWith("/api/dashboard/me")) {
-      return json(route, { success: true, data: dashboard });
+      if (expireOnDashboard) {
+        expireOnDashboard = false;
+        authenticated = false;
+      }
+
+      return authenticated
+        ? json(route, { success: true, data: dashboard })
+        : json(route, { success: false, message: "Sessão expirada." }, 401);
+    }
+
+    if (path.endsWith("/api/admin/categorias")) {
+      stats.adminCategoryCalls += 1;
+      return sessionUser.roles.includes("Admin")
+        ? json(route, { success: true, data: [] })
+        : json(route, { success: false, message: "Acesso restrito." }, 403);
+    }
+
+    if (path.endsWith("/api/conteudos/formacao")) {
+      return json(route, { success: true, data: { id: "formacao-1", titulo: "Formação de teste" } });
     }
 
     if (path.endsWith("/api/auth/logout")) {
@@ -118,12 +143,21 @@ async function mockApi(page: Page, authenticated = true, options: MockApiOptions
   return stats;
 }
 
-async function signIn(page: Page) {
-  const stats = await mockApi(page, true);
-  await page.goto("/login");
+async function submitLogin(page: Page) {
   await page.getByPlaceholder("Seu email").fill("teste@example.com");
   await page.getByPlaceholder("Sua senha").fill("senha-teste");
   await page.getByRole("button", { name: "Entrar" }).click();
+}
+
+async function signInTo(page: Page, redirect: string) {
+  await page.goto(`/login?redirect=${encodeURIComponent(redirect)}`);
+  await submitLogin(page);
+}
+
+async function signIn(page: Page) {
+  const stats = await mockApi(page, true);
+  await page.goto("/login");
+  await submitLogin(page);
   await expect(page).toHaveURL(/\/app(?:$|[/?#])/, { timeout: 10_000 });
   await expect(page.getByRole("heading", { name: "Sua jornada de formação" })).toBeVisible();
   return stats;
@@ -135,38 +169,96 @@ test("login usa a resposta do POST sem GET /me redundante", async ({ page }) => 
   expect(stats.authMeCalls).toBe(0);
 });
 
-test("login usa destino interno quando redirect aponta para site externo", async ({ page }) => {
+for (const { label, redirect } of [
+  { label: "redirect vazio", redirect: "" },
+  { label: "URL externa", redirect: "https://example.invalid/formacao" },
+  { label: "URL protocol-relative", redirect: "//example.invalid/formacao" },
+  { label: "esquema não permitido", redirect: "javascript:void(0)" },
+  { label: "barra invertida", redirect: "/app\\dashboard" },
+  { label: "caractere de controle", redirect: "/app/dash\tboard" },
+  { label: "segmento relativo para fora da área protegida", redirect: "/app/../login" },
+  { label: "segmento relativo codificado para fora da área protegida", redirect: "/app/%2e%2e/login" },
+  { label: "separador codificado", redirect: "/app/dash%2Fboard" },
+  { label: "separador invertido codificado", redirect: "/app/dash%5Cboard" },
+  { label: "caractere de controle codificado", redirect: "/app/dash%09board" },
+  { label: "caractere de controle Unicode codificado", redirect: "/app/dash%C2%85board" },
+  { label: "codificação em camadas", redirect: "/app/dash%252Fboard" },
+  { label: "codificação inválida", redirect: "/app/dash%ZZboard" },
+  { label: "prefixo parecido com /app", redirect: "/application/dashboard" },
+  { label: "prefixo parecido com /admin", redirect: "/administracao" }
+]) {
+  test(`login usa /app como fallback para ${label}`, async ({ page }) => {
+    const stats = await mockApi(page);
+    await signInTo(page, redirect);
+
+    await expect(page).toHaveURL("/app");
+    expect(stats.loginCalls).toBe(1);
+  });
+}
+
+test("login usa destino protegido e preserva query e fragmento", async ({ page }) => {
   const stats = await mockApi(page);
-  await page.goto(`/login?redirect=${encodeURIComponent("https://example.org/other")}`);
-  await page.getByPlaceholder("Seu email").fill("teste@example.com");
-  await page.getByPlaceholder("Sua senha").fill("senha-teste");
-  await page.getByRole("button", { name: "Entrar" }).click();
-  await expect(page).toHaveURL("http://127.0.0.1:3000/app");
+  const destination = "/app/dashboard?origem=leitura&filtro=a%2Fb#main-content";
+  await signInTo(page, destination);
+
+  await expect(page).toHaveURL(destination);
+  await expect(page.locator("#main-content")).toBeVisible();
   expect(stats.loginCalls).toBe(1);
 });
 
-test("login usa destino interno quando redirect tem esquema ou barras inseguras", async ({ page }) => {
-  const stats = await mockApi(page);
+test("login usa caminho relativo normalizado dentro da área protegida", async ({ page }) => {
+  await mockApi(page);
+  await signInTo(page, "/app/formacoes/../favoritos");
 
-  for (const redirect of ["javascript:alert(1)", "//example.org", "/app/../login", "/app\\\\example.org"]) {
-    await page.goto(`/login?redirect=${encodeURIComponent(redirect)}`);
-    await page.getByPlaceholder("Seu email").fill("teste@example.com");
-    await page.getByPlaceholder("Sua senha").fill("senha-teste");
-    await page.getByRole("button", { name: "Entrar" }).click();
-    await expect(page).toHaveURL("http://127.0.0.1:3000/app");
-  }
-
-  expect(stats.loginCalls).toBe(4);
+  await expect(page).toHaveURL("/app/favoritos");
+  await expect(page.getByRole("heading", { name: "Favoritos", exact: true })).toBeVisible();
 });
 
-test("login usa destino protegido valido preservando parametros", async ({ page }) => {
+test("login usa rota dinâmica com segmento codificado válido", async ({ page }) => {
+  await mockApi(page);
+  await signInTo(page, "/app/formacoes/form%61cao");
+
+  await expect(page).toHaveURL("/app/formacoes/formacao");
+  await expect(page.getByRole("heading", { name: "Formação de teste", exact: true })).toBeVisible();
+});
+
+test("login usa destino administrativo com permissão de administrador", async ({ page }) => {
+  const stats = await mockApi(page, true, { roles: ["Admin"] });
+  await signInTo(page, "/admin/categorias");
+
+  await expect(page).toHaveURL("/admin/categorias");
+  await expect(page.getByRole("heading", { name: "Categorias", exact: true })).toBeVisible();
+  await expect(page.getByText("Nenhuma categoria encontrada")).toBeVisible();
+  expect(stats.adminCategoryCalls).toBeGreaterThan(0);
+});
+
+test("login usa destino administrativo, mas bloqueia conta comum", async ({ page }) => {
   const stats = await mockApi(page);
-  await page.goto(`/login?redirect=${encodeURIComponent("/app/dashboard?origem=leitura")}`);
-  await page.getByPlaceholder("Seu email").fill("teste@example.com");
-  await page.getByPlaceholder("Sua senha").fill("senha-teste");
-  await page.getByRole("button", { name: "Entrar" }).click();
-  await expect(page).toHaveURL("http://127.0.0.1:3000/app/dashboard?origem=leitura");
-  expect(stats.loginCalls).toBe(1);
+  await signInTo(page, "/app/admin/categorias");
+
+  await expect(page).toHaveURL("/admin/categorias");
+  await expect(page.getByRole("heading", { name: "Área administrativa" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Categorias", exact: true })).toHaveCount(0);
+  expect(stats.adminCategoryCalls).toBe(0);
+
+  await page.getByRole("button", { name: "Voltar" }).click();
+  await expect(page).toHaveURL("/app");
+});
+
+test("login usa destino administrativo legado preservando query e fragmento", async ({ page }) => {
+  await mockApi(page, true, { roles: ["Admin"] });
+  await signInTo(page, "/app/admin/categorias?origem=atalho#main-content");
+
+  await expect(page).toHaveURL("/admin/categorias?origem=atalho#main-content");
+  await expect(page.getByRole("heading", { name: "Categorias", exact: true })).toBeVisible();
+});
+
+test("login usa página inicial do admin preservando query e fragmento", async ({ page }) => {
+  await mockApi(page, true, { roles: ["Admin"] });
+  await signInTo(page, "/admin?origem=atalho#main-content");
+
+  await expect(page).toHaveURL("/admin/conteudos?origem=atalho#main-content");
+  await expect(page.getByRole("heading", { name: "Conteúdos", exact: true })).toBeVisible();
 });
 
 test("logout navega assim que a requisicao real termina", async ({ page }) => {
@@ -298,9 +390,43 @@ test("menu móvel abre e expõe a navegação principal", async ({ page }) => {
 });
 
 test("rota protegida redireciona para login quando a sessão expira", async ({ page }) => {
-  await mockApi(page, false);
-  await page.goto("/app");
-  await expect(page).toHaveURL(/\/login\?/, { timeout: 10_000 });
+  const destination = "/app/favoritos?origem=atalho#main-content";
+  const stats = await mockApi(page, false);
+  await page.goto(destination);
+
+  await expect(page).toHaveURL((url) => url.pathname === "/login" && url.searchParams.get("redirect") === destination);
+  await submitLogin(page);
+
+  await expect(page).toHaveURL(destination);
+  await expect(page.getByRole("heading", { name: "Favoritos", exact: true })).toBeVisible();
+  expect(stats.authMeCalls).toBeGreaterThan(0);
+  expect(stats.loginCalls).toBe(1);
+});
+
+test("rota protegida restaura query e fragmento após 401 dentro do dashboard", async ({ page }) => {
+  const destination = "/app/dashboard?origem=leitura#main-content";
+  const stats = await mockApi(page, true, { expireOnDashboard: true });
+  await page.goto(destination);
+
+  await expect(page).toHaveURL((url) => url.pathname === "/login" && url.searchParams.get("redirect") === destination);
+  await submitLogin(page);
+
+  await expect(page).toHaveURL(destination);
+  await expect(page.locator("#main-content")).toBeVisible();
+  expect(stats.loginCalls).toBe(1);
+});
+
+test("rota protegida preserva o destino quando a checagem da sessão falha", async ({ page }) => {
+  const destination = "/app/favoritos?origem=atalho#main-content";
+  await mockApi(page);
+  await page.route("**/mock-api/api/auth/me", (route) => json(route, { success: false }, 503));
+  await page.goto(destination);
+
+  await expect(page).toHaveURL((url) => url.pathname === "/login" && url.searchParams.get("redirect") === destination);
+  await submitLogin(page);
+
+  await expect(page).toHaveURL(destination);
+  await expect(page.getByRole("heading", { name: "Favoritos", exact: true })).toBeVisible();
 });
 
 for (const viewport of [
