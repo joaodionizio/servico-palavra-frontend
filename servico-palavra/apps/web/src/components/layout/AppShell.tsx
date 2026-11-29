@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "
 import { useAuth } from "@/hooks/useAuth";
 import { useFocusTrap } from "@/hooks/useFocusTrap";
 import { BrandEyebrow } from "@/components/branding/BrandEyebrow";
+import { SessionTransitionTimeoutError } from "@/lib/api";
 
 const items = [
   ["Início", "/app", "⌂"],
@@ -149,9 +150,10 @@ export function AppShell({ children, admin = false }: { children: React.ReactNod
 
     try {
       await signOut();
-    } catch {
-      // Logout failed: keep the current session and allow retry.
-      setLogoutError("Não foi possível encerrar sua sessão. Tente novamente.");
+    } catch (error) {
+      setLogoutError(error instanceof SessionTransitionTimeoutError
+        ? error.message
+        : "Não foi possível encerrar sua sessão. Tente novamente.");
     } finally {
       setSigningOut(false);
     }

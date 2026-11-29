@@ -31,7 +31,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const router = useRouter();
   const [session, setSession] = useState<Session>({ usuario: null, status: "idle" });
   const currentSession = useRef<Session>({ usuario: null, status: "idle" });
-  const lifetime = useRef<symbol | null>(null);
+  const lifetime = useRef<AbortController | null>(null);
   const pendingGetMe = useRef<{ generation: number; request: Promise<Usuario | null> } | null>(null);
 
   const publishSession = useCallback((usuario: Usuario | null, status: AuthStatus) => {
@@ -95,24 +95,24 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return request;
   }, [publishSession]);
 
-  const changeSession = useCallback(<T extends Usuario | null>(operation: (generation: number) => Promise<T>) => {
+  const changeSession = useCallback(async <T extends Usuario | null>(operation: (generation: number) => Promise<T>) => {
     const owner = lifetime.current;
+    if (!owner) throw new SessionChangedError();
 
-    return runSessionTransition(async (generation) => {
-      if (!owner || lifetime.current !== owner) throw new SessionChangedError();
-      try {
+    try {
+      return await runSessionTransition(async (generation) => {
         const usuario = await operation(generation);
         if (lifetime.current !== owner) throw new SessionChangedError();
         pendingGetMe.current = null;
         publishSession(usuario, usuario ? "authenticated" : "signed-out");
         return usuario;
-      } catch (error) {
-        if (lifetime.current === owner && currentSession.current.status === "loading") {
-          publishSession(null, "idle");
-        }
-        throw error;
+      }, owner.signal);
+    } catch (error) {
+      if (lifetime.current === owner && !getSessionTransition() && currentSession.current.status === "loading") {
+        publishSession(null, "idle");
       }
-    });
+      throw error;
+    }
   }, [publishSession]);
 
   const signIn = useCallback((payload: LoginPayload) =>
@@ -142,10 +142,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [publishSession]);
 
   useLayoutEffect(() => {
-    lifetime.current = Symbol();
+    const owner = new AbortController();
+    lifetime.current = owner;
     return () => {
       lifetime.current = null;
       pendingGetMe.current = null;
+      // The signal ends the wait for older headers. Sent auth requests still settle normally.
+      owner.abort();
       if (!getSessionTransition()) invalidateSession();
     };
   }, []);

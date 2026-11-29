@@ -10,6 +10,7 @@ const API_URL =
     : configuredApiUrl ?? "http://localhost:5000";
 const CSRF_ENDPOINT = "/api/auth/csrf";
 const CSRF_HEADER = "X-CSRF-TOKEN";
+const SESSION_COORDINATION_TIMEOUT_MS = 10_000;
 
 export function normalizeApiPath(path: string) {
   const normalizedPath = path.startsWith("/") ? path : `/${path}`;
@@ -74,9 +75,17 @@ export class SessionChangedError extends Error {
   }
 }
 
+export class SessionTransitionTimeoutError extends Error {
+  constructor() {
+    super("O tempo de espera pelas requisições em andamento expirou. Aguarde alguns instantes e tente novamente.");
+    this.name = "SessionTransitionTimeoutError";
+  }
+}
+
 let sessionGeneration = 0;
 let activeTransition: { generation: number; completion: Promise<unknown> } | null = null;
 const pendingResponseHeaders = new Set<Promise<Response>>();
+let onPendingHeadersDrained: (() => void) | undefined;
 let pendingCsrfHeaders: Promise<Response> | null = null;
 let csrfTokenRequest: Promise<string> | null = null;
 
@@ -93,17 +102,49 @@ export function getSessionTransition() {
   return activeTransition?.completion;
 }
 
-export async function runSessionTransition<T>(operation: (generation: number) => Promise<T>): Promise<T> {
+function waitForPendingHeaders(signal: AbortSignal): Promise<void> {
+  if (signal.aborted) return Promise.reject(new SessionChangedError());
+  if (pendingResponseHeaders.size === 0) return Promise.resolve();
+
+  const deadline = performance.now() + SESSION_COORDINATION_TIMEOUT_MS;
+  return new Promise((resolve, reject) => {
+    function finish(error?: Error) {
+      clearTimeout(timer);
+      onPendingHeadersDrained = undefined;
+      signal.removeEventListener("abort", onAbort);
+      if (error) reject(error);
+      else resolve();
+    }
+
+    function onAbort() {
+      finish(new SessionChangedError());
+    }
+
+    const timer = setTimeout(() => finish(new SessionTransitionTimeoutError()), SESSION_COORDINATION_TIMEOUT_MS);
+    onPendingHeadersDrained = () => {
+      finish(performance.now() >= deadline ? new SessionTransitionTimeoutError() : undefined);
+    };
+    signal.addEventListener("abort", onAbort, { once: true });
+  });
+}
+
+export async function runSessionTransition<T>(
+  operation: (generation: number) => Promise<T>,
+  signal: AbortSignal
+): Promise<T> {
   if (activeTransition) {
     throw new Error("Aguarde a operação de sessão em andamento e tente novamente.");
   }
 
   invalidateSession();
   const generation = sessionGeneration;
-  // Even reads can renew the auth cookie. Wait for their headers to reach the
-  // browser before sending a request that replaces or removes that cookie.
-  const completion = Promise.allSettled(pendingResponseHeaders)
-    .then(() => operation(generation))
+  // Even reads can renew the auth cookie. An expired wait leaves those
+  // requests tracked so the next attempt still waits for their headers.
+  const completion = waitForPendingHeaders(signal)
+    .then(() => {
+      if (signal.aborted) throw new SessionChangedError();
+      return operation(generation);
+    })
     .finally(() => {
       invalidateSession();
       activeTransition = null;
@@ -126,6 +167,7 @@ async function fetchWithSessionCookies(url: string, options: RequestInit) {
     return await response;
   } finally {
     pendingResponseHeaders.delete(response);
+    if (pendingResponseHeaders.size === 0) onPendingHeadersDrained?.();
   }
 }
 

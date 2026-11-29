@@ -5,6 +5,8 @@ const probeUrl = "http://127.0.0.1:3103";
 const usuarioA = { id: "a", nome: "Pessoa A", email: "a@example.test", roles: ["Admin"] };
 const usuarioB = { id: "b", nome: "Pessoa B", email: "b@example.test", roles: [] };
 const csrfError = { errors: ["Token CSRF invalido."] };
+const coordinationWait = 10_000;
+const coordinationMessage = /O tempo de espera pelas requisições em andamento expirou.*tente novamente/;
 
 function deferred() {
   let resolve!: () => void;
@@ -13,6 +15,17 @@ function deferred() {
 }
 
 type MockHandler = (route: Route) => Promise<void>;
+
+function holdResponse(reply: MockHandler) {
+  const arrived = deferred();
+  const release = deferred();
+  const handle: MockHandler = async (route) => {
+    arrived.resolve();
+    await release.promise;
+    await reply(route);
+  };
+  return { arrived: arrived.promise, release: release.resolve, handle };
+}
 
 function json(route: Route, data: unknown, { status = 200, pause }: { status?: number; pause?: string } = {}) {
   return route.fulfill({
@@ -70,7 +83,7 @@ async function openProbe(page: Page) {
 }
 
 async function waitForBody(page: Page, label: string) {
-  await page.waitForFunction((name) => window.sessionBodies.has(name), label);
+  await expect.poll(() => page.evaluate((name) => window.sessionBodies.has(name), label)).toBe(true);
 }
 
 async function releaseBody(page: Page, label: string) {
@@ -123,6 +136,21 @@ async function start(page: Page, key: string, operation: Operation, argument?: s
 
 function finish(page: Page, key: string) {
   return page.evaluate((name) => window.sessionWork[name], key);
+}
+
+async function pauseClock(page: Page) {
+  await page.clock.install({ time: 0 });
+  await page.clock.pauseAt(60_000);
+}
+
+function settledResult(page: Page, key: string) {
+  return page.evaluate((name) => Promise.race([window.sessionWork[name], null]), key);
+}
+
+async function expectCoordinationTimeout(page: Page, key: string) {
+  await expect.poll(() => settledResult(page, key)).toMatchObject({
+    ok: false, name: "SessionTransitionTimeoutError", message: coordinationMessage
+  });
 }
 
 function session(page: Page) {
@@ -395,6 +423,181 @@ test.describe("consistência de sessão @session", () => {
   });
 });
 
+test.describe("disponibilidade das transições @session", () => {
+  test("logout libera a interface e só conclui após a leitura pendente terminar", async ({ page }) => {
+    const dashboard = holdResponse((route) => json(route, { data: {} }));
+    let logoutPosts = 0;
+    await page.route("**/mock-api/**", async (route) => {
+      const { pathname } = new URL(route.request().url());
+      if (pathname.endsWith("/dashboard/me")) return dashboard.handle(route);
+      if (pathname.endsWith("/auth/csrf")) return json(route, { data: { token: "csrf" } });
+      if (pathname.endsWith("/auth/login")) return json(route, { data: { usuario: usuarioA } });
+      if (pathname.endsWith("/auth/logout")) logoutPosts += 1;
+      return json(route, { success: true, data: [] });
+    });
+
+    await page.goto("/login");
+    await page.getByPlaceholder("Seu email").fill(usuarioA.email);
+    await page.getByPlaceholder("Sua senha").fill("senha-teste");
+    await page.getByRole("button", { name: "Entrar" }).click();
+    await dashboard.arrived;
+    await expect(page).toHaveURL(/\/app$/);
+    await pauseClock(page);
+
+    const logout = page.getByRole("button", { name: "Sair" });
+    try {
+      // Repeat while the original HTTP request is still waiting for headers.
+      for (const attempt of [1, 2]) {
+        await test.step(`Tentativa ${attempt} com leitura pendente`, async () => {
+          await logout.click();
+          await expect(page.getByRole("button", { name: "Saindo..." })).toBeDisabled();
+          await page.clock.runFor(coordinationWait);
+          await expect(page.getByRole("alert").filter({ hasText: coordinationMessage })).toBeVisible();
+          await expect(logout).toBeEnabled();
+          await expect(page).toHaveURL(/\/app$/);
+          expect(logoutPosts).toBe(0);
+        });
+      }
+
+      const response = page.waitForResponse((result) => result.url().endsWith("/dashboard/me"));
+      dashboard.release();
+      await response;
+      await logout.click();
+      await page.clock.resume();
+      await expect(page).toHaveURL(/\/login$/);
+      expect(logoutPosts).toBe(1);
+    } finally {
+      dashboard.release();
+    }
+  });
+
+  for (const operation of ["login", "register"] as const) {
+    test(`${operation} expira a espera e descarta 401 antigo após nova tentativa`, async ({ page }) => {
+      const read = holdResponse((route) => json(route, {}, { status: 401, pause: "late-401" }));
+      const calls = await mockApi(page, { "GET /read": read.handle });
+      await openProbe(page);
+      await loginAs(page);
+      await pauseClock(page);
+      const endpoint = operation === "login" ? "POST /auth/login" : "POST /auth/register";
+      const initialPosts = operation === "login" ? 1 : 0;
+
+      try {
+        await start(page, "old", "read");
+        await read.arrived;
+        await start(page, "expired", operation, usuarioB.email);
+        await page.clock.runFor(coordinationWait);
+        await expectCoordinationTimeout(page, "expired");
+        await expect(session(page)).toHaveText(usuarioA.nome);
+        expect(calls.filter((call) => call === endpoint)).toHaveLength(initialPosts);
+
+        read.release();
+        await waitForBody(page, "late-401");
+        await start(page, "retry", operation, usuarioB.email);
+        expect(await finish(page, "retry")).toMatchObject({ ok: true });
+        await releaseBody(page, "late-401");
+        expect(await finish(page, "old")).toMatchObject({ ok: false, name: "SessionChangedError" });
+        await expect(session(page)).toHaveText(usuarioB.nome);
+        expect(calls.filter((call) => call === endpoint)).toHaveLength(initialPosts + 1);
+      } finally {
+        read.release();
+      }
+    });
+  }
+
+  test("CSRF atrasado após expirar a espera não reusa o token nem envia a escrita antiga", async ({ page }) => {
+    const oldCsrf = holdResponse((route) => json(route, { data: { token: "old" } }, { pause: "old-csrf" }));
+    let csrfCalls = 0;
+    const tokens: (string | undefined)[] = [];
+    const calls = await mockApi(page, {
+      "GET /auth/csrf": (route) => ++csrfCalls === 1
+        ? oldCsrf.handle(route)
+        : json(route, { data: { token: `fresh-${csrfCalls}` } }),
+      "POST /write-new": (route) => {
+        tokens.push(route.request().headers()["x-csrf-token"]);
+        return json(route, {});
+      }
+    });
+    await openProbe(page);
+    await pauseClock(page);
+    try {
+      await start(page, "old", "write", "write-old");
+      await oldCsrf.arrived;
+      await start(page, "expired", "login", usuarioB.email);
+      await page.clock.runFor(coordinationWait);
+      await expectCoordinationTimeout(page, "expired");
+      expect(calls).not.toContain("POST /auth/login");
+
+      oldCsrf.release();
+      await waitForBody(page, "old-csrf");
+      await loginAs(page, usuarioB);
+      await releaseBody(page, "old-csrf");
+      expect(await finish(page, "old")).toMatchObject({ ok: false, name: "SessionChangedError" });
+      await start(page, "new", "write", "write-new");
+      expect(await finish(page, "new")).toMatchObject({ ok: true });
+      expect(calls).not.toContain("POST /write-old");
+      expect(tokens).toEqual(["fresh-3"]);
+    } finally {
+      oldCsrf.release();
+    }
+  });
+
+  test("remontagem libera o timer e deixa a requisição antiga sob acompanhamento", async ({ page }) => {
+    const read = holdResponse((route) => json(route, {}));
+    const calls = await mockApi(page, { "GET /read": read.handle });
+    await openProbe(page);
+    await loginAs(page);
+    await pauseClock(page);
+    await page.evaluate((delay) => {
+      const schedule = window.setTimeout;
+      const cancel = window.clearTimeout;
+      const pending = new Set<number>();
+      function syncCount() {
+        document.body.dataset.coordinationTimers = String(pending.size);
+      }
+      window.setTimeout = ((callback: TimerHandler, timeout?: number, ...args: unknown[]) => {
+        if (timeout !== delay || typeof callback !== "function") return schedule(callback, timeout, ...args);
+        const timer = schedule(() => {
+          pending.delete(timer);
+          syncCount();
+          callback(...args);
+        }, timeout);
+        pending.add(timer);
+        syncCount();
+        return timer;
+      }) as typeof window.setTimeout;
+      window.clearTimeout = (timer: Parameters<typeof cancel>[0]) => {
+        if (typeof timer === "number" && pending.delete(timer)) syncCount();
+        cancel(timer);
+      };
+    }, coordinationWait);
+
+    try {
+      await start(page, "old", "read");
+      await read.arrived;
+      await start(page, "unmounted", "logout");
+      await expect(page.locator("body")).toHaveAttribute("data-coordination-timers", "1");
+      await page.getByRole("button", { name: "Remontar provider" }).click();
+      await expect.poll(() => settledResult(page, "unmounted")).toMatchObject({
+        ok: false, name: "SessionChangedError"
+      });
+      await expect(page.locator("body")).toHaveAttribute("data-coordination-timers", "0");
+      await expect(session(page)).toHaveText("idle");
+
+      await start(page, "retry", "login", usuarioB.email);
+      await expect(page.locator("body")).toHaveAttribute("data-coordination-timers", "1");
+      expect(calls.filter((call) => call === "POST /auth/login")).toHaveLength(1);
+      read.release();
+      expect(await finish(page, "retry")).toMatchObject({ ok: true });
+      await expect(page.locator("body")).toHaveAttribute("data-coordination-timers", "0");
+      await page.clock.runFor(coordinationWait);
+      await expect(session(page)).toHaveText(usuarioB.nome);
+      expect(calls).not.toContain("POST /auth/logout");
+    } finally {
+      read.release();
+    }
+  });
+});
+
 test("cookies HttpOnly reais pelo proxy respeitam a ordem de perfil, login e logout @session", async ({ page, context }) => {
   const profileArrived = deferred();
   const allowProfileHeaders = deferred();
@@ -465,15 +668,25 @@ test("cookies HttpOnly reais pelo proxy respeitam a ordem de perfil, login e log
       name: "fixture-session", value: "a", httpOnly: true
     }));
     expect(await page.evaluate(() => document.cookie)).not.toContain("fixture-session");
+    await pauseClock(page);
 
     await start(page, "profile", "profile");
     await profileArrived.promise;
+    await start(page, "expired", "login", usuarioB.email);
+    await page.clock.runFor(coordinationWait - 1);
+    expect(await settledResult(page, "expired")).toBeNull();
+    await page.clock.runFor(1);
+    await expectCoordinationTimeout(page, "expired");
+    expect(await context.cookies(probeUrl)).toContainEqual(expect.objectContaining({ name: "fixture-session", value: "a" }));
+
     await start(page, "loginB", "login", usuarioB.email);
+    await page.clock.runFor(coordinationWait - 1);
     expect(await page.evaluate(() => window.sessionRequests.filter((url) => url.endsWith("/auth/login")))).toHaveLength(1);
     allowProfileHeaders.resolve();
     await waitForBody(page, "real-profile");
     expect(await finish(page, "loginB")).toMatchObject({ ok: true });
     expect(await context.cookies(probeUrl)).toContainEqual(expect.objectContaining({ name: "fixture-session", value: "b" }));
+    await page.clock.runFor(1);
 
     await releaseBody(page, "real-profile");
     expect(await finish(page, "profile")).toMatchObject({ ok: false, name: "SessionChangedError" });
@@ -481,6 +694,11 @@ test("cookies HttpOnly reais pelo proxy respeitam a ordem de perfil, login e log
 
     await start(page, "me", "force");
     await meArrived.promise;
+    await start(page, "logout-expired", "logout");
+    await page.clock.runFor(coordinationWait);
+    await expectCoordinationTimeout(page, "logout-expired");
+    expect(await context.cookies(probeUrl)).toContainEqual(expect.objectContaining({ name: "fixture-session", value: "b" }));
+
     await start(page, "logout", "logout");
     expect(await page.evaluate(() => window.sessionRequests.some((url) => url.endsWith("/auth/logout")))).toBe(false);
     allowMeHeaders.resolve();
