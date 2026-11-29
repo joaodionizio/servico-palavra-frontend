@@ -46,6 +46,14 @@ API_BACKEND_URL=https://servico-palavra-api.onrender.com
 ```
 
 `API_BACKEND_URL` e somente server-side e nao deve usar prefixo `NEXT_PUBLIC_`.
+
+### Entrega 1.4.1 — Identidade do cliente no proxy
+
+Em um ambiente Vercel validado, configure `TRUSTED_CLIENT_IDENTITY_SOURCE=vercel` e `TRUSTED_CLIENT_IDENTITY_KEY` no servidor. Use 32 bytes aleatórios codificados como 64 dígitos hexadecimais, exclusivos por ambiente e iguais aos do backend correspondente. A função exige `VERCEL=1` das variáveis de sistema, um único IP no `X-Forwarded-For` entregue pela Vercel e uma `API_BACKEND_URL` HTTPS. Sem a fonte configurada, o proxy opera sem assinatura. O navegador continua usando `/api/backend` e os contratos de sessão, cookies e CSRF.
+
+Habilite primeiro a verificação `optional` no backend, depois a assinatura no frontend. Valide o ambiente e confirme os consumidores diretos de autenticação antes de habilitar `required`. Para reverter, retorne o backend a `optional` antes de desligar a assinatura no frontend. Confira a duração efetiva da função sob cold start, inclusive a configuração de Fluid Compute. [Vercel — Cabeçalhos](https://vercel.com/docs/headers/request-headers) · [Vercel — Duração de funções](https://vercel.com/docs/functions/configuring-functions/duration)
+
+Para o teste integrado local, compile o backend em Release, gere o build deste app com `NEXT_PUBLIC_API_URL=/api/backend` e, a partir de `apps/web`, execute `node tests/integration/trusted-client-identity.mjs <caminho-para-ServicoPalavra.Api.dll>`. O teste usa Chromium, OpenSSL, SQLite e uma cadeia TLS em loopback com credenciais geradas durante a execução.
 Nao configure `NEXT_PUBLIC_API_URL` diretamente com a URL publica do Render em producao; o client ja faz fallback seguro para `/api/backend`, mas manter a variavel explicita ajuda a evitar configuracao divergente.
 
 O proxy fica em `src/app/api/backend/[...path]/route.ts` e encaminha cookies, CSRF e respostas para a API real.
