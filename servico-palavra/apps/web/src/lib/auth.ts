@@ -34,16 +34,16 @@ function normalizeAuthResponse(response: BackendAuthResponse): AuthResponse {
   };
 }
 
-export async function login(payload: LoginPayload, sessionTransition: number) {
+export async function login(payload: LoginPayload, sessionTransition: number, sessionIntent: AbortSignal) {
   const response = await api.post<BackendAuthResponse, LoginPayload>("/api/auth/login", payload, {
-    sessionTransition, skipAuthExpiredHandler: true
+    sessionTransition, sessionIntent, skipAuthExpiredHandler: true
   });
   return normalizeAuthResponse(response);
 }
 
-export async function register(payload: RegisterPayload, sessionTransition: number) {
+export async function register(payload: RegisterPayload, sessionTransition: number, sessionIntent: AbortSignal) {
   const response = await api.post<BackendAuthResponse, RegisterPayload>("/api/auth/register", payload, {
-    sessionTransition, skipAuthExpiredHandler: true
+    sessionTransition, sessionIntent, skipAuthExpiredHandler: true
   });
   return normalizeAuthResponse(response);
 }

@@ -10,7 +10,10 @@ const API_URL =
     : configuredApiUrl ?? "http://localhost:5000";
 const CSRF_ENDPOINT = "/api/auth/csrf";
 const CSRF_HEADER = "X-CSRF-TOKEN";
-const SESSION_COORDINATION_TIMEOUT_MS = 10_000;
+const SIGN_IN_COORDINATION_TIMEOUT_MS = 120_000;
+const LOGOUT_COORDINATION_TIMEOUT_MS = 10_000;
+const CSRF_PREPARATION_TIMEOUT_MS = 120_000;
+const CSRF_RETRY_DELAY_MS = 1_000;
 
 export function normalizeApiPath(path: string) {
   const normalizedPath = path.startsWith("/") ? path : `/${path}`;
@@ -34,10 +37,13 @@ export type AuthExpiredDetail = {
 
 export const AUTH_EXPIRED_EVENT = "servico-palavra:auth-expired";
 
+export type SessionTransitionKind = "login" | "register" | "logout";
+
 export type ApiOptions = RequestInit & {
   skipAuthExpiredHandler?: boolean;
   acceptUnauthorized?: boolean;
   sessionTransition?: number;
+  sessionIntent?: AbortSignal;
 };
 
 type RequestOptions = ApiOptions & {
@@ -82,6 +88,13 @@ export class SessionTransitionTimeoutError extends Error {
   }
 }
 
+class CsrfPreparationTimeoutError extends Error {
+  constructor() {
+    super("Não foi possível estabelecer a conexão no tempo esperado. Tente novamente.");
+    this.name = "CsrfPreparationTimeoutError";
+  }
+}
+
 let sessionGeneration = 0;
 let activeTransition: { generation: number; completion: Promise<unknown> } | null = null;
 const pendingResponseHeaders = new Set<Promise<Response>>();
@@ -102,11 +115,11 @@ export function getSessionTransition() {
   return activeTransition?.completion;
 }
 
-function waitForPendingHeaders(signal: AbortSignal): Promise<void> {
+function waitForPendingHeaders(signal: AbortSignal, timeoutMs: number): Promise<void> {
   if (signal.aborted) return Promise.reject(new SessionChangedError());
   if (pendingResponseHeaders.size === 0) return Promise.resolve();
 
-  const deadline = performance.now() + SESSION_COORDINATION_TIMEOUT_MS;
+  const deadline = performance.now() + timeoutMs;
   return new Promise((resolve, reject) => {
     function finish(error?: Error) {
       clearTimeout(timer);
@@ -120,7 +133,7 @@ function waitForPendingHeaders(signal: AbortSignal): Promise<void> {
       finish(new SessionChangedError());
     }
 
-    const timer = setTimeout(() => finish(new SessionTransitionTimeoutError()), SESSION_COORDINATION_TIMEOUT_MS);
+    const timer = setTimeout(() => finish(new SessionTransitionTimeoutError()), timeoutMs);
     onPendingHeadersDrained = () => {
       finish(performance.now() >= deadline ? new SessionTransitionTimeoutError() : undefined);
     };
@@ -129,9 +142,11 @@ function waitForPendingHeaders(signal: AbortSignal): Promise<void> {
 }
 
 export async function runSessionTransition<T>(
+  kind: SessionTransitionKind,
   operation: (generation: number) => Promise<T>,
   signal: AbortSignal
 ): Promise<T> {
+  if (signal.aborted) throw new SessionChangedError();
   if (activeTransition) {
     throw new Error("Aguarde a operação de sessão em andamento e tente novamente.");
   }
@@ -140,7 +155,8 @@ export async function runSessionTransition<T>(
   const generation = sessionGeneration;
   // Even reads can renew the auth cookie. An expired wait leaves those
   // requests tracked so the next attempt still waits for their headers.
-  const completion = waitForPendingHeaders(signal)
+  const timeoutMs = kind === "logout" ? LOGOUT_COORDINATION_TIMEOUT_MS : SIGN_IN_COORDINATION_TIMEOUT_MS;
+  const completion = waitForPendingHeaders(signal, timeoutMs)
     .then(() => {
       if (signal.aborted) throw new SessionChangedError();
       return operation(generation);
@@ -260,6 +276,73 @@ function getCsrfToken(generation: number, transition?: number) {
   return request;
 }
 
+function isRecoverableCsrfError(error: unknown) {
+  return error instanceof TypeError || error instanceof SyntaxError ||
+    (error instanceof ApiError && [502, 503, 504].includes(error.status));
+}
+
+async function prepareAuthCsrf(generation: number, transition: number | undefined, intent: AbortSignal) {
+  const deadline = performance.now() + CSRF_PREPARATION_TIMEOUT_MS;
+  const timeoutError = new CsrfPreparationTimeoutError();
+  let timeout: ReturnType<typeof setTimeout> | undefined;
+  let retryTimer: ReturnType<typeof setTimeout> | undefined;
+  let rejectPreparation: (error: Error) => void;
+
+  function onAbort() {
+    rejectPreparation(new SessionChangedError());
+  }
+
+  function assertPreparing() {
+    if (intent.aborted) throw new SessionChangedError();
+    if (performance.now() >= deadline) throw timeoutError;
+    assertCurrentSession(generation, transition);
+  }
+
+  assertPreparing();
+  const interrupted = new Promise<never>((_, reject) => {
+    rejectPreparation = reject;
+    timeout = setTimeout(() => reject(timeoutError), CSRF_PREPARATION_TIMEOUT_MS);
+    intent.addEventListener("abort", onAbort, { once: true });
+  });
+
+  async function readToken() {
+    const tokenRequest = getCsrfToken(generation, transition);
+    try {
+      return { tokenRequest, token: await tokenRequest };
+    } catch (error) {
+      assertPreparing();
+      if (!isRecoverableCsrfError(error)) throw error;
+
+      // Only retry after the earlier GET has settled. Its headers can carry
+      // cookies, just like any other credentialed response.
+      const delay = new Promise<void>((resolve) => {
+        retryTimer = setTimeout(resolve, CSRF_RETRY_DELAY_MS);
+      });
+      await Promise.race([delay, interrupted]);
+      assertPreparing();
+      const retry = getCsrfToken(generation, transition);
+      return { tokenRequest: retry, token: await retry };
+    }
+  }
+
+  try {
+    // Cancel the intent only. A sent GET stays tracked until its headers
+    // settle, even if this form has gone away or used up its preparation time.
+    const csrf = await Promise.race([readToken(), interrupted]);
+    assertPreparing();
+    return csrf;
+  } catch (error) {
+    if (isRecoverableCsrfError(error)) {
+      throw new Error("Não foi possível estabelecer a conexão. Tente novamente.", { cause: error });
+    }
+    throw error;
+  } finally {
+    clearTimeout(timeout);
+    clearTimeout(retryTimer);
+    intent.removeEventListener("abort", onAbort);
+  }
+}
+
 async function request<T>(path: string, options: RequestOptions = {}, generation = sessionGeneration): Promise<T> {
   const {
     responseType = "json",
@@ -267,6 +350,7 @@ async function request<T>(path: string, options: RequestOptions = {}, generation
     skipAuthExpiredHandler = false,
     acceptUnauthorized = false,
     sessionTransition,
+    sessionIntent,
     ...requestOptions
   } = options;
   assertCurrentSession(generation, sessionTransition);
@@ -276,12 +360,22 @@ async function request<T>(path: string, options: RequestOptions = {}, generation
     headers.set("Content-Type", "application/json");
   }
 
-  const tokenRequest = isWriteMethod(requestOptions.method) ? getCsrfToken(generation, sessionTransition) : null;
-  if (tokenRequest) {
-    headers.set(CSRF_HEADER, await tokenRequest);
+  let tokenRequest: Promise<string> | undefined;
+  if (isWriteMethod(requestOptions.method)) {
+    if (sessionIntent) {
+      const csrf = await prepareAuthCsrf(generation, sessionTransition, sessionIntent);
+      tokenRequest = csrf.tokenRequest;
+      headers.set(CSRF_HEADER, csrf.token);
+    } else {
+      tokenRequest = getCsrfToken(generation, sessionTransition);
+      headers.set(CSRF_HEADER, await tokenRequest);
+    }
   }
+  if (sessionIntent?.aborted) throw new SessionChangedError();
   assertCurrentSession(generation, sessionTransition);
 
+  // The form signal applies up to dispatch. Once sent, observe the response
+  // and its cookies even if the form is no longer mounted.
   const response = await fetchWithSessionCookies(getApiUrl(path), { ...requestOptions, headers });
   if (response.status === 401 && acceptUnauthorized) {
     assertCurrentSession(generation, sessionTransition);

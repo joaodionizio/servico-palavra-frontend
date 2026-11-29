@@ -5,7 +5,8 @@ const probeUrl = "http://127.0.0.1:3103";
 const usuarioA = { id: "a", nome: "Pessoa A", email: "a@example.test", roles: ["Admin"] };
 const usuarioB = { id: "b", nome: "Pessoa B", email: "b@example.test", roles: [] };
 const csrfError = { errors: ["Token CSRF invalido."] };
-const coordinationWait = 10_000;
+const logoutCoordinationWait = 10_000;
+const openingCoordinationWait = 120_000;
 const coordinationMessage = /O tempo de espera pelas requisições em andamento expirou.*tente novamente/;
 
 function deferred() {
@@ -451,7 +452,7 @@ test.describe("disponibilidade das transições @session", () => {
         await test.step(`Tentativa ${attempt} com leitura pendente`, async () => {
           await logout.click();
           await expect(page.getByRole("button", { name: "Saindo..." })).toBeDisabled();
-          await page.clock.runFor(coordinationWait);
+          await page.clock.runFor(logoutCoordinationWait);
           await expect(page.getByRole("alert").filter({ hasText: coordinationMessage })).toBeVisible();
           await expect(logout).toBeEnabled();
           await expect(page).toHaveURL(/\/app$/);
@@ -485,7 +486,7 @@ test.describe("disponibilidade das transições @session", () => {
         await start(page, "old", "read");
         await read.arrived;
         await start(page, "expired", operation, usuarioB.email);
-        await page.clock.runFor(coordinationWait);
+        await page.clock.runFor(openingCoordinationWait);
         await expectCoordinationTimeout(page, "expired");
         await expect(session(page)).toHaveText(usuarioA.nome);
         expect(calls.filter((call) => call === endpoint)).toHaveLength(initialPosts);
@@ -523,7 +524,7 @@ test.describe("disponibilidade das transições @session", () => {
       await start(page, "old", "write", "write-old");
       await oldCsrf.arrived;
       await start(page, "expired", "login", usuarioB.email);
-      await page.clock.runFor(coordinationWait);
+      await page.clock.runFor(openingCoordinationWait);
       await expectCoordinationTimeout(page, "expired");
       expect(calls).not.toContain("POST /auth/login");
 
@@ -547,7 +548,7 @@ test.describe("disponibilidade das transições @session", () => {
     await openProbe(page);
     await loginAs(page);
     await pauseClock(page);
-    await page.evaluate((delay) => {
+    await page.evaluate((delays) => {
       const schedule = window.setTimeout;
       const cancel = window.clearTimeout;
       const pending = new Set<number>();
@@ -555,7 +556,9 @@ test.describe("disponibilidade das transições @session", () => {
         document.body.dataset.coordinationTimers = String(pending.size);
       }
       window.setTimeout = ((callback: TimerHandler, timeout?: number, ...args: unknown[]) => {
-        if (timeout !== delay || typeof callback !== "function") return schedule(callback, timeout, ...args);
+        if (timeout === undefined || !delays.includes(timeout) || typeof callback !== "function") {
+          return schedule(callback, timeout, ...args);
+        }
         const timer = schedule(() => {
           pending.delete(timer);
           syncCount();
@@ -569,7 +572,7 @@ test.describe("disponibilidade das transições @session", () => {
         if (typeof timer === "number" && pending.delete(timer)) syncCount();
         cancel(timer);
       };
-    }, coordinationWait);
+    }, [logoutCoordinationWait, openingCoordinationWait]);
 
     try {
       await start(page, "old", "read");
@@ -589,12 +592,300 @@ test.describe("disponibilidade das transições @session", () => {
       read.release();
       expect(await finish(page, "retry")).toMatchObject({ ok: true });
       await expect(page.locator("body")).toHaveAttribute("data-coordination-timers", "0");
-      await page.clock.runFor(coordinationWait);
+      await page.clock.runFor(openingCoordinationWait);
       await expect(session(page)).toHaveText(usuarioB.nome);
       expect(calls).not.toContain("POST /auth/logout");
     } finally {
       read.release();
     }
+  });
+});
+
+async function mockAuthForms(page: Page, handlers: Record<string, MockHandler> = {}) {
+  const calls: string[] = [];
+  await page.route("**/mock-api/**", async (route) => {
+    const request = route.request();
+    const path = new URL(request.url()).pathname.replace("/mock-api/api", "");
+    const key = request.method() + " " + path;
+    calls.push(key);
+    if (handlers[key]) return handlers[key](route);
+    if (path === "/auth/csrf") return json(route, { data: { token: "fresh" } });
+    if (path === "/auth/login" || path === "/auth/register") return json(route, { data: { usuario: usuarioB } });
+    return json(route, { data: [] });
+  });
+  return calls;
+}
+
+async function fillAuthForm(page: Page, form: "login" | "register") {
+  const registering = form === "register";
+  await page.getByPlaceholder(registering ? "Crie uma senha" : "Sua senha").fill("Senha!1234");
+  await page.getByPlaceholder("Seu email").fill(usuarioB.email);
+  if (registering) {
+    await page.getByPlaceholder("Seu nome").fill(usuarioB.nome);
+    await page.getByPlaceholder("Confirme sua senha").fill("Senha!1234");
+  }
+  return page.getByRole("button", { name: registering ? "Criar conta" : "Entrar", exact: true });
+}
+
+async function observeCsrfRetry(page: Page) {
+  await page.evaluate(() => {
+    const schedule = window.setTimeout;
+    window.setTimeout = ((callback: TimerHandler, timeout?: number, ...args: unknown[]) => {
+      if (timeout === 1_000) document.body.dataset.retryScheduled = "true";
+      return schedule(callback, timeout, ...args);
+    }) as typeof window.setTimeout;
+  });
+}
+
+test.describe("espera pela conexão de autenticação @session", () => {
+  for (const delay of [15_000, 60_000, 90_000, 119_999]) {
+    test("primeiro login continua com GET /me anterior liberado em " + delay + " ms", async ({ page }) => {
+      const me = holdResponse((route) => json(route, { data: usuarioA }));
+      const calls = await mockApi(page, { "GET /auth/me": me.handle });
+      await openProbe(page);
+      await pauseClock(page);
+
+      try {
+        await start(page, "old", "refresh");
+        await me.arrived;
+        await start(page, "first", "login", usuarioB.email);
+        await page.clock.runFor(delay);
+        expect(await settledResult(page, "first")).toBeNull();
+        expect(calls).toEqual(["GET /auth/me"]);
+
+        me.release();
+        expect(await finish(page, "first")).toMatchObject({ ok: true, value: { id: usuarioB.id } });
+        expect(await finish(page, "old")).toMatchObject({ ok: true, value: null });
+        await expect(session(page)).toHaveText(usuarioB.nome);
+        expect(calls).toEqual(["GET /auth/me", "GET /auth/csrf", "POST /auth/login"]);
+      } finally {
+        me.release();
+      }
+    });
+  }
+
+  test("GET /me aos 120 s perde a corrida para o prazo mesmo com callback do timer atrasado", async ({ page }) => {
+    const me = holdResponse((route) => json(route, {}, { status: 401 }));
+    const calls = await mockApi(page, { "GET /auth/me": me.handle });
+    await openProbe(page);
+    await pauseClock(page);
+    await page.evaluate((deadline) => {
+      const schedule = window.setTimeout;
+      window.setTimeout = ((callback: TimerHandler, timeout?: number, ...args: unknown[]) =>
+        schedule(callback, timeout === deadline ? deadline + 1 : timeout, ...args)) as typeof window.setTimeout;
+    }, openingCoordinationWait);
+
+    try {
+      await start(page, "old", "refresh");
+      await me.arrived;
+      await start(page, "first", "login", usuarioB.email);
+      await page.clock.runFor(openingCoordinationWait);
+      expect(await settledResult(page, "first")).toBeNull();
+
+      me.release();
+      await expectCoordinationTimeout(page, "first");
+      expect(await finish(page, "old")).toMatchObject({ ok: true, value: null });
+      expect(calls).toEqual(["GET /auth/me"]);
+      await loginAs(page, usuarioB);
+      expect(calls).toEqual(["GET /auth/me", "GET /auth/csrf", "POST /auth/login"]);
+    } finally {
+      me.release();
+    }
+  });
+
+  test("um clique em Entrar aguarda o CSRF anterior à transição e descarta a escrita antiga", async ({ page }) => {
+    const csrf = holdResponse((route) => json(route, { data: { token: "old" } }));
+    let csrfCalls = 0;
+    const calls = await mockAuthForms(page, {
+      "GET /auth/csrf": (route) => ++csrfCalls === 1 ? csrf.handle(route) : json(route, { data: { token: "fresh" } }),
+      "POST /auth/login": (route) => {
+        expect(route.request().headers()["x-csrf-token"]).toBe("fresh");
+        return json(route, { data: { usuario: usuarioB } });
+      }
+    });
+    await page.goto("/esqueci-senha");
+    await pauseClock(page);
+    await page.getByRole("textbox", { name: "E-mail" }).fill(usuarioB.email);
+    await page.getByRole("button", { name: "Enviar link de recuperação" }).click();
+    await csrf.arrived;
+
+    try {
+      await page.getByRole("link", { name: "Voltar para entrar" }).click();
+      await expect(page).toHaveURL(/\/login$/);
+      const enter = await fillAuthForm(page, "login");
+      await enter.click();
+      await expect(page.getByRole("button", { name: "Entrando..." })).toBeDisabled();
+      await page.clock.runFor(90_000);
+      await expect(page.locator("form").getByRole("status")).toHaveText("A conexão está demorando mais que o habitual.");
+      expect(calls).toEqual(["GET /auth/csrf"]);
+
+      csrf.release();
+      await expect(page).toHaveURL(/\/app$/);
+      expect(calls.filter((call) => call.startsWith("POST "))).toEqual(["POST /auth/login"]);
+    } finally {
+      csrf.release();
+    }
+  });
+
+  for (const form of ["login", "register"] as const) {
+    test(form + " comunica progresso com CSRF demorado e bloqueia ações duplicadas", async ({ page }) => {
+      const csrf = holdResponse((route) => json(route, { data: { token: "fresh" } }));
+      const calls = await mockAuthForms(page, { "GET /auth/csrf": csrf.handle });
+      await page.setViewportSize({ width: 320, height: 740 });
+      await page.emulateMedia({ colorScheme: "dark", reducedMotion: "reduce" });
+      await page.goto(form === "login" ? "/login" : "/cadastro");
+      const submit = await fillAuthForm(page, form);
+      await pauseClock(page);
+      await submit.click();
+      await csrf.arrived;
+
+      try {
+        const status = page.locator("form").getByRole("status");
+        const busyLabel = form === "login" ? "Entrando..." : "Criando conta...";
+        const busy = page.getByRole("button", { name: busyLabel, exact: true });
+        await expect(status).toHaveText(busyLabel);
+        await expect(busy).toBeDisabled();
+        await expect(busy).toHaveAttribute("aria-busy", "true");
+        await busy.evaluate((button: HTMLButtonElement) => button.form?.requestSubmit());
+
+        await page.clock.runFor(4_999);
+        await expect(status).toHaveText(busyLabel);
+        await page.clock.runFor(1);
+        await expect(status).toHaveText("Estamos conectando ao servidor.");
+        await page.clock.runFor(24_999);
+        await expect(status).toHaveText("Estamos conectando ao servidor.");
+        await page.clock.runFor(1);
+        await expect(status).toHaveText("A conexão está demorando mais que o habitual.");
+        expect(await status.evaluate((node) => node.scrollWidth <= node.clientWidth)).toBe(true);
+        await page.clock.runFor(60_000);
+        expect(calls).toEqual(["GET /auth/csrf"]);
+
+        csrf.release();
+        await expect(page).toHaveURL(/\/app$/);
+        expect(calls.filter((call) => call.startsWith("POST "))).toEqual(["POST /auth/" + form]);
+      } finally {
+        csrf.release();
+      }
+    });
+
+    test(form + " descarta a intenção desmontada antes do POST e aguarda o cookie do CSRF anterior", async ({ page }) => {
+      const oldCsrf = holdResponse((route) => json(route, { data: { token: "old" } }));
+      let csrfCalls = 0;
+      const nextForm = form === "login" ? "register" : "login";
+      const calls = await mockAuthForms(page, {
+        "GET /auth/csrf": (route) => ++csrfCalls === 1 ? oldCsrf.handle(route) : json(route, { data: { token: "fresh" } }),
+        ["POST /auth/" + nextForm]: (route) => {
+          expect(route.request().headers()["x-csrf-token"]).toBe("fresh");
+          return json(route, { data: { usuario: usuarioB } });
+        }
+      });
+      await page.goto(form === "login" ? "/login" : "/cadastro");
+      await pauseClock(page);
+      await (await fillAuthForm(page, form)).click();
+      await oldCsrf.arrived;
+
+      try {
+        await page.getByRole("link", { name: form === "login" ? "Criar conta" : "Entrar", exact: true }).click();
+        await expect(page).toHaveURL(nextForm === "login" ? /\/login$/ : /\/cadastro$/);
+        const submit = await fillAuthForm(page, nextForm);
+        await submit.click();
+        await expect(page.getByRole("button", {
+          name: nextForm === "login" ? "Entrando..." : "Criando conta...", exact: true
+        })).toBeDisabled();
+        await page.clock.runFor(15_000);
+        await expect(page.locator("form").getByRole("status")).toHaveText("Estamos conectando ao servidor.");
+        expect(calls).toEqual(["GET /auth/csrf"]);
+
+        oldCsrf.release();
+        await expect(page).toHaveURL(/\/app$/);
+        expect(calls.filter((call) => call.startsWith("POST "))).toEqual(["POST /auth/" + nextForm]);
+        expect(csrfCalls).toBe(2);
+      } finally {
+        oldCsrf.release();
+      }
+    });
+  }
+
+  for (const failure of ["transporte", "503", "HTML", "503 persistente"] as const) {
+    test("recuperação limitada de CSRF antes do POST com " + failure, async ({ page }) => {
+      let csrfCalls = 0;
+      const calls = await mockAuthForms(page, {
+        "GET /auth/csrf": (route) => {
+          csrfCalls += 1;
+          if (failure === "503 persistente") return json(route, {}, { status: 503 });
+          if (csrfCalls > 1) return json(route, { data: { token: "fresh" } });
+          if (failure === "transporte") return route.abort("connectionreset");
+          if (failure === "HTML") return route.fulfill({ contentType: "text/html", body: "<p>Aguarde</p>" });
+          return json(route, {}, { status: 503 });
+        }
+      });
+      await page.goto("/login");
+      const submit = await fillAuthForm(page, "login");
+      await pauseClock(page);
+      await observeCsrfRetry(page);
+      await submit.click();
+      await expect(page.locator("body")).toHaveAttribute("data-retry-scheduled", "true");
+      await page.clock.runFor(999);
+      expect(calls).toEqual(["GET /auth/csrf"]);
+      await page.clock.runFor(1);
+
+      if (failure === "503 persistente") {
+        await expect(page.getByRole("alert").filter({ hasText: "Não foi possível estabelecer a conexão." })).toBeVisible();
+        await expect(submit).toBeEnabled();
+        await page.clock.runFor(120_000);
+        expect(calls).toEqual(["GET /auth/csrf", "GET /auth/csrf"]);
+      } else {
+        await expect(page).toHaveURL(/\/app$/);
+        expect(calls.slice(0, 3)).toEqual(["GET /auth/csrf", "GET /auth/csrf", "POST /auth/login"]);
+        expect(calls.filter((call) => call.startsWith("POST "))).toEqual(["POST /auth/login"]);
+      }
+    });
+  }
+
+  test("CSRF que expira libera o formulário e nunca envia o POST da tentativa vencida", async ({ page }) => {
+    const csrf = holdResponse((route) => json(route, { data: { token: "expired" } }));
+    let csrfCalls = 0;
+    const calls = await mockAuthForms(page, {
+      "GET /auth/csrf": (route) => ++csrfCalls === 1 ? csrf.handle(route) : json(route, { data: { token: "fresh" } })
+    });
+    await page.goto("/login");
+    const submit = await fillAuthForm(page, "login");
+    await pauseClock(page);
+    await submit.click();
+    await csrf.arrived;
+
+    try {
+      await page.clock.runFor(120_000);
+      await expect(page.getByRole("alert").filter({ hasText: "Não foi possível estabelecer a conexão no tempo esperado" })).toBeVisible();
+      await expect(submit).toBeEnabled();
+      await expect(page.locator("form").getByRole("status")).toBeEmpty();
+      expect(calls).toEqual(["GET /auth/csrf"]);
+
+      const response = page.waitForResponse((result) => result.url().endsWith("/auth/csrf"));
+      csrf.release();
+      await (await response).finished();
+      await page.clock.runFor(1_000);
+      expect(calls).toEqual(["GET /auth/csrf"]);
+
+      await submit.click();
+      await expect(page).toHaveURL(/\/app$/);
+      expect(calls.slice(0, 3)).toEqual(["GET /auth/csrf", "GET /auth/csrf", "POST /auth/login"]);
+      expect(calls.filter((call) => call.startsWith("POST "))).toEqual(["POST /auth/login"]);
+    } finally {
+      csrf.release();
+    }
+  });
+
+  test("falha de transporte depois do POST libera o login sem repetir a escrita", async ({ page }) => {
+    const calls = await mockAuthForms(page, { "POST /auth/login": (route) => route.abort("connectionreset") });
+    await page.goto("/login");
+    const submit = await fillAuthForm(page, "login");
+    await pauseClock(page);
+    await submit.click();
+    await expect(page.getByRole("alert").filter({ hasText: "Não foi possível confirmar a resposta do servidor." })).toBeVisible();
+    await expect(submit).toBeEnabled();
+    await page.clock.runFor(120_000);
+    expect(calls).toEqual(["GET /auth/csrf", "POST /auth/login"]);
   });
 });
 
@@ -604,6 +895,7 @@ test("cookies HttpOnly reais pelo proxy respeitam a ordem de perfil, login e log
   const meArrived = deferred();
   const allowMeHeaders = deferred();
   const observed: string[] = [];
+  const csrfCookies: (string | undefined)[] = [];
 
   const server = createServer(async (request, response) => {
     const sid = request.headers.cookie?.match(/(?:^|; )fixture-session=([^;]+)/)?.[1];
@@ -623,6 +915,12 @@ test("cookies HttpOnly reais pelo proxy respeitam a ordem de perfil, login e log
 
     switch (`${request.method} ${request.url}`) {
       case "GET /api/auth/csrf":
+        csrfCookies.push(request.headers.cookie);
+        if (csrfCookies.length === 1) {
+          response.statusCode = 503;
+          reply({}, "fixture-csrf=warming; HttpOnly; Path=/; SameSite=Lax");
+          break;
+        }
         reply({ data: { token: "csrf-local" } }, "fixture-csrf=local; HttpOnly; Path=/; SameSite=Lax");
         break;
       case "POST /api/auth/login": {
@@ -663,24 +961,32 @@ test("cookies HttpOnly reais pelo proxy respeitam a ordem de perfil, login e log
   });
   try {
     await openProbe(page);
-    await loginAs(page);
+    await pauseClock(page);
+    await observeCsrfRetry(page);
+    await start(page, "login", "login");
+    await expect(page.locator("body")).toHaveAttribute("data-retry-scheduled", "true");
+    expect(await context.cookies(probeUrl)).toContainEqual(expect.objectContaining({
+      name: "fixture-csrf", value: "warming", httpOnly: true
+    }));
+    await page.clock.runFor(1_000);
+    expect(await finish(page, "login")).toMatchObject({ ok: true });
+    expect(csrfCookies).toEqual([undefined, "fixture-csrf=warming"]);
     expect(await context.cookies(probeUrl)).toContainEqual(expect.objectContaining({
       name: "fixture-session", value: "a", httpOnly: true
     }));
     expect(await page.evaluate(() => document.cookie)).not.toContain("fixture-session");
-    await pauseClock(page);
 
     await start(page, "profile", "profile");
     await profileArrived.promise;
     await start(page, "expired", "login", usuarioB.email);
-    await page.clock.runFor(coordinationWait - 1);
+    await page.clock.runFor(openingCoordinationWait - 1);
     expect(await settledResult(page, "expired")).toBeNull();
     await page.clock.runFor(1);
     await expectCoordinationTimeout(page, "expired");
     expect(await context.cookies(probeUrl)).toContainEqual(expect.objectContaining({ name: "fixture-session", value: "a" }));
 
     await start(page, "loginB", "login", usuarioB.email);
-    await page.clock.runFor(coordinationWait - 1);
+    await page.clock.runFor(openingCoordinationWait - 1);
     expect(await page.evaluate(() => window.sessionRequests.filter((url) => url.endsWith("/auth/login")))).toHaveLength(1);
     allowProfileHeaders.resolve();
     await waitForBody(page, "real-profile");
@@ -695,7 +1001,7 @@ test("cookies HttpOnly reais pelo proxy respeitam a ordem de perfil, login e log
     await start(page, "me", "force");
     await meArrived.promise;
     await start(page, "logout-expired", "logout");
-    await page.clock.runFor(coordinationWait);
+    await page.clock.runFor(logoutCoordinationWait);
     await expectCoordinationTimeout(page, "logout-expired");
     expect(await context.cookies(probeUrl)).toContainEqual(expect.objectContaining({ name: "fixture-session", value: "b" }));
 

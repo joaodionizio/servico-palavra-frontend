@@ -5,7 +5,7 @@ import { createContext, useCallback, useContext, useLayoutEffect, useMemo, useRe
 import { getMe, login, logout, register, updateMe } from "@/lib/auth";
 import {
   ApiError, AUTH_EXPIRED_EVENT, expireSession, getSessionGeneration, getSessionTransition,
-  invalidateSession, runSessionTransition, SessionChangedError
+  invalidateSession, runSessionTransition, SessionChangedError, type SessionTransitionKind
 } from "@/lib/api";
 import type { LoginPayload, RegisterPayload, UpdateProfilePayload, Usuario } from "@/types/auth";
 
@@ -19,8 +19,8 @@ type Session = {
 type AuthContextValue = Session & {
   loading: boolean;
   refreshUsuario: (options?: { force?: boolean }) => Promise<Usuario | null>;
-  signIn: (payload: LoginPayload) => Promise<Usuario>;
-  signUp: (payload: RegisterPayload) => Promise<Usuario>;
+  signIn: (payload: LoginPayload, intent?: AbortSignal) => Promise<Usuario>;
+  signUp: (payload: RegisterPayload, intent?: AbortSignal) => Promise<Usuario>;
   updateProfile: (payload: UpdateProfilePayload) => Promise<Usuario>;
   signOut: () => Promise<void>;
 };
@@ -95,34 +95,49 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return request;
   }, [publishSession]);
 
-  const changeSession = useCallback(async <T extends Usuario | null>(operation: (generation: number) => Promise<T>) => {
+  const changeSession = useCallback(async <T extends Usuario | null>(
+    kind: SessionTransitionKind,
+    operation: (generation: number, signal: AbortSignal) => Promise<T>,
+    intent?: AbortSignal
+  ) => {
     const owner = lifetime.current;
-    if (!owner) throw new SessionChangedError();
+    if (!owner || intent?.aborted) throw new SessionChangedError();
 
+    const controller = new AbortController();
+    function cancel() {
+      controller.abort();
+    }
+    const listenerOptions = { once: true, signal: controller.signal };
+    owner.signal.addEventListener("abort", cancel, listenerOptions);
+    intent?.addEventListener("abort", cancel, listenerOptions);
     try {
-      return await runSessionTransition(async (generation) => {
-        const usuario = await operation(generation);
+      return await runSessionTransition(kind, async (generation) => {
+        const usuario = await operation(generation, controller.signal);
         if (lifetime.current !== owner) throw new SessionChangedError();
         pendingGetMe.current = null;
         publishSession(usuario, usuario ? "authenticated" : "signed-out");
         return usuario;
-      }, owner.signal);
+      }, controller.signal);
     } catch (error) {
       if (lifetime.current === owner && !getSessionTransition() && currentSession.current.status === "loading") {
         publishSession(null, "idle");
       }
       throw error;
+    } finally {
+      controller.abort();
     }
   }, [publishSession]);
 
-  const signIn = useCallback((payload: LoginPayload) =>
-    changeSession(async (generation) => (await login(payload, generation)).usuario), [changeSession]);
+  const signIn = useCallback((payload: LoginPayload, intent?: AbortSignal) =>
+    changeSession("login", async (generation, signal) => (await login(payload, generation, signal)).usuario, intent),
+  [changeSession]);
 
-  const signUp = useCallback((payload: RegisterPayload) =>
-    changeSession(async (generation) => (await register(payload, generation)).usuario), [changeSession]);
+  const signUp = useCallback((payload: RegisterPayload, intent?: AbortSignal) =>
+    changeSession("register", async (generation, signal) => (await register(payload, generation, signal)).usuario, intent),
+  [changeSession]);
 
   const signOut = useCallback(async () => {
-    await changeSession(async (generation) => {
+    await changeSession("logout", async (generation) => {
       await logout(generation);
       return null;
     });
@@ -147,7 +162,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return () => {
       lifetime.current = null;
       pendingGetMe.current = null;
-      // The signal ends the wait for older headers. Sent auth requests still settle normally.
+      // End pre-dispatch waits. Sent auth requests still settle normally.
       owner.abort();
       if (!getSessionTransition()) invalidateSession();
     };

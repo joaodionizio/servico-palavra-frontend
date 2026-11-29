@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { FormEvent, useEffect, useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
+import { getAuthTransportErrorMessage, useAuthSubmission } from "@/hooks/useAuthSubmission";
 
 export function LoginForm() {
   const router = useRouter();
@@ -11,7 +12,7 @@ export function LoginForm() {
   const { signIn } = useAuth();
   const sessionExpired = params.get("expired") === "1";
   const [error, setError] = useState<string | null>(null);
-  const [loading, setLoading] = useState(false);
+  const { loading, progress, start, finish } = useAuthSubmission();
 
   useEffect(() => {
     return () => {
@@ -37,7 +38,8 @@ export function LoginForm() {
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setLoading(true);
+    const intent = start();
+    if (!intent) return;
     setError(null);
 
     const formElement = event.currentTarget;
@@ -47,14 +49,16 @@ export function LoginForm() {
       await signIn({
         email: String(form.get("email")),
         senha: String(form.get("senha"))
-      });
+      }, intent);
 
       if (!formElement.isConnected) return;
+      finish(true);
       openExistingBook();
       router.push(params.get("redirect") ?? "/app");
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Email ou senha inválidos.");
-      setLoading(false);
+      if (!formElement.isConnected) return;
+      setError(getAuthTransportErrorMessage(err) ?? (err instanceof Error ? err.message : "Não foi possível entrar. Tente novamente."));
+      finish();
     }
   }
 
@@ -96,7 +100,7 @@ export function LoginForm() {
         </Link>
       </div>
 
-      {error && <p className="mt-5 animate-fade-in rounded-xl border border-red-100 bg-red-50 p-4 text-sm font-medium text-red-600">{error}</p>}
+      {error && <p role="alert" className="mt-5 animate-fade-in rounded-xl border border-red-100 bg-red-50 p-4 text-sm font-medium text-red-600">{error}</p>}
 
       <button
         disabled={loading}
@@ -105,6 +109,9 @@ export function LoginForm() {
       >
         {loading ? <span className="button-loading"><i className="action-orbit" aria-hidden="true" />Entrando...</span> : "Entrar"}
       </button>
+      <p role="status" aria-atomic="true" className={progress ? "mt-3 text-center text-sm text-slate-600 dark:text-slate-300" : "sr-only"}>
+        {progress ?? (loading ? "Entrando..." : "")}
+      </p>
 
       <p className="mt-8 text-center text-sm text-slate-500">
         Ainda não tem conta?{" "}
