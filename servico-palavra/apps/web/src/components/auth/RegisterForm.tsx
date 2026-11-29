@@ -31,7 +31,8 @@ export function RegisterForm() {
     setLoading(true);
     setError(null);
 
-    const form = new FormData(event.currentTarget);
+    const formElement = event.currentTarget;
+    const form = new FormData(formElement);
     const nome = String(form.get("nome") ?? "").trim();
     const email = String(form.get("email") ?? "").trim().toLowerCase();
     const senha = String(form.get("senha"));
@@ -61,7 +62,9 @@ export function RegisterForm() {
         email,
         senha
       });
-      router.push("/app");
+      if (formElement.isConnected) {
+        router.push("/app");
+      }
     } catch (err) {
       setError(getRegisterErrorMessage(err));
     } finally {

@@ -1,0 +1,184 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import { createContext, useCallback, useContext, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { getMe, login, logout, register, updateMe } from "@/lib/auth";
+import {
+  ApiError, AUTH_EXPIRED_EVENT, expireSession, getSessionGeneration, getSessionTransition,
+  invalidateSession, runSessionTransition, SessionChangedError
+} from "@/lib/api";
+import type { LoginPayload, RegisterPayload, UpdateProfilePayload, Usuario } from "@/types/auth";
+
+type AuthStatus = "idle" | "loading" | "authenticated" | "unauthenticated" | "expired" | "signed-out";
+
+type Session = {
+  usuario: Usuario | null;
+  status: AuthStatus;
+};
+
+type AuthContextValue = Session & {
+  loading: boolean;
+  refreshUsuario: (options?: { force?: boolean }) => Promise<Usuario | null>;
+  signIn: (payload: LoginPayload) => Promise<Usuario>;
+  signUp: (payload: RegisterPayload) => Promise<Usuario>;
+  updateProfile: (payload: UpdateProfilePayload) => Promise<Usuario>;
+  signOut: () => Promise<void>;
+};
+
+const AuthContext = createContext<AuthContextValue | null>(null);
+
+export function AuthProvider({ children }: { children: ReactNode }) {
+  const router = useRouter();
+  const [session, setSession] = useState<Session>({ usuario: null, status: "idle" });
+  const currentSession = useRef<Session>({ usuario: null, status: "idle" });
+  const lifetime = useRef<symbol | null>(null);
+  const pendingGetMe = useRef<{ generation: number; request: Promise<Usuario | null> } | null>(null);
+
+  const publishSession = useCallback((usuario: Usuario | null, status: AuthStatus) => {
+    const next = { usuario, status };
+    currentSession.current = next;
+    setSession(next);
+  }, []);
+
+  const refreshUsuario = useCallback((options: { force?: boolean } = {}) => {
+    const owner = lifetime.current;
+    if (!owner) return Promise.resolve(null);
+
+    const generation = getSessionGeneration();
+    const transition = getSessionTransition();
+    if (!options.force) {
+      if (pendingGetMe.current?.generation === generation) return pendingGetMe.current.request;
+      if (currentSession.current.status === "authenticated") return Promise.resolve(currentSession.current.usuario);
+      if (!transition && ["unauthenticated", "expired", "signed-out"].includes(currentSession.current.status)) {
+        return Promise.resolve(null);
+      }
+    }
+
+    if (currentSession.current.status !== "authenticated") {
+      publishSession(null, "loading");
+    }
+
+    const request = Promise.resolve().then(async () => {
+      if (transition) {
+        // A provider mounted during a transition has to read the resulting cookie.
+        await transition.catch(() => undefined);
+        if (getSessionTransition() || pendingGetMe.current?.request !== request) return null;
+        pendingGetMe.current.generation = getSessionGeneration();
+      }
+      function isCurrent() {
+        return lifetime.current === owner && pendingGetMe.current?.request === request &&
+          pendingGetMe.current.generation === getSessionGeneration();
+      }
+
+      if (!isCurrent()) return null;
+      try {
+        const usuario = await getMe();
+        if (!isCurrent()) return null;
+        publishSession(usuario, "authenticated");
+        return usuario;
+      } catch (error) {
+        if (!isCurrent()) return null;
+        if (error instanceof ApiError && error.status === 401) {
+          expireSession(error.message);
+        } else if (currentSession.current.status === "loading") {
+          publishSession(null, "unauthenticated");
+        }
+        return null;
+      }
+    }).finally(() => {
+      if (pendingGetMe.current?.request === request) {
+        pendingGetMe.current = null;
+      }
+    });
+
+    pendingGetMe.current = { generation, request };
+    return request;
+  }, [publishSession]);
+
+  const changeSession = useCallback(<T extends Usuario | null>(operation: (generation: number) => Promise<T>) => {
+    const owner = lifetime.current;
+
+    return runSessionTransition(async (generation) => {
+      if (!owner || lifetime.current !== owner) throw new SessionChangedError();
+      try {
+        const usuario = await operation(generation);
+        if (lifetime.current !== owner) throw new SessionChangedError();
+        pendingGetMe.current = null;
+        publishSession(usuario, usuario ? "authenticated" : "signed-out");
+        return usuario;
+      } catch (error) {
+        if (lifetime.current === owner && currentSession.current.status === "loading") {
+          publishSession(null, "idle");
+        }
+        throw error;
+      }
+    });
+  }, [publishSession]);
+
+  const signIn = useCallback((payload: LoginPayload) =>
+    changeSession(async (generation) => (await login(payload, generation)).usuario), [changeSession]);
+
+  const signUp = useCallback((payload: RegisterPayload) =>
+    changeSession(async (generation) => (await register(payload, generation)).usuario), [changeSession]);
+
+  const signOut = useCallback(async () => {
+    await changeSession(async (generation) => {
+      await logout(generation);
+      return null;
+    });
+  }, [changeSession]);
+
+  const updateProfile = useCallback(async (payload: UpdateProfilePayload) => {
+    const owner = lifetime.current;
+    const generation = getSessionGeneration();
+    if (!owner) throw new SessionChangedError();
+
+    const usuario = await updateMe(payload);
+    if (lifetime.current !== owner || generation !== getSessionGeneration()) throw new SessionChangedError();
+
+    pendingGetMe.current = null;
+    publishSession(usuario, "authenticated");
+    return usuario;
+  }, [publishSession]);
+
+  useLayoutEffect(() => {
+    lifetime.current = Symbol();
+    return () => {
+      lifetime.current = null;
+      pendingGetMe.current = null;
+      if (!getSessionTransition()) invalidateSession();
+    };
+  }, []);
+
+  useLayoutEffect(() => {
+    function handleAuthExpired() {
+      const { pathname, search, hash } = window.location;
+      const currentPath = `${pathname}${search}${hash}`;
+      const redirectTarget = pathname === "/login" ? "/login?expired=1" : `/login?expired=1&redirect=${encodeURIComponent(currentPath)}`;
+
+      pendingGetMe.current = null;
+      publishSession(null, "expired");
+      router.replace(redirectTarget);
+    }
+
+    window.addEventListener(AUTH_EXPIRED_EVENT, handleAuthExpired);
+    return () => window.removeEventListener(AUTH_EXPIRED_EVENT, handleAuthExpired);
+  }, [publishSession, router]);
+
+  const value = useMemo(
+    () => ({ ...session, loading: session.status === "loading", refreshUsuario, signIn, signOut, signUp, updateProfile }),
+    [refreshUsuario, session, signIn, signOut, signUp, updateProfile]
+  );
+
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
+}
+
+export function useAuth() {
+  const context = useContext(AuthContext);
+
+  if (!context) {
+    throw new Error("useAuth deve ser usado dentro de AuthProvider.");
+  }
+
+  return context;
+}

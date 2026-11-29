@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { useFocusTrap } from "@/hooks/useFocusTrap";
@@ -57,7 +57,6 @@ function getServerRailPreferenceSnapshot() {
 }
 
 export function AppShell({ children, admin = false }: { children: React.ReactNode; admin?: boolean }) {
-  const router = useRouter();
   const pathname = usePathname();
   const { signOut, usuario } = useAuth();
   const showAdminLink = admin || hasAdminRole(usuario?.roles);
@@ -150,7 +149,6 @@ export function AppShell({ children, admin = false }: { children: React.ReactNod
 
     try {
       await signOut();
-      router.replace("/login");
     } catch {
       // Logout failed: keep the current session and allow retry.
       setLogoutError("Não foi possível encerrar sua sessão. Tente novamente.");

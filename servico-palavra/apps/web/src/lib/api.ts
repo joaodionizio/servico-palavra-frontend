@@ -35,6 +35,8 @@ export const AUTH_EXPIRED_EVENT = "servico-palavra:auth-expired";
 
 export type ApiOptions = RequestInit & {
   skipAuthExpiredHandler?: boolean;
+  acceptUnauthorized?: boolean;
+  sessionTransition?: number;
 };
 
 type RequestOptions = ApiOptions & {
@@ -65,16 +67,70 @@ export class ApiError extends Error {
   }
 }
 
-let csrfToken: string | null = null;
+export class SessionChangedError extends Error {
+  constructor() {
+    super("Sua sessão mudou. Tente novamente.");
+    this.name = "SessionChangedError";
+  }
+}
+
+let sessionGeneration = 0;
+let activeTransition: { generation: number; completion: Promise<unknown> } | null = null;
+const pendingResponseHeaders = new Set<Promise<Response>>();
+let pendingCsrfHeaders: Promise<Response> | null = null;
 let csrfTokenRequest: Promise<string> | null = null;
 
-export function clearCsrfToken() {
-  csrfToken = null;
+export function getSessionGeneration() {
+  return sessionGeneration;
+}
+
+export function invalidateSession() {
+  sessionGeneration += 1;
   csrfTokenRequest = null;
 }
 
-function notifyAuthExpired(message: string) {
-  clearCsrfToken();
+export function getSessionTransition() {
+  return activeTransition?.completion;
+}
+
+export async function runSessionTransition<T>(operation: (generation: number) => Promise<T>): Promise<T> {
+  if (activeTransition) {
+    throw new Error("Aguarde a operação de sessão em andamento e tente novamente.");
+  }
+
+  invalidateSession();
+  const generation = sessionGeneration;
+  // Even reads can renew the auth cookie. Wait for their headers to reach the
+  // browser before sending a request that replaces or removes that cookie.
+  const completion = Promise.allSettled(pendingResponseHeaders)
+    .then(() => operation(generation))
+    .finally(() => {
+      invalidateSession();
+      activeTransition = null;
+    });
+
+  activeTransition = { generation, completion };
+  return completion;
+}
+
+function assertCurrentSession(generation: number, transition?: number) {
+  if (generation !== sessionGeneration || activeTransition?.generation !== transition) {
+    throw new SessionChangedError();
+  }
+}
+
+async function fetchWithSessionCookies(url: string, options: RequestInit) {
+  const response = fetch(url, { ...options, cache: "no-store", credentials: "include" });
+  pendingResponseHeaders.add(response);
+  try {
+    return await response;
+  } finally {
+    pendingResponseHeaders.delete(response);
+  }
+}
+
+export function expireSession(message: string) {
+  invalidateSession();
 
   if (typeof window === "undefined") {
     return;
@@ -112,20 +168,7 @@ function getErrorMessage(data: ApiEnvelope<unknown>) {
   return null;
 }
 
-function isCsrfError(message: string) {
-  return message.toLowerCase().includes("csrf");
-}
-
-async function fetchCsrfToken() {
-  const response = await fetch(getApiUrl(CSRF_ENDPOINT), {
-    method: "GET",
-    cache: "no-store",
-    credentials: "include",
-    headers: {
-      Accept: "application/json"
-    }
-  });
-
+async function readCsrfToken(response: Response) {
   if (!response.ok) {
     throw new ApiError("Nao foi possivel preparar a seguranca da requisicao.", response.status);
   }
@@ -140,47 +183,68 @@ async function fetchCsrfToken() {
   return token;
 }
 
-async function getCsrfToken() {
-  if (csrfToken) {
-    return csrfToken;
+function getCsrfToken(generation: number, transition?: number) {
+  if (csrfTokenRequest) {
+    return csrfTokenRequest;
   }
 
-  csrfTokenRequest ??= fetchCsrfToken()
-    .then((token) => {
-      csrfToken = token;
-      return token;
-    })
-    .finally(() => {
-      csrfTokenRequest = null;
-    });
+  function fetchTokenHeaders() {
+    assertCurrentSession(generation, transition);
+    return fetchWithSessionCookies(getApiUrl(CSRF_ENDPOINT), { headers: { Accept: "application/json" } });
+  }
 
-  return csrfTokenRequest;
+  // CSRF can also set a cookie. An invalidation may replace the token promise
+  // while its body is still pending, but only after the older headers arrive.
+  const headers = pendingCsrfHeaders
+    ? pendingCsrfHeaders.then(fetchTokenHeaders, fetchTokenHeaders)
+    : fetchTokenHeaders();
+  pendingCsrfHeaders = headers;
+
+  function releaseHeaders() {
+    if (pendingCsrfHeaders === headers) {
+      pendingCsrfHeaders = null;
+    }
+  }
+  void headers.then(releaseHeaders, releaseHeaders);
+
+  const request = headers.then(readCsrfToken).catch((error: unknown) => {
+    if (csrfTokenRequest === request) {
+      csrfTokenRequest = null;
+    }
+    throw error;
+  });
+  // The promise itself is the cache. Old completions cannot replace it.
+  csrfTokenRequest = request;
+  return request;
 }
 
-async function prepareHeaders(options: RequestInit) {
-  const headers = new Headers(options.headers);
+async function request<T>(path: string, options: RequestOptions = {}, generation = sessionGeneration): Promise<T> {
+  const {
+    responseType = "json",
+    retryCsrf = true,
+    skipAuthExpiredHandler = false,
+    acceptUnauthorized = false,
+    sessionTransition,
+    ...requestOptions
+  } = options;
+  assertCurrentSession(generation, sessionTransition);
 
-  if (hasRequestBody(options) && !(options.body instanceof FormData) && !headers.has("Content-Type")) {
+  const headers = new Headers(requestOptions.headers);
+  if (hasRequestBody(requestOptions) && !(requestOptions.body instanceof FormData) && !headers.has("Content-Type")) {
     headers.set("Content-Type", "application/json");
   }
 
-  if (isWriteMethod(options.method)) {
-    headers.set(CSRF_HEADER, await getCsrfToken());
+  const tokenRequest = isWriteMethod(requestOptions.method) ? getCsrfToken(generation, sessionTransition) : null;
+  if (tokenRequest) {
+    headers.set(CSRF_HEADER, await tokenRequest);
   }
+  assertCurrentSession(generation, sessionTransition);
 
-  return headers;
-}
-
-async function request<T>(path: string, options: RequestOptions = {}): Promise<T> {
-  const { responseType = "json", retryCsrf = true, skipAuthExpiredHandler = false, ...requestOptions } = options;
-  const headers = await prepareHeaders(requestOptions);
-
-  const response = await fetch(getApiUrl(path), {
-    ...requestOptions,
-    headers,
-    cache: "no-store",
-    credentials: "include"
-  });
+  const response = await fetchWithSessionCookies(getApiUrl(path), { ...requestOptions, headers });
+  if (response.status === 401 && acceptUnauthorized) {
+    assertCurrentSession(generation, sessionTransition);
+    return undefined as T;
+  }
 
   if (!response.ok) {
     let message = "Nao foi possivel concluir a solicitacao. Tente novamente.";
@@ -194,33 +258,26 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
       }
     }
 
-    if (retryCsrf && isWriteMethod(requestOptions.method) && isCsrfError(message)) {
-      clearCsrfToken();
-      return request<T>(path, { ...requestOptions, responseType, retryCsrf: false });
-    }
-
-    if (response.status === 401) {
-      clearCsrfToken();
-
-      if (!skipAuthExpiredHandler) {
-        notifyAuthExpired(message);
+    assertCurrentSession(generation, sessionTransition);
+    if (response.status === 400 && tokenRequest && message === "Token CSRF invalido.") {
+      if (csrfTokenRequest === tokenRequest) {
+        csrfTokenRequest = null;
       }
-    } else if (isCsrfError(message)) {
-      clearCsrfToken();
+      if (retryCsrf) {
+        return request<T>(path, { ...options, retryCsrf: false }, generation);
+      }
+    } else if (response.status === 401 && !skipAuthExpiredHandler) {
+      expireSession(message);
     }
 
     throw new ApiError(message, response.status);
   }
 
-  if (response.status === 204) {
-    return undefined as T;
-  }
-
-  if (responseType === "text") {
-    return response.text() as Promise<T>;
-  }
-
-  return response.json() as Promise<T>;
+  const data = response.status === 204
+    ? undefined
+    : await (responseType === "text" ? response.text() : response.json());
+  assertCurrentSession(generation, sessionTransition);
+  return data as T;
 }
 
 export const api = {

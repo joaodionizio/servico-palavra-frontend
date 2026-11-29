@@ -40,7 +40,8 @@ export function LoginForm() {
     setLoading(true);
     setError(null);
 
-    const form = new FormData(event.currentTarget);
+    const formElement = event.currentTarget;
+    const form = new FormData(formElement);
 
     try {
       await signIn({
@@ -48,6 +49,7 @@ export function LoginForm() {
         senha: String(form.get("senha"))
       });
 
+      if (!formElement.isConnected) return;
       openExistingBook();
       router.push(params.get("redirect") ?? "/app");
     } catch (err) {
