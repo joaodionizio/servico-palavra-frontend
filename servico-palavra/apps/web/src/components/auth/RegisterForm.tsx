@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
+import { getAuthTransportErrorMessage, useAuthSubmission } from "@/hooks/useAuthSubmission";
 import { isStrongEnoughPassword, PASSWORD_REQUIREMENTS } from "@/lib/passwordPolicy";
 
 function getRegisterErrorMessage(err: unknown) {
@@ -24,14 +25,14 @@ export function RegisterForm() {
   const router = useRouter();
   const { signUp } = useAuth();
   const [error, setError] = useState<string | null>(null);
-  const [loading, setLoading] = useState(false);
+  const { loading, progress, start, finish } = useAuthSubmission();
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setLoading(true);
-    setError(null);
+    if (loading) return;
 
-    const form = new FormData(event.currentTarget);
+    const formElement = event.currentTarget;
+    const form = new FormData(formElement);
     const nome = String(form.get("nome") ?? "").trim();
     const email = String(form.get("email") ?? "").trim().toLowerCase();
     const senha = String(form.get("senha"));
@@ -39,33 +40,36 @@ export function RegisterForm() {
 
     if (!nome || !email) {
       setError("Informe nome e email para criar sua conta.");
-      setLoading(false);
       return;
     }
 
     if (senha !== confirmarSenha) {
       setError("As senhas não conferem.");
-      setLoading(false);
       return;
     }
 
     if (!isStrongEnoughPassword(senha)) {
       setError(PASSWORD_REQUIREMENTS);
-      setLoading(false);
       return;
     }
 
+    const intent = start();
+    if (!intent) return;
+    setError(null);
     try {
       await signUp({
         nome,
         email,
         senha
-      });
-      router.push("/app");
+      }, intent);
+      if (formElement.isConnected) {
+        finish(true);
+        router.push("/app");
+      }
     } catch (err) {
-      setError(getRegisterErrorMessage(err));
-    } finally {
-      setLoading(false);
+      if (!formElement.isConnected) return;
+      setError(getAuthTransportErrorMessage(err) ?? getRegisterErrorMessage(err));
+      finish();
     }
   }
 
@@ -115,14 +119,18 @@ export function RegisterForm() {
 
       <p className="mt-4 text-sm text-gray-500">{PASSWORD_REQUIREMENTS}</p>
 
-      {error && <p className="mt-5 animate-fade-in rounded-xl border border-red-100 bg-red-50 p-4 text-sm font-medium text-red-600">{error}</p>}
+      {error && <p role="alert" className="mt-5 animate-fade-in rounded-xl border border-red-100 bg-red-50 p-4 text-sm font-medium text-red-600">{error}</p>}
 
       <button
         disabled={loading}
+        aria-busy={loading}
         className="mt-8 w-full rounded-full bg-[#004B87] px-5 py-4 font-bold text-white transition-all hover:-translate-y-1 hover:bg-[#003366] hover:shadow-xl disabled:transform-none disabled:opacity-60"
       >
         {loading ? "Criando conta..." : "Criar conta"}
       </button>
+      <p role="status" aria-atomic="true" className={progress ? "mt-3 text-center text-sm text-slate-600 dark:text-slate-300" : "sr-only"}>
+        {progress ?? (loading ? "Criando conta..." : "")}
+      </p>
 
       <p className="mt-8 text-center text-sm text-gray-500">
         Já tem conta?{" "}

@@ -34,13 +34,17 @@ function normalizeAuthResponse(response: BackendAuthResponse): AuthResponse {
   };
 }
 
-export async function login(payload: LoginPayload) {
-  const response = await api.post<BackendAuthResponse, LoginPayload>("/api/auth/login", payload, { skipAuthExpiredHandler: true });
+export async function login(payload: LoginPayload, sessionTransition: number, sessionIntent: AbortSignal) {
+  const response = await api.post<BackendAuthResponse, LoginPayload>("/api/auth/login", payload, {
+    sessionTransition, sessionIntent, skipAuthExpiredHandler: true
+  });
   return normalizeAuthResponse(response);
 }
 
-export async function register(payload: RegisterPayload) {
-  const response = await api.post<BackendAuthResponse, RegisterPayload>("/api/auth/register", payload, { skipAuthExpiredHandler: true });
+export async function register(payload: RegisterPayload, sessionTransition: number, sessionIntent: AbortSignal) {
+  const response = await api.post<BackendAuthResponse, RegisterPayload>("/api/auth/register", payload, {
+    sessionTransition, sessionIntent, skipAuthExpiredHandler: true
+  });
   return normalizeAuthResponse(response);
 }
 
@@ -53,7 +57,7 @@ export async function resetPassword(payload: ResetPasswordPayload) {
 }
 
 export async function getMe() {
-  const response = await api.get<ApiEnvelope<BackendUsuario>>("/api/auth/me");
+  const response = await api.get<ApiEnvelope<BackendUsuario>>("/api/auth/me", { skipAuthExpiredHandler: true });
   return normalizeUsuario(response.data);
 }
 
@@ -62,6 +66,10 @@ export async function updateMe(payload: UpdateProfilePayload) {
   return normalizeUsuario(response.data);
 }
 
-export async function logout() {
-  return api.post<void>("/api/auth/logout", undefined, { skipAuthExpiredHandler: true });
+export async function logout(sessionTransition: number) {
+  // Authorization runs before CSRF validation and returns 401 if there is no
+  // active session. An error preparing CSRF still fails the logout attempt.
+  return api.post<void>("/api/auth/logout", undefined, {
+    sessionTransition, acceptUnauthorized: true
+  });
 }

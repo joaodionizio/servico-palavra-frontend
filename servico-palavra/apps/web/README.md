@@ -86,6 +86,23 @@ Endpoints principais:
 - `POST /api/planos-biblicos/dias/{diaId}/concluir`
 - endpoints administrativos em `/api/admin/*`
 
+### Espera pela autenticação
+
+Login e cadastro aguardam por até 120 s pelos cabeçalhos pendentes que ainda podem
+alterar cookies. O logout tem um prazo de coordenação de 10 s. A tentativa expira
+se os últimos cabeçalhos forem observados no limite ou depois dele.
+
+Depois da coordenação, a preparação do CSRF para login e cadastro tem orçamento
+próprio de 120 s. Uma falha de transporte, resposta sem JSON válido ou HTTP
+502, 503 ou 504 pode gerar um único novo GET após 1 s, dentro desse orçamento.
+Sair do formulário cancela a intenção até o envio do POST. As requisições
+enviadas mantêm seu acompanhamento e escritas com resultado indeterminado não
+são repetidas automaticamente.
+
+Esses prazos são do navegador. Cada chamada ao proxy continua sujeita ao limite
+da Function na Vercel. A configuração efetiva de Fluid Compute ainda precisa
+ser confirmada no projeto.
+
 ## Rotas principais
 
 - `/` redireciona para `/login`

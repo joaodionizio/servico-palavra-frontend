@@ -48,7 +48,7 @@ jobs:
 
       - name: E2E — autenticação
         working-directory: servico-palavra/apps/web
-        run: npx playwright test --grep "login usa|logout navega|menu móvel|rota protegida"
+        run: npx playwright test --grep "login usa|logout navega|menu móvel|rota protegida|@session"
 
       - name: E2E — recuperação / solicitação
         working-directory: servico-palavra/apps/web
