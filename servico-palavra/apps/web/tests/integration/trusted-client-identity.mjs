@@ -18,6 +18,11 @@ const scratch = await mkdtemp(join(tmpdir(), "sp-client-identity-"));
 const secret = randomBytes(32).toString("hex");
 const password = `LocalA1${randomBytes(12).toString("hex")}`;
 const email = "proxy-integration@example.test";
+const memberEmail = "member-integration@example.test";
+const postgresPort = process.env.SERVICO_PALAVRA_TEST_POSTGRES_PORT;
+if (postgresPort !== undefined) {
+  assert.ok(/^\d+$/.test(postgresPort) && Number(postgresPort) > 0 && Number(postgresPort) <= 65535);
+}
 const identityHeader = "x-servicopalavra-client-identity";
 const servers = [];
 const children = [];
@@ -104,8 +109,10 @@ try {
     PATH: process.env.PATH,
     ASPNETCORE_ENVIRONMENT: "Testing",
     ASPNETCORE_URLS: direct,
-    DATABASE_PROVIDER: "sqlite",
-    ConnectionStrings__DefaultConnection: `Data Source=${join(scratch, "api.db")}`,
+    DATABASE_PROVIDER: postgresPort ? "postgresql" : "sqlite",
+    ConnectionStrings__DefaultConnection: postgresPort
+      ? `Host=127.0.0.1;Port=${postgresPort};Database=servico_palavra_proxy_tests;Username=servico_palavra_tests;Password=disposable-content-tests`
+      : `Data Source=${join(scratch, "api.db")}`,
     INITIAL_ADMIN_EMAIL: email,
     INITIAL_ADMIN_NAME: "Proxy Integration",
     INITIAL_ADMIN_PASSWORD: password,
@@ -117,6 +124,8 @@ try {
   await ready(`${direct}/health`, backend);
 
   let delayedLogin = false;
+  let coldStart = false;
+  let loginRequestsDuringColdStart = 0;
   let sawForwardedClientHeader = false;
   let sawBrowserIdentity = false;
   const render = await relay(tls, backendPort, async (headers, upstream) => {
@@ -124,6 +133,8 @@ try {
     sawBrowserIdentity ||= headers[identityHeader] === "browser-value";
     headers["x-forwarded-for"] = "127.0.0.1";
     headers["x-forwarded-proto"] = "https";
+    if (coldStart && upstream.url === "/api/auth/csrf") await delay(6_000);
+    if (coldStart && upstream.url === "/api/auth/login") loginRequestsDuringColdStart += 1;
     if (upstream.url === "/api/auth/login" && !delayedLogin) {
       delayedLogin = true;
       await delay(750);
@@ -144,6 +155,7 @@ try {
   // Only the local ingress fixture simulates Vercel's replacement of the address header.
   const clientAOrigin = await relay(tls, nextPort, (headers) => { headers["x-forwarded-for"] = "192.0.2.10"; });
   const clientBOrigin = await relay(tls, nextPort, (headers) => { headers["x-forwarded-for"] = "2001:db8::10"; });
+  const memberOrigin = await relay(tls, nextPort, (headers) => { headers["x-forwarded-for"] = "192.0.2.20"; });
   const invalidIngress = await relay(tls, nextPort, (headers) => { headers["x-forwarded-for"] = "192.0.2.10, 192.0.2.11"; });
   const first = await newClient(clientAOrigin);
   const second = await newClient(clientBOrigin);
@@ -161,7 +173,10 @@ try {
   const csrfCookie = (await first.storageState()).cookies.find((cookie) => cookie.name === "__Host-ServicoPalavra-Csrf");
   assert.ok(csrfCookie?.httpOnly && csrfCookie.secure);
   assert.equal(signed.headers()[identityHeader], undefined);
-  assert.equal((await first.get("/api/backend/auth/me")).status(), 200);
+  const adminProfile = await first.get("/api/backend/auth/me");
+  assert.equal(adminProfile.status(), 200);
+  const adminId = (await adminProfile.json()).data.id;
+  assert.equal((await first.get("/api/backend/admin/categorias")).status(), 200);
   assert.equal((await first.post("/api/backend/auth/logout")).status(), 400);
   assert.equal((await first.post("/api/backend/auth/logout", { headers: { "x-csrf-token": await csrf(first) } })).status(), 200);
   assert.equal((await first.get("/api/backend/auth/me")).status(), 401);
@@ -187,7 +202,7 @@ try {
     if (path.startsWith("/api/backend/")) browserCalls.push(`${path} ${response.status()}`);
   });
   await page.goto(`${clientBOrigin}/login`);
-  await page.getByPlaceholder("Seu email").fill(email);
+  await page.getByLabel("Endereço de e-mail").fill(email);
   await page.getByPlaceholder("Sua senha").fill(password);
   await page.getByRole("button", { name: "Entrar" }).click();
   try {
@@ -198,9 +213,38 @@ try {
   await page.getByRole("button", { name: "Sair" }).click();
   await page.waitForURL(/\/login(?:$|[/?#])/);
 
+  const memberPage = await browser.newPage({ ignoreHTTPSErrors: true });
+  await memberPage.goto(`${memberOrigin}/cadastro`);
+  await memberPage.getByPlaceholder("Seu nome").fill("Member Integration");
+  await memberPage.locator('input[name="email"]').fill(memberEmail);
+  await memberPage.getByPlaceholder("Crie uma senha").fill(password);
+  await memberPage.getByPlaceholder("Confirme sua senha").fill(password);
+  await memberPage.getByRole("button", { name: "Criar conta", exact: true }).click();
+  await memberPage.waitForURL(/\/app$/);
+  const memberProfile = await memberPage.request.get(`${memberOrigin}/api/backend/auth/me`);
+  assert.equal(memberProfile.status(), 200);
+  const member = (await memberProfile.json()).data;
+  assert.equal(member.email, memberEmail);
+  assert.notEqual(member.id, adminId);
+  assert.equal((await memberPage.request.get(`${memberOrigin}/api/backend/admin/categorias`)).status(), 403);
+  assert.equal((await second.get("/api/backend/auth/me")).status(), 200);
+  await memberPage.getByRole("button", { name: "Sair" }).click();
+  await memberPage.waitForURL(/\/login$/);
+  assert.equal(await memberPage.getByLabel("Endereço de e-mail").inputValue(), "");
+  const returnPath = "/app/perfil?origem=integracao#main-content";
+  await memberPage.goto(`${memberOrigin}/login?redirect=${encodeURIComponent(returnPath)}`);
+  coldStart = true;
+  await memberPage.getByLabel("Endereço de e-mail").fill(memberEmail);
+  await memberPage.getByLabel("Senha", { exact: true }).fill(password);
+  await memberPage.getByRole("button", { name: "Entrar" }).click();
+  await memberPage.getByText("Estamos conectando ao servidor.", { exact: true }).waitFor({ timeout: 7_000 });
+  await memberPage.waitForURL(`${memberOrigin}${returnPath}`, { timeout: 15_000 });
+  assert.equal(loginRequestsDuringColdStart, 1);
+  coldStart = false;
+
   const combined = logs.join("");
   assert.ok(!combined.toLowerCase().includes(secret) && !combined.includes(password), "Server logs contain test credentials.");
-  console.log("Trusted client identity: browser, cookies, CSRF, two quotas, 429, direct access, and log redaction passed.");
+  console.log(`Trusted client identity (${postgresPort ? "PostgreSQL" : "SQLite"}): registration, login, logout, separate users, admin authorization, cookies, CSRF, quotas, 429, direct access, and simulated cold start passed.`);
 } finally {
   await browser?.close();
   await Promise.all(contexts.map((client) => client.dispose()));

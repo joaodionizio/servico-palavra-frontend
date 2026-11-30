@@ -438,7 +438,7 @@ test.describe("disponibilidade das transições @session", () => {
     });
 
     await page.goto("/login");
-    await page.getByPlaceholder("Seu email").fill(usuarioA.email);
+    await page.getByLabel("Endereço de e-mail").fill(usuarioA.email);
     await page.getByPlaceholder("Sua senha").fill("senha-teste");
     await page.getByRole("button", { name: "Entrar" }).click();
     await dashboard.arrived;
@@ -619,7 +619,7 @@ async function mockAuthForms(page: Page, handlers: Record<string, MockHandler> =
 async function fillAuthForm(page: Page, form: "login" | "register") {
   const registering = form === "register";
   await page.getByPlaceholder(registering ? "Crie uma senha" : "Sua senha").fill("Senha!1234");
-  await page.getByPlaceholder("Seu email").fill(usuarioB.email);
+  await (registering ? page.getByPlaceholder("Seu email") : page.getByLabel("Endereço de e-mail")).fill(usuarioB.email);
   if (registering) {
     await page.getByPlaceholder("Seu nome").fill(usuarioB.nome);
     await page.getByPlaceholder("Confirme sua senha").fill("Senha!1234");
@@ -1048,7 +1048,7 @@ test("trocar para cadastro durante login mantém o formulário atual @session", 
   });
 
   await page.goto("/login");
-  await page.getByPlaceholder("Seu email").fill(usuarioA.email);
+  await page.getByLabel("Endereço de e-mail").fill(usuarioA.email);
   await page.getByPlaceholder("Sua senha").fill("senha-teste");
   await page.getByRole("button", { name: "Entrar" }).click();
   await loginArrived.promise;

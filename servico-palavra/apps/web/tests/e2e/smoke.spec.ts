@@ -150,7 +150,7 @@ async function mockApi(page: Page, authenticated = true, options: MockApiOptions
 }
 
 async function submitLogin(page: Page) {
-  await page.getByPlaceholder("Seu email").fill("teste@example.com");
+  await page.getByLabel("Endereço de e-mail").fill("teste@example.com");
   await page.getByPlaceholder("Sua senha").fill("senha-teste");
   await page.getByRole("button", { name: "Entrar" }).click();
 }
@@ -259,6 +259,36 @@ test("login usa destino administrativo legado preservando query e fragmento", as
   await expect(page.getByRole("heading", { name: "Categorias", exact: true })).toBeVisible();
 });
 
+test("login apresenta e-mail e senha com preenchimento automático e validação em português", async ({ page }) => {
+  const stats = await mockApi(page, false);
+  await page.goto("/login");
+  const email = page.getByLabel("Endereço de e-mail");
+  const password = page.getByLabel("Senha", { exact: true });
+  const submit = page.getByRole("button", { name: "Entrar" });
+
+  await expect(email).toHaveAttribute("placeholder", "voce@exemplo.com");
+  await expect(email).toHaveAttribute("autocomplete", "username");
+  await expect(password).toHaveAttribute("autocomplete", "current-password");
+
+  await submit.click();
+  await expect(email).toBeFocused();
+  await expect(email).toHaveAccessibleDescription("Informe um endereço de e-mail válido.");
+  await email.fill("email-invalido");
+  await submit.click();
+  await expect(email).toHaveAccessibleDescription("Informe um endereço de e-mail válido.");
+
+  await email.fill("teste@example.com");
+  await submit.click();
+  await expect(password).toBeFocused();
+  await expect(password).toHaveAccessibleDescription("Informe sua senha.");
+  expect(stats.loginCalls).toBe(0);
+
+  await password.fill("senha-teste");
+  await submit.click();
+  await expect(page).toHaveURL("/app");
+  expect(stats.loginCalls).toBe(1);
+});
+
 test("login usa página inicial do admin preservando query e fragmento", async ({ page }) => {
   await mockApi(page, true, { roles: ["Admin"] });
   await signInTo(page, "/admin?origem=atalho#main-content");
@@ -277,7 +307,7 @@ test("logout navega assim que a requisicao real termina", async ({ page }) => {
 test("logout navega apenas com sucesso e preserva sessao em falhas", async ({ page }) => {
   const stats = await mockApi(page, true, { logoutFailures: 1 });
   await page.goto("/login");
-  await page.getByPlaceholder("Seu email").fill("teste@example.com");
+  await page.getByLabel("Endereço de e-mail").fill("teste@example.com");
   await page.getByPlaceholder("Sua senha").fill("senha-teste");
   await page.getByRole("button", { name: "Entrar" }).click();
   await expect(page).toHaveURL(/\/app(?:$|[/?#])/, { timeout: 10_000 });
@@ -482,7 +512,7 @@ for (const viewport of [
   test(`login sem overflow horizontal em ${viewport.width}px`, async ({ page }) => {
     await page.setViewportSize(viewport);
     await page.goto("/login");
-    await expect(page.getByPlaceholder("Seu email")).toBeVisible();
+    await expect(page.getByLabel("Endereço de e-mail")).toBeVisible();
     await expect(page.getByRole("button", { name: "Entrar" })).toBeVisible();
 
     const overflow = await page.evaluate(() =>
