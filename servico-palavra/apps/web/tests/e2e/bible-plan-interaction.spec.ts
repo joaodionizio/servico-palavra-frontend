@@ -150,7 +150,7 @@ async function mockApi(page: Page, options: MockOptions = {}) {
 
 async function signIn(page: Page) {
   await page.goto("/login");
-  await page.getByPlaceholder("Seu email").fill("teste@example.com");
+  await page.getByLabel("Endereço de e-mail").fill("teste@example.com");
   await page.getByPlaceholder("Sua senha").fill("senha-teste");
   await page.getByRole("button", { name: "Entrar" }).click();
   await expect(page).toHaveURL(/\/app(?:$|[/?#])/, { timeout: 10_000 });

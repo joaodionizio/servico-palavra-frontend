@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { FormEvent, useEffect, useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
+import { getSafePostLoginRedirect } from "@/lib/safeRedirect";
+import { getAuthTransportErrorMessage, useAuthSubmission } from "@/hooks/useAuthSubmission";
 
 export function LoginForm() {
   const router = useRouter();
@@ -11,7 +13,8 @@ export function LoginForm() {
   const { signIn } = useAuth();
   const sessionExpired = params.get("expired") === "1";
   const [error, setError] = useState<string | null>(null);
-  const [loading, setLoading] = useState(false);
+  const [fieldError, setFieldError] = useState<{ field: "email" | "senha"; message: string } | null>(null);
+  const { loading, progress, start, finish } = useAuthSubmission();
 
   useEffect(() => {
     return () => {
@@ -37,27 +40,48 @@ export function LoginForm() {
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setLoading(true);
+    if (loading) return;
+
+    const formElement = event.currentTarget;
+    const email = formElement.elements.namedItem("email") as HTMLInputElement;
+    const senha = formElement.elements.namedItem("senha") as HTMLInputElement;
     setError(null);
 
-    const form = new FormData(event.currentTarget);
+    if (!email.validity.valid) {
+      setFieldError({ field: "email", message: "Informe um endereço de e-mail válido." });
+      email.focus();
+      return;
+    }
+
+    if (senha.validity.valueMissing) {
+      setFieldError({ field: "senha", message: "Informe sua senha." });
+      senha.focus();
+      return;
+    }
+
+    const intent = start();
+    if (!intent) return;
+    setFieldError(null);
 
     try {
       await signIn({
-        email: String(form.get("email")),
-        senha: String(form.get("senha"))
-      });
+        email: email.value,
+        senha: senha.value
+      }, intent);
 
+      if (!formElement.isConnected) return;
+      finish(true);
       openExistingBook();
-      router.push(params.get("redirect") ?? "/app");
+      router.push(getSafePostLoginRedirect(params.get("redirect")));
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Email ou senha inválidos.");
-      setLoading(false);
+      if (!formElement.isConnected) return;
+      setError(getAuthTransportErrorMessage(err) ?? (err instanceof Error ? err.message : "Não foi possível entrar. Tente novamente."));
+      finish();
     }
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col justify-center p-8 md:p-12">
+    <form noValidate onSubmit={handleSubmit} className="flex flex-col justify-center p-8 md:p-12">
       <p className="text-xs font-bold uppercase tracking-[0.28em] text-[#D3A900]">Bem-vindo</p>
 
       <h2 className="mt-3 text-3xl font-black tracking-tight text-[#003A70]">Entrar na conta</h2>
@@ -71,21 +95,45 @@ export function LoginForm() {
       )}
 
       <div className="mt-8 space-y-5">
-        <input
-          className="login-field w-full rounded-none border-0 border-b border-slate-200 bg-transparent px-0 py-4 outline-none transition-all duration-300 placeholder:text-slate-400 focus:border-[#004B87] focus:ring-0"
-          placeholder="Seu email"
-          type="email"
-          name="email"
-          required
-        />
+        <div>
+          <label htmlFor="login-email" className="mb-2 block text-sm font-semibold text-slate-700 dark:text-slate-200">
+            Endereço de e-mail
+          </label>
+          <input
+            id="login-email"
+            className="login-field w-full rounded-none border-0 border-b border-slate-200 bg-transparent px-0 py-4 outline-none transition-all duration-300 placeholder:text-slate-400 focus:border-[#004B87] focus:ring-0"
+            placeholder="voce@exemplo.com"
+            type="email"
+            name="email"
+            autoComplete="username"
+            aria-invalid={fieldError?.field === "email" || undefined}
+            aria-describedby={fieldError?.field === "email" ? "login-email-error" : undefined}
+            onChange={() => { if (fieldError?.field === "email") setFieldError(null); }}
+            required
+          />
+          {fieldError?.field === "email" && (
+            <p id="login-email-error" role="alert" className="mt-2 text-sm font-medium text-red-700 dark:text-red-300">{fieldError.message}</p>
+          )}
+        </div>
 
-        <input
-          className="login-field w-full rounded-none border-0 border-b border-slate-200 bg-transparent px-0 py-4 outline-none transition-all duration-300 placeholder:text-slate-400 focus:border-[#004B87] focus:ring-0"
-          placeholder="Sua senha"
-          type="password"
-          name="senha"
-          required
-        />
+        <div>
+          <label htmlFor="login-password" className="sr-only">Senha</label>
+          <input
+            id="login-password"
+            className="login-field w-full rounded-none border-0 border-b border-slate-200 bg-transparent px-0 py-4 outline-none transition-all duration-300 placeholder:text-slate-400 focus:border-[#004B87] focus:ring-0"
+            placeholder="Sua senha"
+            type="password"
+            name="senha"
+            autoComplete="current-password"
+            aria-invalid={fieldError?.field === "senha" || undefined}
+            aria-describedby={fieldError?.field === "senha" ? "login-password-error" : undefined}
+            onChange={() => { if (fieldError?.field === "senha") setFieldError(null); }}
+            required
+          />
+          {fieldError?.field === "senha" && (
+            <p id="login-password-error" role="alert" className="mt-2 text-sm font-medium text-red-700 dark:text-red-300">{fieldError.message}</p>
+          )}
+        </div>
       </div>
 
       <div className="mt-4 flex justify-end">
@@ -94,7 +142,7 @@ export function LoginForm() {
         </Link>
       </div>
 
-      {error && <p className="mt-5 animate-fade-in rounded-xl border border-red-100 bg-red-50 p-4 text-sm font-medium text-red-600">{error}</p>}
+      {error && <p role="alert" className="mt-5 animate-fade-in rounded-xl border border-red-100 bg-red-50 p-4 text-sm font-medium text-red-600">{error}</p>}
 
       <button
         disabled={loading}
@@ -103,6 +151,9 @@ export function LoginForm() {
       >
         {loading ? <span className="button-loading"><i className="action-orbit" aria-hidden="true" />Entrando...</span> : "Entrar"}
       </button>
+      <p role="status" aria-atomic="true" className={progress ? "mt-3 text-center text-sm text-slate-600 dark:text-slate-300" : "sr-only"}>
+        {progress ?? (loading ? "Entrando..." : "")}
+      </p>
 
       <p className="mt-8 text-center text-sm text-slate-500">
         Ainda não tem conta?{" "}

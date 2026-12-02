@@ -31,7 +31,11 @@ jobs:
 
       - name: Audit production dependencies
         working-directory: servico-palavra/apps/web
-        run: npm audit --omit=dev --audit-level=high
+        run: npm audit --omit=dev --audit-level=moderate
+
+      - name: Audit complete dependency tree including development
+        working-directory: servico-palavra/apps/web
+        run: npm audit --include=dev --audit-level=moderate
 
       - name: Type-check
         run: npm run typecheck
@@ -46,54 +50,35 @@ jobs:
         working-directory: servico-palavra/apps/web
         run: npx playwright install --with-deps chromium
 
-      - name: E2E — autenticação
-        working-directory: servico-palavra/apps/web
-        run: npx playwright test --grep "login usa|logout navega|menu móvel|rota protegida"
+      - name: E2E — suíte completa com API simulada em loopback
+        run: npm run test:e2e
 
-      - name: E2E — recuperação / solicitação
-        working-directory: servico-palavra/apps/web
-        run: npx playwright test --grep "login oferece acesso|solicitacao"
+  gitleaks:
+    name: Gitleaks
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
 
-      - name: E2E — reset / sucesso
-        working-directory: servico-palavra/apps/web
-        run: npx playwright test --grep "reset valido"
+    steps:
+      - name: Checkout source history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
 
-      - name: E2E — reset / token inválido
-        working-directory: servico-palavra/apps/web
-        run: npx playwright test --grep "token invalido"
+      - name: Scan commits for secrets
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          head=$(git rev-parse --verify "$HEAD_SHA^{commit}")
+          range=$head
+          if [[ "$BASE_SHA" != 0000000000000000000000000000000000000000 ]]; then
+            base=$(git rev-parse --verify "$BASE_SHA^{commit}")
+            range="$base..$head"
+          fi
 
-      - name: E2E — reset / parâmetros ausentes
-        working-directory: servico-palavra/apps/web
-        run: npx playwright test --grep "link sem parametros"
-
-      - name: E2E — reset / senhas divergentes
-        working-directory: servico-palavra/apps/web
-        run: npx playwright test --grep "senhas divergentes"
-
-      - name: E2E — recuperação / segurança e motion
-        working-directory: servico-palavra/apps/web
-        run: npx playwright test --grep "token de reset|preserva dark mode"
-
-      - name: E2E — responsividade
-        working-directory: servico-palavra/apps/web
-        run: npx playwright test --grep "sem overflow"
-
-      - name: E2E — contraste light/dark
-        working-directory: servico-palavra/apps/web
-        run: npx playwright test tests/e2e/theme-contrast.spec.ts
-
-      - name: E2E — interação do plano adaptativo
-        working-directory: servico-palavra/apps/web
-        run: npx playwright test tests/e2e/bible-plan-interaction.spec.ts
-
-      - name: E2E — acessibilidade / drawer
-        working-directory: servico-palavra/apps/web
-        run: npx playwright test tests/e2e/accessibility.spec.ts --grep "drawer móvel"
-
-      - name: E2E — acessibilidade / diálogo
-        working-directory: servico-palavra/apps/web
-        run: npx playwright test tests/e2e/accessibility.spec.ts --grep "diálogo mensal"
-
-      - name: E2E — admin
-        working-directory: servico-palavra/apps/web
-        run: npx playwright test tests/e2e/admin.spec.ts
+          docker run --rm --network none --user "$(id -u):$(id -g)" \
+            --volume "$GITHUB_WORKSPACE:/repo:ro" --workdir /repo \
+            ghcr.io/gitleaks/gitleaks:v8.30.1@sha256:b109bc5f8f76a38196a3e413704fc5b9e3c32360bce4e4b603bd6f45b3721dbb \
+            git --redact=100 --ignore-gitleaks-allow --log-opts="--diff-merges=first-parent $range" .

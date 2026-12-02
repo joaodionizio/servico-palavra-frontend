@@ -18,10 +18,15 @@ export default defineConfig({
       use: { ...devices["Desktop Chrome"] }
     }
   ],
-  webServer: {
+  webServer: [{
     command: "NEXT_PUBLIC_API_URL=/mock-api npm run dev -- --hostname 127.0.0.1 --port 3000",
     url: "http://127.0.0.1:3000/login",
     reuseExistingServer: !process.env.CI,
     timeout: 120_000
-  }
+  }, {
+    command: "NEXT_PUBLIC_API_URL=/api/backend API_BACKEND_URL=http://127.0.0.1:3104 npm run dev -- tests/fixtures/session-app --hostname 127.0.0.1 --port 3103",
+    url: "http://127.0.0.1:3103",
+    reuseExistingServer: !process.env.CI,
+    timeout: 120_000
+  }]
 });

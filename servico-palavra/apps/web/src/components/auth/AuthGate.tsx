@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { BrandEyebrow } from "@/components/branding/BrandEyebrow";
 import type { Usuario } from "@/types/auth";
@@ -19,57 +19,23 @@ function hasRole(usuario: Usuario, requiredRole: string) {
 export function AuthGate({ children, requiredRole, unauthorizedRedirect = "/app" }: AuthGateProps) {
   const router = useRouter();
   const pathname = usePathname();
-  const { ensureUsuario, status, usuario } = useAuth();
-  const [allowed, setAllowed] = useState(false);
-  const [checking, setChecking] = useState(status !== "authenticated");
-  const [unauthorized, setUnauthorized] = useState(false);
+  const { refreshUsuario, status, usuario } = useAuth();
 
   useEffect(() => {
-    let active = true;
-
-    async function validateAccess() {
-      setUnauthorized(false);
-
-      try {
-        const hasAuthenticatedUsuario = status === "authenticated" && usuario;
-
-        if (!hasAuthenticatedUsuario) {
-          setAllowed(false);
-          setChecking(true);
-        }
-
-        const currentUsuario = hasAuthenticatedUsuario ? usuario : await ensureUsuario();
-
-        if (!active) {
-          return;
-        }
-
-        if (requiredRole && !hasRole(currentUsuario, requiredRole)) {
-          setAllowed(false);
-          setUnauthorized(true);
-          return;
-        }
-
-        setAllowed(true);
-      } catch {
-        if (active) {
-          router.replace(`/login?redirect=${encodeURIComponent(pathname)}`);
-        }
-      } finally {
-        if (active) {
-          setChecking(false);
-        }
-      }
+    if (status === "idle") {
+      void refreshUsuario();
+    } else if (status === "unauthenticated" || status === "expired") {
+      if (window.location.pathname !== pathname) return;
+      const { search, hash } = window.location;
+      const returnPath = `${pathname}${search}${hash}`;
+      const expired = status === "expired" ? "expired=1&" : "";
+      router.replace(`/login?${expired}redirect=${encodeURIComponent(returnPath)}`);
+    } else if (status === "signed-out") {
+      router.replace("/login");
     }
+  }, [pathname, refreshUsuario, router, status]);
 
-    void validateAccess();
-
-    return () => {
-      active = false;
-    };
-  }, [ensureUsuario, pathname, requiredRole, router, status, usuario]);
-
-  if (unauthorized) {
+  if (usuario && requiredRole && !hasRole(usuario, requiredRole)) {
     return (
       <main className="flex min-h-screen items-center justify-center bg-[#F8FAFC] px-6 dark:bg-slate-950">
         <div className="animate-slide-up max-w-md rounded-2xl border border-gray-100 bg-white px-8 py-6 text-center shadow-sm dark:border-slate-800 dark:bg-slate-900">
@@ -88,7 +54,7 @@ export function AuthGate({ children, requiredRole, unauthorizedRedirect = "/app"
     );
   }
 
-  if (checking || !allowed) {
+  if (status !== "authenticated" || !usuario) {
     return (
       <main className="flex min-h-screen items-center justify-center bg-[#F8FAFC] px-6 dark:bg-slate-950">
         <div className="animate-slide-up rounded-2xl border border-gray-100 bg-white px-8 py-6 text-center shadow-sm dark:border-slate-800 dark:bg-slate-900">
