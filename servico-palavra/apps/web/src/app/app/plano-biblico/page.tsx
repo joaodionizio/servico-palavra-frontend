@@ -235,6 +235,11 @@ export default function PlanoBiblicoPage() {
           <p className="text-sm font-bold uppercase tracking-widest text-[#C99600] dark:text-[#FFCC00]">Plano bíblico</p>
           <h1 className="mt-3 break-words text-3xl font-black text-[var(--sp-brand)] dark:text-sky-100">Plano bíblico de {formatPlanoDuracao(planoAtivo)}</h1>
           <p className="mt-3 text-gray-500 dark:text-slate-300">Leitura do dia, progresso e cronograma resumido.</p>
+          {planoAtivo.dataInicio && (
+            <p className="mt-1 text-sm text-gray-500 dark:text-slate-300">
+              Início em <time dateTime={planoAtivo.dataInicio}>{planoAtivo.dataInicio.split("-").reverse().join("/")}</time>
+            </p>
+          )}
         </div>
         <LinkButton href="/app/plano-biblico/configurar" variant="secondary" className="sm:shrink-0">
           Alterar plano

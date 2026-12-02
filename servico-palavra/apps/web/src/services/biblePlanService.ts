@@ -14,7 +14,6 @@ type BackendCreatePlanPayload = {
   nome: string;
   duracaoAnos: number;
   duracaoMeses: number;
-  dataInicio: string;
 };
 
 type BackendChangePlanPayload = {
@@ -118,10 +117,6 @@ function getDurationParts(duracaoMeses: number) {
     duracaoAnos: Math.floor(duracaoMeses / 12),
     duracaoMeses: duracaoMeses % 12
   };
-}
-
-function getTodayIsoDate() {
-  return new Date().toISOString().slice(0, 10);
 }
 
 function getDuracaoPlano(duracaoAnos: number, duracaoMeses: number, duracaoDias: number): DuracaoPlano {
@@ -290,8 +285,7 @@ function getDebuggablePlanError(error: unknown) {
 function toCreatePayload(payload: CriarPlanoBiblicoPayload): BackendCreatePlanPayload {
   return {
     nome: payload.nome,
-    ...getDurationParts(payload.duracaoMeses),
-    dataInicio: getTodayIsoDate()
+    ...getDurationParts(payload.duracaoMeses)
   };
 }
 

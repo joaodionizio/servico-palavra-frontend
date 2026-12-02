@@ -1,5 +1,7 @@
 import { expect, test, type Page, type Route } from "@playwright/test";
 
+test.use({ timezoneId: "America/Sao_Paulo" });
+
 const usuario = {
   id: "00000000-0000-0000-0000-000000000001",
   nome: "Pessoa Teste",
@@ -88,11 +90,13 @@ async function json(route: Route, body: unknown, status = 200) {
 type MockOptions = {
   mutationFails?: boolean;
   mutationDelayMs?: number;
+  startsWithoutPlan?: boolean;
 };
 
 async function mockApi(page: Page, options: MockOptions = {}) {
   let scheduleGets = 0;
   let mutationCompleted = false;
+  let planExists = !options.startsWithoutPlan;
 
   await page.route("**/mock-api/**", async (route) => {
     const request = route.request();
@@ -115,6 +119,13 @@ async function mockApi(page: Page, options: MockOptions = {}) {
     }
 
     if (path.endsWith("/api/planos-biblicos/ativo")) {
+      return planExists
+        ? json(route, { success: true, data: planoAtivo })
+        : json(route, { success: false }, 404);
+    }
+
+    if (path.endsWith("/api/planos-biblicos") && request.method() === "POST") {
+      planExists = true;
       return json(route, { success: true, data: planoAtivo });
     }
 
@@ -164,6 +175,29 @@ function getDayOneScheduleButton(page: Page) {
 function getDayTwoRow(page: Page) {
   return page.locator(".schedule-row").filter({ hasText: "Dia 2" });
 }
+
+test("cria sem enviar data inicial e exibe a data civil retornada pela API", async ({ page }) => {
+  await page.clock.setFixedTime(new Date("2026-10-30T00:30:00Z"));
+  await mockApi(page, { startsWithoutPlan: true });
+  await signIn(page);
+  await page.goto("/app/plano-biblico/configurar");
+
+  const creationRequest = page.waitForRequest(
+    (request) => request.method() === "POST" && new URL(request.url()).pathname.endsWith("/api/planos-biblicos")
+  );
+  await page.getByRole("button", { name: "Criar plano", exact: true }).click();
+
+  expect((await creationRequest).postDataJSON()).toEqual({
+    nome: "Plano bíblico de 1 ano",
+    duracaoAnos: 1,
+    duracaoMeses: 0
+  });
+  await expect(page).toHaveURL(/\/app\/plano-biblico$/);
+  const startDate = page.locator("time");
+  await expect(startDate).toHaveText("29/10/2026");
+  await expect(startDate).toHaveAttribute("datetime", "2026-10-29");
+  await expect(getDayTwoRow(page).getByText("2026-10-30", { exact: true })).toBeVisible();
+});
 
 test("concluir leitura reconcilia datas adaptativas sem reload e mostra feedback", async ({ page }) => {
   const api = await mockApi(page, { mutationDelayMs: 350 });
