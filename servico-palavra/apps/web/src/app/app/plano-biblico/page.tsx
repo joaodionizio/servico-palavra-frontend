@@ -220,9 +220,10 @@ export default function PlanoBiblicoPage() {
           <p className="text-sm font-bold uppercase tracking-widest text-[#C99600] dark:text-[#FFCC00]">Plano bíblico</p>
           <h1 className="mt-3 text-3xl font-black text-[var(--sp-brand)] dark:text-sky-100">Plano Bíblico</h1>
           <p className="mt-3 max-w-2xl text-gray-500 dark:text-slate-300">Configure seu plano apenas quando desejar iniciar este módulo.</p>
-          <LinkButton href="/app/plano-biblico/configurar" variant="primary" className="mt-6">
-            Criar plano
-          </LinkButton>
+          <div className="mt-6 flex flex-wrap gap-2">
+            <LinkButton href="/app/plano-biblico/configurar" variant="primary">Criar plano</LinkButton>
+            <LinkButton href="/app/plano-biblico/historico" variant="secondary">Histórico de planos</LinkButton>
+          </div>
         </Card>
       </div>
     );
@@ -241,9 +242,10 @@ export default function PlanoBiblicoPage() {
             </p>
           )}
         </div>
-        <LinkButton href="/app/plano-biblico/configurar" variant="secondary" className="sm:shrink-0">
-          Alterar plano
-        </LinkButton>
+        <div className="flex flex-wrap gap-2 sm:shrink-0">
+          <LinkButton href="/app/plano-biblico/configurar" variant="secondary">Alterar plano</LinkButton>
+          <LinkButton href="/app/plano-biblico/historico" variant="secondary">Histórico de planos</LinkButton>
+        </div>
       </div>
       {actionNotice && <StatusNotice variant={actionNotice.variant}>{actionNotice.message}</StatusNotice>}
       {planoAtivo.leituraHoje ? (

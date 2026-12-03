@@ -20,6 +20,7 @@ type BackendChangePlanPayload = {
   duracaoAnos: number;
   duracaoMeses: number;
   modo: 1 | 2;
+  planoAtivoId: string;
 };
 
 export class BiblePlanNotFoundError extends Error {
@@ -33,6 +34,13 @@ export class BiblePlanUnauthorizedError extends Error {
   constructor() {
     super("Entre na sua conta para acessar o plano bíblico.");
     this.name = "BiblePlanUnauthorizedError";
+  }
+}
+
+export class BiblePlanConflictError extends Error {
+  constructor() {
+    super("O plano ativo mudou. Confira o plano atual antes de salvar novamente.");
+    this.name = "BiblePlanConflictError";
   }
 }
 
@@ -289,10 +297,11 @@ function toCreatePayload(payload: CriarPlanoBiblicoPayload): BackendCreatePlanPa
   };
 }
 
-function toChangePayload(payload: AlterarPlanoBiblicoPayload): BackendChangePlanPayload {
+function toChangePayload(planoAtivoId: string, payload: AlterarPlanoBiblicoPayload): BackendChangePlanPayload {
   return {
     ...getDurationParts(payload.duracaoMeses),
-    modo: payload.manterProgresso ? 1 : 2
+    modo: payload.manterProgresso ? 1 : 2,
+    planoAtivoId
   };
 }
 
@@ -315,6 +324,17 @@ export async function getCronograma(planoId?: string): Promise<DiaPlanoBiblico[]
   }
 }
 
+export async function getHistoricoPlanos(): Promise<PlanoBiblico[]> {
+  try {
+    const response = await api.get<ApiEnvelope<unknown[]>>("/api/planos-biblicos/me/historico");
+    return (unwrap(response) ?? [])
+      .map((plano) => normalizePlano(plano))
+      .filter((plano) => plano.status?.toLowerCase() === "substituido");
+  } catch (error) {
+    translateApiError(error);
+  }
+}
+
 export async function criarPlano(payload: CriarPlanoBiblicoPayload) {
   try {
     const response = await api.post<ApiEnvelope<unknown>, BackendCreatePlanPayload>("/api/planos-biblicos", toCreatePayload(payload));
@@ -324,11 +344,14 @@ export async function criarPlano(payload: CriarPlanoBiblicoPayload) {
   }
 }
 
-export async function alterarPlano(payload: AlterarPlanoBiblicoPayload) {
+export async function alterarPlano(planoAtivoId: string, payload: AlterarPlanoBiblicoPayload) {
   try {
-    const response = await api.post<ApiEnvelope<unknown>, BackendChangePlanPayload>("/api/planos-biblicos/alterar", toChangePayload(payload));
+    const response = await api.post<ApiEnvelope<unknown>, BackendChangePlanPayload>("/api/planos-biblicos/alterar", toChangePayload(planoAtivoId, payload));
     return normalizePlano(unwrap(response));
   } catch (error) {
+    if (error instanceof ApiError && error.status === 409) {
+      throw new BiblePlanConflictError();
+    }
     throw getDebuggablePlanError(error);
   }
 }
