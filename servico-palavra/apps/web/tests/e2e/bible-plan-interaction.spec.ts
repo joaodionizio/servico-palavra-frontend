@@ -237,7 +237,7 @@ test("cria sem enviar data inicial e exibe a data civil retornada pela API", asy
     duracaoMeses: 0
   });
   await expect(page).toHaveURL(/\/app\/plano-biblico$/);
-  const startDate = page.locator("time");
+  const startDate = page.locator("time[datetime='2026-10-29']");
   await expect(startDate).toHaveText("29/10/2026");
   await expect(startDate).toHaveAttribute("datetime", "2026-10-29");
   await expect(getDayTwoRow(page).getByText("2026-10-30", { exact: true })).toBeVisible();

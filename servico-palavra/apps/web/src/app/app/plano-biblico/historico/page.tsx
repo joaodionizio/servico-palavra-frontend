@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { PlanEndDate } from "@/components/plano-biblico/PlanEndDate";
 import { MonthlySchedule } from "@/components/plano-biblico/MonthlySchedule";
 import { Button, LinkButton } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -81,6 +82,7 @@ export default function HistoricoPlanoBiblicoPage() {
             </select>
           </label>
         )}
+        <PlanEndDate date={planos?.find((plano) => plano.id === planoId)?.dataFimPrevista} className="mt-3 text-sm text-slate-600 dark:text-slate-300" />
       </Card>
       {failed ? (
         <div className="grid gap-3">

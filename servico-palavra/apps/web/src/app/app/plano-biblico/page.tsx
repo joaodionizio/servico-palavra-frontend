@@ -6,6 +6,8 @@ import { Card } from "@/components/ui/Card";
 import { StatusNotice } from "@/components/ui/StatusNotice";
 import { CalendarAdjustment } from "@/components/plano-biblico/CalendarAdjustment";
 import { useAuth } from "@/hooks/useAuth";
+import { ApiError } from "@/lib/api";
+import { PlanEndDate } from "@/components/plano-biblico/PlanEndDate";
 import { BibleProgressCard } from "@/components/plano-biblico/BibleProgressCard";
 import { DailyReadingCard } from "@/components/plano-biblico/DailyReadingCard";
 import { ScheduleTable } from "@/components/plano-biblico/ScheduleTable";
@@ -31,9 +33,9 @@ async function fetchPlanoData() {
 
 function buildScheduleState(plano: PlanoBiblico, dias: DiaPlanoBiblico[]) {
   const sorted = [...dias].sort((a, b) => a.dia - b.dia);
-  const leituraHoje = sorted.find((dia) => dia.status === "pendente") ?? sorted[0];
+  const leituraHoje = sorted.find((dia) => dia.status === "pendente");
   const diasConcluidos = sorted.filter((dia) => dia.status === "concluido").length;
-  const totalDias = plano.totalDias || sorted.length;
+  const totalDias = sorted.length;
   const progresso = totalDias > 0 ? (diasConcluidos / totalDias) * 100 : 0;
   const sequencia = sorted.findIndex((dia) => dia.status !== "concluido");
 
@@ -159,6 +161,12 @@ export default function PlanoBiblicoPage() {
         await desmarcarDia(dia.actionId ?? dia.id);
       }
     } catch (toggleError) {
+      if (toggleError instanceof ApiError && toggleError.status === 409) {
+        await retryPlano();
+        setActionNotice({ variant: "info", message: "O plano ativo mudou. Consulte as leituras do plano atual." });
+        setCompletingDayId(null);
+        return;
+      }
       setPlanoAtivo(previousPlan);
       setDiasPlano(previousDays);
       setActionNotice({
@@ -262,11 +270,12 @@ export default function PlanoBiblicoPage() {
               Início em <time dateTime={planoAtivo.dataInicio}>{planoAtivo.dataInicio.split("-").reverse().join("/")}</time>
             </p>
           )}
+          <PlanEndDate date={planoAtivo.dataFimPrevista} className="mt-1 text-sm text-slate-600 dark:text-slate-300" />
         </div>
         <div className="flex max-w-full flex-wrap gap-2 sm:justify-end">
           {usuario?.id && planoAtivo.id && (
             <CalendarAdjustment key={`${usuario.id}/${planoAtivo.id}`} userId={usuario.id} planId={planoAtivo.id}
-              refresh={refreshCalendar} manual disabled={Boolean(completingDayId)} />
+              atrasos={planoAtivo.calendarioAtrasos} refresh={refreshCalendar} manual disabled={Boolean(completingDayId)} />
           )}
           <LinkButton href="/app/plano-biblico/configurar" variant="secondary">Alterar plano</LinkButton>
           <LinkButton href="/app/plano-biblico/historico" variant="secondary">Histórico de planos</LinkButton>
@@ -274,11 +283,17 @@ export default function PlanoBiblicoPage() {
       </div>
       {actionNotice && <StatusNotice variant={actionNotice.variant}>{actionNotice.message}</StatusNotice>}
       {planoAtivo.leituraHoje ? (
-        <DailyReadingCard dia={planoAtivo.leituraHoje} onToggle={handleToggleDay} loading={completingDayId === planoAtivo.leituraHoje.id} />
+        <DailyReadingCard dia={planoAtivo.leituraHoje} onToggle={completingDayId ? undefined : handleToggleDay} loading={completingDayId === planoAtivo.leituraHoje.id} />
       ) : (
         <Card>
-          <h2 className="text-2xl font-black text-[var(--sp-brand)] dark:text-sky-100">Base bíblica indisponível</h2>
-          <p className="mt-3 text-gray-500 dark:text-slate-300">Não há leituras disponíveis para este plano no momento. Tente atualizar a página ou configurar um novo plano.</p>
+          <h2 className="text-2xl font-black text-[var(--sp-brand)] dark:text-sky-100">
+            {diasPlano.length > 0 ? "Plano concluído" : "Base bíblica indisponível"}
+          </h2>
+          <p className="mt-3 text-gray-500 dark:text-slate-300">
+            {diasPlano.length > 0
+              ? "Todas as leituras deste plano foram concluídas. Você pode consultá-las no cronograma."
+              : "Não há leituras disponíveis para este plano no momento."}
+          </p>
         </Card>
       )}
       <BibleProgressCard plano={planoAtivo} />

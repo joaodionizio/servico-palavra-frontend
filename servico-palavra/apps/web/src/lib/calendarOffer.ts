@@ -6,15 +6,21 @@ function offerKey(userId: string) {
   return `${prefix}:oferta:${userId}`;
 }
 
+function sessionKey(userId: string) {
+  return `${prefix}:sessao:${userId}`;
+}
+
 function decisionKey(userId: string, planId: string) {
   return `${prefix}:decisao:${userId}:${planId}`;
 }
 
-export function canCheckCalendarOffer(userId: string) {
+export function getCalendarOfferSession(userId: string) {
   try {
-    return Boolean(navigator.locks) && !localStorage.getItem(offerKey(userId));
+    const session = localStorage.getItem(sessionKey(userId)) ?? "1";
+    const storage = navigator.locks ? localStorage : sessionStorage;
+    return storage.getItem(offerKey(userId)) === session ? null : session;
   } catch {
-    return false;
+    return null;
   }
 }
 
@@ -26,14 +32,18 @@ export function hasCalendarDecision(userId: string, planId: string, today: strin
   }
 }
 
-export async function claimCalendarOffer(userId: string, planId: string, today: string, canOpen: () => boolean) {
+export async function claimCalendarOffer(
+  userId: string, planId: string, today: string, session: string, canOpen: () => boolean
+) {
   try {
-    if (!navigator.locks) return false;
-    return await navigator.locks.request(offerKey(userId), () => {
-      if (!canOpen() || !canCheckCalendarOffer(userId) || hasCalendarDecision(userId, planId, today)) return false;
-      localStorage.setItem(offerKey(userId), "1");
+    const locks = navigator.locks;
+    function claim() {
+      if (!canOpen() || getCalendarOfferSession(userId) !== session || hasCalendarDecision(userId, planId, today)) return false;
+      (locks ? localStorage : sessionStorage).setItem(offerKey(userId), session);
       return true;
-    });
+    }
+
+    return locks ? await locks.request(offerKey(userId), claim) : claim();
   } catch {
     return false;
   }
@@ -47,10 +57,12 @@ export function saveCalendarDecision(userId: string, planId: string, today: stri
   }
 }
 
-export async function resetCalendarOffer(userId: string) {
+export function resetCalendarOffer(userId: string) {
   if (!userId) return;
   try {
-    if (navigator.locks) await navigator.locks.request(offerKey(userId), () => localStorage.removeItem(offerKey(userId)));
+    // A sessão da oferta muda sem aguardar um lock retido em outra aba.
+    // Uma aba da sessão anterior pode gravar seu marcador antigo sem consumir a nova sessão.
+    localStorage.setItem(sessionKey(userId), globalThis.crypto?.randomUUID?.() ?? `${Date.now()}-${Math.random()}`);
   } catch {
     // A autenticação não depende da disponibilidade do armazenamento.
   }

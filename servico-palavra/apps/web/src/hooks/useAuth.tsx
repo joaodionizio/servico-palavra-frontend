@@ -116,7 +116,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         const priorUserId = currentSession.current.usuario?.id;
         const usuario = await operation(generation, controller.signal);
         const offerOwner = usuario?.id ?? priorUserId;
-        if (offerOwner) await resetCalendarOffer(offerOwner);
+        if (offerOwner) resetCalendarOffer(offerOwner);
         if (lifetime.current !== owner) throw new SessionChangedError();
         pendingGetMe.current = null;
         publishSession(usuario, usuario ? "authenticated" : "signed-out");
@@ -179,7 +179,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const redirectTarget = pathname === "/login" ? "/login?expired=1" : `/login?expired=1&redirect=${encodeURIComponent(currentPath)}`;
 
       const priorUserId = currentSession.current.usuario?.id;
-      if (priorUserId) void resetCalendarOffer(priorUserId);
+      if (priorUserId) resetCalendarOffer(priorUserId);
       pendingGetMe.current = null;
       publishSession(null, "expired");
       router.replace(redirectTarget);

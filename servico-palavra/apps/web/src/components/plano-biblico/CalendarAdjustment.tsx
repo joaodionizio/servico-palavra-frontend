@@ -3,6 +3,8 @@
 import { useId, useLayoutEffect, useRef, type ReactNode } from "react";
 import { Button } from "@/components/ui/Button";
 import { StatusNotice } from "@/components/ui/StatusNotice";
+import { diferencaEmDiasCivis, formatDataCivil } from "@/lib/planoBiblico";
+import type { CalendarioAtrasosResumo } from "@/types/planoBiblico";
 import { useCalendarAdjustment } from "@/hooks/useCalendarAdjustment";
 import type { CalendarSimulation } from "@/services/calendarAdjustmentService";
 
@@ -11,6 +13,7 @@ type Props = {
   planId: string;
   manual?: boolean;
   disabled?: boolean;
+  atrasos?: CalendarioAtrasosResumo;
   refresh: (isCurrent: () => boolean) => Promise<void>;
 };
 
@@ -23,30 +26,39 @@ const pendingDescriptions = {
 } as const;
 
 function CivilDate({ date }: { date: string }) {
-  return <time dateTime={date}>{date.split("-").reverse().join("/")}</time>;
+  return <time dateTime={date}>{formatDataCivil(date)}</time>;
 }
 
 function Forecast({ simulation }: { simulation: CalendarSimulation }) {
+  const difference = diferencaEmDiasCivis(simulation.situacao.dataFimPrevista, simulation.dataFimEstimada);
+  const days = Math.abs(difference);
+  const variation = difference === 0
+    ? "A previsão de término permanece a mesma."
+    : `${days} ${days === 1 ? "dia" : "dias"} a ${difference > 0 ? "mais" : "menos"} na previsão de término.`;
+
   return (
-    <dl className="grid grid-cols-2 divide-x divide-slate-200 rounded-2xl border border-slate-200 bg-slate-50 text-sm dark:divide-slate-700 dark:border-slate-700 dark:bg-slate-900">
-      <div className="px-3 py-3.5 sm:px-4">
-        <dt className="font-semibold text-slate-600 dark:text-slate-300">Previsão atual</dt>
-        <dd className="mt-1 text-base font-black tabular-nums text-[var(--sp-brand)] dark:text-sky-100">
-          <CivilDate date={simulation.situacao.dataFimPrevista} />
-        </dd>
-      </div>
-      <div className="px-3 py-3.5 sm:px-4">
-        <dt className="font-semibold text-slate-600 dark:text-slate-300">Nova previsão</dt>
-        <dd className="mt-1 text-base font-black tabular-nums text-[var(--sp-brand)] dark:text-sky-100">
-          <CivilDate date={simulation.dataFimEstimada} />
-        </dd>
-      </div>
-    </dl>
+    <div>
+      <dl className="grid grid-cols-2 divide-x divide-slate-200 rounded-2xl border border-slate-200 bg-slate-50 text-sm dark:divide-slate-700 dark:border-slate-700 dark:bg-slate-900">
+        <div className="px-3 py-3.5 sm:px-4">
+          <dt className="font-semibold text-slate-600 dark:text-slate-300">Previsão atual</dt>
+          <dd className="mt-1 text-base font-black tabular-nums text-[var(--sp-brand)] dark:text-sky-100">
+            <CivilDate date={simulation.situacao.dataFimPrevista} />
+          </dd>
+        </div>
+        <div className="px-3 py-3.5 sm:px-4">
+          <dt className="font-semibold text-slate-600 dark:text-slate-300">Nova previsão</dt>
+          <dd className="mt-1 text-base font-black tabular-nums text-[var(--sp-brand)] dark:text-sky-100">
+            <CivilDate date={simulation.dataFimEstimada} />
+          </dd>
+        </div>
+      </dl>
+      <p className="mt-2 text-xs text-slate-600 dark:text-slate-300">{variation}</p>
+    </div>
   );
 }
 
-export function CalendarAdjustment({ userId, planId, manual, disabled = false, refresh }: Props) {
-  const flow = useCalendarAdjustment({ userId, planId, enabled: !disabled, refresh });
+export function CalendarAdjustment({ userId, planId, manual, disabled = false, refresh, atrasos }: Props) {
+  const flow = useCalendarAdjustment({ userId, planId, enabled: !disabled, refresh, ...atrasos });
   const { step } = flow;
   const titleId = useId();
   const descriptionId = useId();
@@ -119,7 +131,7 @@ export function CalendarAdjustment({ userId, planId, manual, disabled = false, r
       title = "Manter seu calendário?";
       description = "As datas das leituras permanecerão como estão. Você poderá reajustar seu calendário quando desejar na página do Plano Bíblico.";
       actions = (<>
-        <Button type="button" onClick={flow.keep}>Confirmar manutenção</Button>
+        <Button type="button" onClick={flow.keep}>Manter meu calendário</Button>
         <Button type="button" variant="secondary" onClick={flow.back}>Voltar</Button>
       </>);
       break;
@@ -188,7 +200,9 @@ export function CalendarAdjustment({ userId, planId, manual, disabled = false, r
             </p>
           </div>
           {content}
-          {actions && <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">{actions}</div>}
+          {actions && <div className={step.kind === "choice" && step.simulation.temAlteracoes
+            ? "grid gap-2 sm:grid-cols-2"
+            : "flex flex-col gap-2 sm:flex-row sm:flex-wrap"}>{actions}</div>}
         </div>
       </dialog>
     )}

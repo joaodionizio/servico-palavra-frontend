@@ -23,6 +23,8 @@ type MockOptions = {
   holdFirstSimulation?: ReturnType<typeof gate>;
   holdConfirmation?: ReturnType<typeof gate>;
   expired?: boolean;
+  inlineSignals?: boolean;
+  estimatedEnd?: string;
 };
 
 async function mockCalendar(context: BrowserContext, options: MockOptions = {}) {
@@ -39,9 +41,11 @@ async function mockCalendar(context: BrowserContext, options: MockOptions = {}) 
     const request = route.request();
     const path = new URL(request.url()).pathname.replace("/mock-api", "");
     const ok = (data: unknown) => route.fulfill({ json: { success: true, data } });
+    const overdue = applied ? 0 : options.overdue ?? 5;
     const plan = {
       id: activePlan, nome: "Plano Pastoral", duracaoDias: 30, duracaoMeses: 1,
-      dataInicio: "2026-11-25", dataFimPrevista: end, status: "Ativo", totalDias: 30, diasConcluidos: 1
+      dataInicio: "2026-11-25", dataFimPrevista: end, status: "Ativo", totalDias: 30, diasConcluidos: 1,
+      calendarioAtrasos: options.inlineSignals ? { hoje: today, diasEmAtraso: overdue } : undefined
     };
     const days = [
       { id: "history", diaNumero: 1, dataPrevista: historyDate, leiturasTexto: "São João 1", concluido: true },
@@ -65,7 +69,6 @@ async function mockCalendar(context: BrowserContext, options: MockOptions = {}) 
     if (options.expired) return route.fulfill({ status: 401, json: { errors: ["Sessão expirada."] } });
     if (planId !== activePlan) return route.fulfill({ status: 404 });
 
-    const overdue = applied ? 0 : options.overdue ?? 5;
     const situation = { planoId: planId, hoje: today, diasEmAtraso: overdue, leiturasPendentes: 29,
       dataFimPrevista: end, podeSimular: overdue > 0 };
     if (action === "atrasos") {
@@ -76,7 +79,7 @@ async function mockCalendar(context: BrowserContext, options: MockOptions = {}) 
       const count = ++simulationCount;
       if (count === 1 && options.holdFirstSimulation) await options.holdFirstSimulation.untilReleased;
       await ok({
-        situacao: situation, dataFimEstimada: overdue > 0 ? newEnd : end,
+        situacao: situation, dataFimEstimada: overdue > 0 ? options.estimatedEnd ?? newEnd : end,
         temAlteracoes: overdue > 0, tokenSimulacao: overdue > 0 ? `simulacao-${count}` : null
       }).catch(() => undefined);
       return;
@@ -184,7 +187,7 @@ test("manter exige confirmação, respeita conta, plano e dia civil e libera a a
   await dialog(page).getByRole("button", { name: "Voltar" }).click();
   await keepOption.click();
   expect(await page.evaluate(() => Object.keys(localStorage).some((key) => key.includes(":decisao:")))).toBe(false);
-  await dialog(page).getByRole("button", { name: "Confirmar manutenção" }).click();
+  await dialog(page).getByRole("button", { name: "Manter meu calendário" }).click();
   await expect(dialog(page)).toContainText("Calendário mantido");
   await dismiss(page);
 
@@ -341,6 +344,14 @@ for (const width of [320, 390, 768, 1024, 1440]) {
     await dismiss(page);
     const trigger = page.getByRole("button", { name: "Reajustar calendário", exact: true });
     await manual(page);
+    const adjust = dialog(page).getByRole("button", { name: "Reajustar meu calendário" });
+    const keep = dialog(page).getByRole("button", { name: "Manter calendário atual" });
+    await expect(adjust).toBeVisible();
+    const adjustBox = (await adjust.boundingBox())!;
+    const keepBox = (await keep.boundingBox())!;
+    expect(Math.abs(adjustBox.width - keepBox.width)).toBeLessThan(1);
+    if (width >= 640) expect(Math.abs(adjustBox.y - keepBox.y)).toBeLessThan(1);
+    else expect(keepBox.y).toBeGreaterThan(adjustBox.y);
     const box = await dialog(page).boundingBox();
     expect(box).not.toBeNull();
     expect(box!.x).toBeGreaterThanOrEqual(0);
@@ -356,5 +367,92 @@ for (const width of [320, 390, 768, 1024, 1440]) {
     await page.keyboard.press("Escape");
     await expect(dialog(page)).toHaveCount(0);
     await expect(trigger).toBeFocused();
+  });
+}
+
+test("sinal no dashboard e no plano elimina a consulta de atrasos e compartilha a simulação pendente", async ({ context, page }) => {
+  const hold = gate();
+  const api = await mockCalendar(context, { inlineSignals: true, holdFirstSimulation: hold });
+  try {
+    await page.goto("/app");
+    await expect.poll(() => api.simulations).toBe(1);
+    await page.getByRole("link", { name: "Plano", exact: true }).click();
+    await expect(page.getByRole("button", { name: "Reajustar calendário", exact: true })).toBeVisible();
+  } finally {
+    hold.release();
+  }
+  await expect(dialog(page).getByRole("heading", { name: "Vamos retomar sua caminhada?" })).toBeVisible();
+  expect(api.statuses).toBe(0);
+  expect(api.simulations).toBe(1);
+});
+
+test("sinal de zero atrasos dispensa chamadas extras, inclusive ao navegar para o plano", async ({ context, page }) => {
+  const api = await mockCalendar(context, { inlineSignals: true, overdue: 0 });
+  await page.goto("/app");
+  await page.getByRole("link", { name: "Plano", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Reajustar calendário", exact: true })).toBeVisible();
+  await expect(dialog(page)).toHaveCount(0);
+  expect(api.statuses).toBe(0);
+  expect(api.simulations).toBe(0);
+  await manual(page);
+  await expect(dialog(page)).toContainText("Nenhum reajuste está disponível");
+  expect(api.statuses).toBe(0);
+  expect(api.simulations).toBe(1);
+});
+
+test("sem Web Locks, a oferta ocorre uma vez por aba na sessão", async ({ context, page }) => {
+  await context.addInitScript(() => Object.defineProperty(navigator, "locks", { value: undefined }));
+  const api = await mockCalendar(context, { inlineSignals: true });
+  await page.goto("/app");
+  await expect(dialog(page)).toBeVisible();
+  await dismiss(page);
+  await page.getByRole("link", { name: "Plano", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Reajustar calendário", exact: true })).toBeVisible();
+  await expect(dialog(page)).toHaveCount(0);
+  expect(api.simulations).toBe(1);
+  const another = await context.newPage();
+  await another.goto(planPage);
+  await expect(dialog(another)).toBeVisible();
+  expect(api.simulations).toBe(2);
+});
+
+test("login e logout não esperam pelo bloqueio da oferta em outra aba", async ({ context, page }) => {
+  await mockCalendar(context, { inlineSignals: true, overdue: 0 });
+  const lockHolder = await context.newPage();
+  await lockHolder.goto("/login");
+  await lockHolder.evaluate(async (key) => {
+    let release!: () => void;
+    const held = new Promise<void>((resolve) => { release = resolve; });
+    window.addEventListener("calendar-test-release", release, { once: true });
+    await new Promise<void>((ready) => {
+      void navigator.locks.request(key, () => {
+        ready();
+        return held;
+      });
+    });
+  }, `servico-palavra:calendario:v1:oferta:${firstUser}`);
+  try {
+    await signIn(page);
+    await expect(page.getByRole("heading", { name: "Sua jornada de formação" })).toBeVisible();
+    await page.getByRole("button", { name: /Sair$/ }).click();
+    await expect(page).toHaveURL(/\/login$/);
+  } finally {
+    await lockHolder.evaluate(() => window.dispatchEvent(new Event("calendar-test-release")));
+  }
+});
+
+for (const { estimatedEnd, label } of [
+  { estimatedEnd: "2026-12-11", label: "1 dia a mais na previsão de término." },
+  { estimatedEnd: "2026-12-08", label: "2 dias a menos na previsão de término." },
+  { estimatedEnd: "2026-12-10", label: "A previsão de término permanece a mesma." }
+]) {
+  test(`diferença civil da previsão: ${label}`, async ({ context, page }) => {
+    await page.emulateMedia({ colorScheme: "dark" });
+    await page.setViewportSize({ width: 320, height: 580 });
+    await mockCalendar(context, { inlineSignals: true, estimatedEnd });
+    await page.goto(planPage);
+    await expect(dialog(page)).toContainText(label);
+    await chooseAdjustment(page);
+    await expect(dialog(page)).toContainText(label);
   });
 }

@@ -119,7 +119,7 @@ export function DashboardContent() {
   return (
     <div className="mx-auto max-w-6xl space-y-6 animate-fade-in sm:space-y-8">
       {usuario?.id && plan?.id && (
-        <CalendarAdjustment key={`${usuario.id}/${plan.id}`} userId={usuario.id} planId={plan.id} refresh={refreshCalendar} />
+        <CalendarAdjustment key={`${usuario.id}/${plan.id}`} userId={usuario.id} planId={plan.id} atrasos={plan.calendarioAtrasos} refresh={refreshCalendar} />
       )}
       <section className="dashboard-hero relative min-h-[380px] overflow-hidden rounded-[2rem] border border-slate-200/70 bg-[#FDFDFB] p-8 shadow-sm md:flex md:items-center md:p-14 dark:border-slate-800 dark:bg-slate-900/75">
         <div className="dashboard-ribbon" aria-hidden="true"><i /><i /><i /></div>

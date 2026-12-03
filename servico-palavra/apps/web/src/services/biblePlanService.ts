@@ -1,3 +1,4 @@
+import { readCalendarioAtrasos } from "@/lib/planoBiblico";
 import { api, ApiError } from "@/lib/api";
 import type { AlterarPlanoBiblicoPayload, CriarPlanoBiblicoPayload, DiaPlanoBiblico, DuracaoPlano, PlanoBiblico } from "@/types/planoBiblico";
 
@@ -240,7 +241,7 @@ function normalizePlano(value: unknown, dias: DiaPlanoBiblico[] = []): PlanoBibl
   const diasConcluidos = diasConcluidosFromApi >= 0 ? diasConcluidosFromApi : dias.filter((dia) => dia.status === "concluido").length;
   const progresso = readNumber(source, ["progresso", "Progresso", "percentualProgresso", "PercentualProgresso"], duracaoDias > 0 ? (diasConcluidos / duracaoDias) * 100 : 0);
   const leituraHojeValue = source.leituraHoje ?? source.LeituraHoje ?? source.diaAtual ?? source.DiaAtual ?? source.proximaLeitura ?? source.ProximaLeitura;
-  const leituraHoje = leituraHojeValue ? normalizeDia(leituraHojeValue) : dias.find((dia) => dia.status === "pendente") ?? dias[0];
+  const leituraHoje = leituraHojeValue ? normalizeDia(leituraHojeValue) : dias.find((dia) => dia.status === "pendente");
 
   return {
     id,
@@ -255,6 +256,7 @@ function normalizePlano(value: unknown, dias: DiaPlanoBiblico[] = []): PlanoBibl
     sequencia: readNumber(source, ["sequencia", "Sequencia", "sequenciaDias", "SequenciaDias"], diasConcluidos),
     dataInicio: readString(source, ["dataInicio", "DataInicio"], undefined),
     dataFimPrevista: readString(source, ["dataFimPrevista", "DataFimPrevista"], undefined),
+    calendarioAtrasos: readCalendarioAtrasos(source.calendarioAtrasos),
     status: readString(source, ["status", "Status"], undefined),
     leituraHoje
   };

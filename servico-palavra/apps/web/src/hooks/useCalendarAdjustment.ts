@@ -2,7 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ApiError, getSessionGeneration, SessionChangedError } from "@/lib/api";
-import { canCheckCalendarOffer, claimCalendarOffer, hasCalendarDecision, saveCalendarDecision } from "@/lib/calendarOffer";
+import { claimCalendarOffer, getCalendarOfferSession, hasCalendarDecision, saveCalendarDecision } from "@/lib/calendarOffer";
 import {
   confirmCalendarAdjustment, getCalendarStatus, simulateCalendarAdjustment,
   type CalendarAdjustmentResult, type CalendarSimulation, type CalendarStatus
@@ -25,6 +25,15 @@ type PendingConfirmation = {
 
 // Vive entre dashboard e plano na mesma aba. O token permanece só em memória.
 const pendingConfirmations = new Map<string, PendingConfirmation>();
+const automaticSimulations = new Map<string, Promise<CalendarSimulation>>();
+
+function simulateAutomaticOffer(planId: string, requestKey: string) {
+  const current = automaticSimulations.get(requestKey);
+  if (current) return current;
+  const request = simulateCalendarAdjustment(planId).finally(() => automaticSimulations.delete(requestKey));
+  automaticSimulations.set(requestKey, request);
+  return request;
+}
 
 function pendingFor(key: string, generation: number) {
   const pending = pendingConfirmations.get(key);
@@ -42,10 +51,12 @@ function hasUnknownResult(error: unknown) {
 const refreshedNotice = "Seu calendário mudou. Confira a proposta atualizada e confirme novamente se desejar.";
 const adjustedMessage = "Calendário reajustado. Suas leituras concluídas foram preservadas.";
 
-export function useCalendarAdjustment({ userId, planId, enabled, refresh }: {
+export function useCalendarAdjustment({ userId, planId, enabled, refresh, hoje, diasEmAtraso }: {
   userId: string;
   planId: string;
   enabled: boolean;
+  hoje?: string;
+  diasEmAtraso?: number;
   refresh: (isCurrent: () => boolean) => Promise<void>;
 }) {
   const [step, setStep] = useState<CalendarStep>({ kind: "closed" });
@@ -76,7 +87,9 @@ export function useCalendarAdjustment({ userId, planId, enabled, refresh }: {
   }, [cooldown]);
 
   useEffect(() => {
-    if (!userId || !enabled || !canCheckCalendarOffer(userId)) return;
+    if (!userId || !enabled || diasEmAtraso === 0) return;
+    const session = getCalendarOfferSession(userId) ?? "";
+    if (!session) return;
     const generation = getSessionGeneration();
     let cancelled = false;
     function canOpen() {
@@ -87,12 +100,11 @@ export function useCalendarAdjustment({ userId, planId, enabled, refresh }: {
 
     async function offer() {
       try {
-        const situation = await getCalendarStatus(planId);
-        if (!canOpen() || situation.diasEmAtraso === 0 || !situation.podeSimular
-          || hasCalendarDecision(userId, planId, situation.hoje)) return;
-        const simulation = await simulateCalendarAdjustment(planId);
+        const situation = hoje === undefined || diasEmAtraso === undefined ? await getCalendarStatus(planId) : { hoje, diasEmAtraso };
+        if (!canOpen() || situation.diasEmAtraso === 0 || hasCalendarDecision(userId, planId, situation.hoje)) return;
+        const simulation = await simulateAutomaticOffer(planId, `${key}/${generation}/${situation.hoje}`);
         if (!canOpen() || !simulation.temAlteracoes || simulation.situacao.diasEmAtraso === 0) return;
-        if (await claimCalendarOffer(userId, planId, simulation.situacao.hoje, canOpen) && canOpen()) {
+        if (await claimCalendarOffer(userId, planId, simulation.situacao.hoje, session, canOpen) && canOpen()) {
           setStep({ kind: "choice", simulation });
         }
       } catch {
@@ -102,7 +114,7 @@ export function useCalendarAdjustment({ userId, planId, enabled, refresh }: {
 
     void offer();
     return () => { cancelled = true; };
-  }, [enabled, key, planId, userId]);
+  }, [diasEmAtraso, enabled, hoje, key, planId, userId]);
 
   function showFailure(error: unknown, retry: NextAction, fallback: string) {
     if (error instanceof SessionChangedError || (error instanceof ApiError && error.status === 401)) return;
@@ -151,12 +163,13 @@ export function useCalendarAdjustment({ userId, planId, enabled, refresh }: {
 
   async function load(notice?: string) {
     const current = begin();
-    setStep({ kind: "status" });
+    setStep({ kind: "simulation" });
     const pending = pendingFor(key, current.generation);
     if (pending) {
       // Se outra tela enviou o POST, espere seu desfecho antes de ler o estado.
       try {
         if (pending.request) {
+          setStep({ kind: "status" });
           await pending.request;
           if (isCurrent(current)) {
             saveCalendarDecision(userId, planId, pending.simulation.situacao.hoje, "reajustar");
@@ -174,9 +187,6 @@ export function useCalendarAdjustment({ userId, planId, enabled, refresh }: {
     }
 
     try {
-      await getCalendarStatus(planId);
-      if (!isCurrent(current)) return;
-      setStep({ kind: "simulation" });
       const simulation = await simulateCalendarAdjustment(planId);
       if (isCurrent(current)) setStep({ kind: "choice", simulation, notice });
     } catch (error) {
