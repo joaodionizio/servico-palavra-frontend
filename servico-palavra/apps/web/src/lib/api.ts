@@ -66,11 +66,16 @@ type CsrfPayload = {
 
 export class ApiError extends Error {
   status: number;
+  retryAfterMs?: number;
 
-  constructor(message: string, status: number) {
+  constructor(message: string, status: number, retryAfter?: string | null) {
     super(message);
     this.name = "ApiError";
     this.status = status;
+    if (retryAfter) {
+      const delay = /^\d+$/.test(retryAfter) ? Number(retryAfter) * 1000 : Date.parse(retryAfter) - Date.now();
+      if (Number.isFinite(delay)) this.retryAfterMs = Math.max(0, delay);
+    }
   }
 }
 
@@ -228,7 +233,7 @@ function getErrorMessage(data: ApiEnvelope<unknown>) {
 
 async function readCsrfToken(response: Response) {
   if (!response.ok) {
-    throw new ApiError("Nao foi possivel preparar a seguranca da requisicao.", response.status);
+    throw new ApiError("Nao foi possivel preparar a seguranca da requisicao.", response.status, response.headers.get("Retry-After"));
   }
 
   const data = (await response.json()) as ApiEnvelope<CsrfPayload> & CsrfPayload;
@@ -406,7 +411,7 @@ async function request<T>(path: string, options: RequestOptions = {}, generation
       expireSession(message);
     }
 
-    throw new ApiError(message, response.status);
+    throw new ApiError(message, response.status, response.headers.get("Retry-After"));
   }
 
   const data = response.status === 204

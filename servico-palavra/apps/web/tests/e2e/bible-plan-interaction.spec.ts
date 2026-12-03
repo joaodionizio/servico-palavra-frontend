@@ -61,10 +61,7 @@ const reconciledDays = [
     ...initialDays[0],
     concluido: true
   },
-  {
-    ...initialDays[1],
-    dataPrevista: "2026-11-03"
-  }
+  initialDays[1]
 ];
 
 const dashboard = {
@@ -246,7 +243,7 @@ test("cria sem enviar data inicial e exibe a data civil retornada pela API", asy
   await expect(getDayTwoRow(page).getByText("2026-10-30", { exact: true })).toBeVisible();
 });
 
-test("concluir leitura reconcilia datas adaptativas sem reload e mostra feedback", async ({ page }) => {
+test("concluir leitura preserva datas e reconcilia progresso sem recarregar a página", async ({ page }) => {
   const api = await mockApi(page, { mutationDelayMs: 350 });
   await signIn(page);
   await page.goto("/app/plano-biblico");
@@ -262,9 +259,8 @@ test("concluir leitura reconcilia datas adaptativas sem reload e mostra feedback
   await expect(scheduleButton).toContainText("Salvando");
 
   const successNotice = page.locator('.status-notice[role="status"]');
-  await expect(successNotice).toContainText("Leitura concluída. O cronograma foi ajustado com as novas datas.");
-  await expect(dayTwoRow.getByText("2026-11-03", { exact: true })).toBeVisible();
-  await expect(dayTwoRow.getByText("2026-10-30", { exact: true })).toHaveCount(0);
+  await expect(successNotice).toContainText("Leitura concluída.");
+  await expect(dayTwoRow.getByText("2026-10-30", { exact: true })).toBeVisible();
   expect(api.getScheduleGets()).toBeGreaterThanOrEqual(2);
 });
 
@@ -299,6 +295,7 @@ test("consulta um plano substituído sem oferecer alterações de progresso", as
   const plan = page.getByRole("combobox", { name: "Plano substituído" });
   await expect(plan).toHaveValue(planoHistorico.id);
   await expect(plan.getByRole("option")).toHaveCount(1);
+  await expect(page.getByRole("button", { name: "Reajustar calendário" })).toHaveCount(0);
   await page.getByRole("button", { name: /Mês 1/ }).click();
   const schedule = page.getByRole("dialog");
   await expect(schedule.getByText("Êxodo 1", { exact: true })).toBeVisible();
@@ -324,5 +321,4 @@ test("falha ao concluir leitura restaura estado anterior e anuncia erro", async 
   await expect(getDayOneScheduleButton(page)).toBeEnabled();
   await expect(getDayOneScheduleButton(page)).toContainText("Concluir");
   await expect(dayTwoRow.getByText("2026-10-30", { exact: true })).toBeVisible();
-  await expect(dayTwoRow.getByText("2026-11-03", { exact: true })).toHaveCount(0);
 });

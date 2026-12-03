@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { createContext, useCallback, useContext, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { resetCalendarOffer } from "@/lib/calendarOffer";
 import { getMe, login, logout, register, updateMe } from "@/lib/auth";
 import {
   ApiError, AUTH_EXPIRED_EVENT, expireSession, getSessionGeneration, getSessionTransition,
@@ -112,7 +113,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     intent?.addEventListener("abort", cancel, listenerOptions);
     try {
       return await runSessionTransition(kind, async (generation) => {
+        const priorUserId = currentSession.current.usuario?.id;
         const usuario = await operation(generation, controller.signal);
+        const offerOwner = usuario?.id ?? priorUserId;
+        if (offerOwner) await resetCalendarOffer(offerOwner);
         if (lifetime.current !== owner) throw new SessionChangedError();
         pendingGetMe.current = null;
         publishSession(usuario, usuario ? "authenticated" : "signed-out");
@@ -174,6 +178,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const currentPath = `${pathname}${search}${hash}`;
       const redirectTarget = pathname === "/login" ? "/login?expired=1" : `/login?expired=1&redirect=${encodeURIComponent(currentPath)}`;
 
+      const priorUserId = currentSession.current.usuario?.id;
+      if (priorUserId) void resetCalendarOffer(priorUserId);
       pendingGetMe.current = null;
       publishSession(null, "expired");
       router.replace(redirectTarget);

@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import { Button, LinkButton } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { StatusNotice } from "@/components/ui/StatusNotice";
+import { CalendarAdjustment } from "@/components/plano-biblico/CalendarAdjustment";
+import { useAuth } from "@/hooks/useAuth";
 import { BibleProgressCard } from "@/components/plano-biblico/BibleProgressCard";
 import { DailyReadingCard } from "@/components/plano-biblico/DailyReadingCard";
 import { ScheduleTable } from "@/components/plano-biblico/ScheduleTable";
@@ -63,6 +65,7 @@ function getPlanoErrorState(loadError: unknown): { state: PlanoViewState; error:
 }
 
 export default function PlanoBiblicoPage() {
+  const { usuario } = useAuth();
   const [planoAtivo, setPlanoAtivo] = useState<PlanoBiblico | null>(null);
   const [diasPlano, setDiasPlano] = useState<DiaPlanoBiblico[]>([]);
   const [loading, setLoading] = useState(true);
@@ -115,8 +118,26 @@ export default function PlanoBiblicoPage() {
     }
   }
 
+  async function refreshCalendar(isCurrent: () => boolean) {
+    try {
+      const { plano, dias } = await fetchPlanoData();
+      if (!isCurrent()) return;
+      const next = buildScheduleState(plano, dias);
+      setPlanoAtivo(next.plano);
+      setDiasPlano(next.dias);
+      setActionNotice(null);
+    } catch (loadError) {
+      if (isCurrent() && loadError instanceof BiblePlanNotFoundError) {
+        setPlanoAtivo(null);
+        setDiasPlano([]);
+        return;
+      }
+      throw loadError;
+    }
+  }
+
   async function handleToggleDay(dia: DiaPlanoBiblico) {
-    if (!planoAtivo) {
+    if (!planoAtivo || completingDayId) {
       return;
     }
 
@@ -157,13 +178,13 @@ export default function PlanoBiblicoPage() {
         variant: "success",
         message:
           nextStatus === "concluido"
-            ? "Leitura concluída. O cronograma foi ajustado com as novas datas."
-            : "Leitura desmarcada. O cronograma foi realinhado."
+            ? "Leitura concluída."
+            : "Leitura desmarcada."
       });
     } catch {
       setActionNotice({
         variant: "info",
-        message: "Alteração salva. Não foi possível atualizar as novas datas agora; recarregue a página para sincronizar o cronograma."
+        message: "Leitura salva. Não foi possível atualizar a exibição do plano agora."
       });
     } finally {
       setCompletingDayId(null);
@@ -242,7 +263,11 @@ export default function PlanoBiblicoPage() {
             </p>
           )}
         </div>
-        <div className="flex flex-wrap gap-2 sm:shrink-0">
+        <div className="flex max-w-full flex-wrap gap-2 sm:justify-end">
+          {usuario?.id && planoAtivo.id && (
+            <CalendarAdjustment key={`${usuario.id}/${planoAtivo.id}`} userId={usuario.id} planId={planoAtivo.id}
+              refresh={refreshCalendar} manual disabled={Boolean(completingDayId)} />
+          )}
           <LinkButton href="/app/plano-biblico/configurar" variant="secondary">Alterar plano</LinkButton>
           <LinkButton href="/app/plano-biblico/historico" variant="secondary">Histórico de planos</LinkButton>
         </div>
