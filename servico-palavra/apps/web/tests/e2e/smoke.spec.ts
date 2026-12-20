@@ -533,3 +533,44 @@ for (const viewport of [
     expect(overflow).toBe(false);
   });
 }
+
+test("fragmento de recuperacao e removido antes do POST", async ({ page }) => {
+  const stats = await mockApi(page);
+  const token = "fragment-secret-token";
+  const requests: string[] = [];
+  const resetBodies: unknown[] = [];
+  page.on("request", (request) => {
+    requests.push(request.url());
+    if (request.method() === "POST" && request.url().includes("/api/auth/password/reset")) {
+      resetBodies.push(request.postDataJSON());
+    }
+  });
+  await page.goto(`/redefinir-senha#userId=11111111-2222-3333-4444-555555555555&token=${token}`);
+  await expect(page.getByLabel("Nova senha", { exact: true })).toBeVisible();
+  await expect(page).toHaveURL(/\/redefinir-senha$/);
+  expect(requests.some((url) => url.includes(token))).toBe(false);
+  await page.getByLabel("Nova senha", { exact: true }).fill("NovaSenha123");
+  await page.getByLabel("Confirme a nova senha").fill("NovaSenha123");
+  await page.getByRole("button", { name: "Redefinir senha" }).click();
+  await expect(page.getByRole("heading", { name: "Senha redefinida" })).toBeVisible();
+  expect(stats.resetPasswordCalls).toBe(1);
+  expect(resetBodies).toEqual([{ userId: "11111111-2222-3333-4444-555555555555", token, novaSenha: "NovaSenha123" }]);
+  expect(requests.every((url) => !url.includes(token))).toBe(true);
+  const stored = await page.evaluate((secret) =>
+    [...Object.values(localStorage), ...Object.values(sessionStorage), document.cookie].some((value) => value.includes(secret)), token);
+  expect(stored).toBe(false);
+});
+
+test("link antigo e limpo do historico e continua utilizavel", async ({ page, request }) => {
+  await mockApi(page);
+  const response = await request.get("/redefinir-senha");
+  expect(response.headers()["referrer-policy"]).toBe("no-referrer");
+  expect(response.headers()["cache-control"]).toContain("no-store");
+  await page.goto("/redefinir-senha?userId=11111111-2222-3333-4444-555555555555&token=legacy");
+  await expect(page.getByLabel("Nova senha", { exact: true })).toBeVisible();
+  await expect(page).toHaveURL(/\/redefinir-senha$/);
+  await page.getByLabel("Nova senha", { exact: true }).fill("NovaSenha123");
+  await page.getByLabel("Confirme a nova senha").fill("NovaSenha123");
+  await page.getByRole("button", { name: "Redefinir senha" }).click();
+  await expect(page.getByRole("heading", { name: "Senha redefinida" })).toBeVisible();
+});

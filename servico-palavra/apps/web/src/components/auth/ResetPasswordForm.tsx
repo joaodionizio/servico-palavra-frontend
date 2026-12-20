@@ -1,8 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
-import { FormEvent, useState } from "react";
+import { FormEvent, useLayoutEffect, useRef, useState } from "react";
 import { resetPassword } from "@/lib/auth";
 import { isStrongEnoughPassword, PASSWORD_REQUIREMENTS } from "@/lib/passwordPolicy";
 
@@ -25,9 +24,31 @@ function getResetErrorMessage(error: unknown) {
 }
 
 export function ResetPasswordForm() {
-  const params = useSearchParams();
-  const userId = params.get("userId")?.trim() ?? "";
-  const token = params.get("token")?.trim() ?? "";
+  const [link, setLink] = useState<{ userId: string; token: string } | null>(null);
+  const initialized = useRef(false);
+  useLayoutEffect(() => {
+    function readLink() {
+      const { hash, search, pathname } = window.location;
+      const fragment = new URLSearchParams(hash.slice(1));
+      const query = new URLSearchParams(search);
+      const params = hash ? fragment : query;
+      setLink({ userId: params.get("userId")?.trim() ?? "", token: params.get("token")?.trim() ?? "" });
+      if (hash || search) window.history.replaceState(window.history.state, "", pathname);
+    }
+    // Strict Mode can run the effect twice after the URL has been cleaned.
+    if (!initialized.current) {
+      initialized.current = true;
+      readLink();
+    }
+    window.addEventListener("hashchange", readLink);
+    window.addEventListener("popstate", readLink);
+    return () => {
+      window.removeEventListener("hashchange", readLink);
+      window.removeEventListener("popstate", readLink);
+    };
+  }, []);
+  const userId = link?.userId ?? "";
+  const token = link?.token ?? "";
   const invalidLink = !userId || !token;
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -66,6 +87,8 @@ export function ResetPasswordForm() {
       setLoading(false);
     }
   }
+
+  if (link === null) return <div className="p-8 text-sm text-slate-500">Carregando recuperação...</div>;
 
   if (invalidLink) {
     return (
