@@ -354,24 +354,24 @@ test("login oferece acesso por teclado ao fluxo de recuperacao", async ({ page }
 test("solicitacao de recuperacao mostra confirmacao generica", async ({ page }) => {
   const stats = await mockApi(page);
   await page.goto("/esqueci-senha");
-  await page.getByLabel("E-mail").fill("qualquer@example.com");
-  await page.getByRole("button", { name: "Enviar link de recuperação" }).click();
+  await page.getByLabel("Endereço de e-mail").fill("qualquer@example.com");
+  await page.getByRole("button", { name: "Solicitar recuperação" }).click();
 
   await expect(page.getByRole("status")).toContainText("Se existir uma conta com esse e-mail");
-  await expect(page.getByText("Por segurança, mostramos a mesma confirmação")).toBeVisible();
+  await expect(page.getByText("Por segurança, esta confirmação é a mesma")).toBeVisible();
   expect(stats.forgotPasswordCalls).toBe(1);
 });
 
 test("solicitacao bloqueia dupla submissao enquanto a API responde", async ({ page }) => {
   const stats = await mockApi(page, true, { forgotDelayMs: 500 });
   await page.goto("/esqueci-senha");
-  await page.getByLabel("E-mail").fill("qualquer@example.com");
+  await page.getByLabel("Endereço de e-mail").fill("qualquer@example.com");
 
-  const submit = page.getByRole("button", { name: "Enviar link de recuperação" });
+  const submit = page.getByRole("button", { name: "Solicitar recuperação" });
   await submit.click();
-  await expect(page.getByRole("button", { name: "Enviando instruções..." })).toBeDisabled();
+  await expect(page.getByRole("button", { name: "Aguardando resposta..." })).toBeDisabled();
   await expect(page.getByRole("status")).toBeVisible();
-  expect(stats.forgotPasswordCalls).toBe(1);
+  await expect.poll(() => stats.forgotPasswordCalls).toBe(1);
 });
 
 test("reset valido conclui sem autenticar automaticamente", async ({ page }) => {
@@ -438,7 +438,7 @@ test("recuperacao preserva dark mode e reduced motion quando ativos", async ({ p
   await page.goto("/esqueci-senha");
   await page.evaluate(() => document.documentElement.classList.add("dark"));
 
-  const submit = page.getByRole("button", { name: "Enviar link de recuperação" });
+  const submit = page.getByRole("button", { name: "Solicitar recuperação" });
   await expect(submit).toBeVisible();
 
   const styles = await submit.evaluate((element) => {
@@ -525,7 +525,7 @@ for (const viewport of [
     await page.setViewportSize(viewport);
     await page.goto("/esqueci-senha");
     await expect(page.getByRole("heading", { name: "Esqueceu sua senha?" })).toBeVisible();
-    await expect(page.getByRole("button", { name: "Enviar link de recuperação" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Solicitar recuperação" })).toBeVisible();
 
     const overflow = await page.evaluate(() =>
       document.documentElement.scrollWidth > document.documentElement.clientWidth + 1
