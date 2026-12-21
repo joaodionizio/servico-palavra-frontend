@@ -1,3 +1,5 @@
+import { activateMaintenance } from "@/lib/maintenance";
+
 const configuredApiUrl = process.env.NEXT_PUBLIC_API_URL;
 
 // Production requests must stay on the Vercel origin so HttpOnly cookies are
@@ -76,6 +78,12 @@ export class ApiError extends Error {
       const delay = /^\d+$/.test(retryAfter) ? Number(retryAfter) * 1000 : Date.parse(retryAfter) - Date.now();
       if (Number.isFinite(delay)) this.retryAfterMs = Math.max(0, delay);
     }
+  }
+}
+
+class MaintenanceError extends ApiError {
+  constructor(retryAfter: string | null) {
+    super("Serviço em manutenção. Tente novamente em alguns instantes.", 503, retryAfter);
   }
 }
 
@@ -185,7 +193,12 @@ async function fetchWithSessionCookies(url: string, options: RequestInit) {
   const response = fetch(url, { ...options, cache: "no-store", credentials: "include" });
   pendingResponseHeaders.add(response);
   try {
-    return await response;
+    const result = await response;
+    if (result.status === 503 && result.headers.get("X-ServicoPalavra-Maintenance") === "active") {
+      activateMaintenance();
+      throw new MaintenanceError(result.headers.get("Retry-After"));
+    }
+    return result;
   } finally {
     pendingResponseHeaders.delete(response);
     if (pendingResponseHeaders.size === 0) onPendingHeadersDrained?.();
@@ -282,6 +295,7 @@ function getCsrfToken(generation: number, transition?: number) {
 }
 
 function isRecoverableCsrfError(error: unknown) {
+  if (error instanceof MaintenanceError) return false;
   return error instanceof TypeError || error instanceof SyntaxError ||
     (error instanceof ApiError && [502, 503, 504].includes(error.status));
 }
