@@ -49,6 +49,13 @@ const nextConfig: NextConfig = {
           { key: "X-Frame-Options", value: "DENY" },
           { key: "Strict-Transport-Security", value: "max-age=31536000; includeSubDomains" }
         ]
+      },
+      {
+        source: "/redefinir-senha",
+        headers: [
+          { key: "Referrer-Policy", value: "no-referrer" },
+          { key: "Cache-Control", value: "no-store" }
+        ]
       }
     ];
   }

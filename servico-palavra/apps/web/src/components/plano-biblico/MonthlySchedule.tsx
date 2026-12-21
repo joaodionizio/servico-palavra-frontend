@@ -292,6 +292,7 @@ export function MonthlySchedule({ dias, onToggleDay, pendingDayId }: MonthlySche
                         className="px-3 py-2"
                         variant={dia.status === "concluido" ? "secondary" : "ghost"}
                         onClick={() => onToggleDay(dia)}
+                        disabled={Boolean(pendingDayId)}
                         loading={pendingDayId === dia.id}
                         loadingLabel="Salvando"
                       >

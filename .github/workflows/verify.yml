@@ -53,6 +53,9 @@ jobs:
       - name: E2E — suíte completa com API simulada em loopback
         run: npm run test:e2e
 
+      - name: E2E — recuperação desabilitada
+        run: TEST_PASSWORD_RECOVERY_DISABLED=true npm run test:e2e
+
   gitleaks:
     name: Gitleaks
     runs-on: ubuntu-latest

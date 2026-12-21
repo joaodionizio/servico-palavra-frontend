@@ -1,5 +1,7 @@
 import { expect, test, type Page, type Route } from "@playwright/test";
 
+test.use({ timezoneId: "America/Sao_Paulo" });
+
 const usuario = {
   id: "00000000-0000-0000-0000-000000000001",
   nome: "Pessoa Teste",
@@ -18,6 +20,21 @@ const planoAtivo = {
   dataInicio: "2026-10-29",
   dataFimPrevista: "2027-10-28",
   status: "Ativo"
+};
+
+const planoNovoAtivo = {
+  ...planoAtivo,
+  id: "22222222-2222-2222-2222-222222222222",
+  duracaoDias: 180,
+  duracaoAnos: 0,
+  duracaoMeses: 6
+};
+
+const planoHistorico = {
+  ...planoAtivo,
+  id: "33333333-3333-3333-3333-333333333333",
+  nome: "Plano anterior",
+  status: "Substituido"
 };
 
 const initialDays = [
@@ -44,10 +61,7 @@ const reconciledDays = [
     ...initialDays[0],
     concluido: true
   },
-  {
-    ...initialDays[1],
-    dataPrevista: "2026-11-03"
-  }
+  initialDays[1]
 ];
 
 const dashboard = {
@@ -88,11 +102,17 @@ async function json(route: Route, body: unknown, status = 200) {
 type MockOptions = {
   mutationFails?: boolean;
   mutationDelayMs?: number;
+  startsWithoutPlan?: boolean;
+  changeConflicts?: boolean;
 };
 
 async function mockApi(page: Page, options: MockOptions = {}) {
   let scheduleGets = 0;
   let mutationCompleted = false;
+  let planExists = !options.startsWithoutPlan;
+  let activePlan = planoAtivo;
+  const changes: unknown[] = [];
+  const progressWrites: string[] = [];
 
   await page.route("**/mock-api/**", async (route) => {
     const request = route.request();
@@ -115,14 +135,47 @@ async function mockApi(page: Page, options: MockOptions = {}) {
     }
 
     if (path.endsWith("/api/planos-biblicos/ativo")) {
+      return planExists
+        ? json(route, { success: true, data: activePlan })
+        : json(route, { success: false }, 404);
+    }
+
+    if (path.endsWith("/api/planos-biblicos/alterar") && request.method() === "POST") {
+      changes.push(request.postDataJSON());
+      activePlan = planoNovoAtivo;
+      if (options.changeConflicts && changes.length === 1) {
+        return json(route, { success: false, message: "Plano substituído." }, 409);
+      }
+      return json(route, { success: true, data: activePlan });
+    }
+
+    if (path.endsWith("/api/planos-biblicos/me/historico")) {
+      return json(route, { success: true, data: [activePlan, planoHistorico] });
+    }
+
+    if (path.endsWith(`/api/planos-biblicos/${planoHistorico.id}/dias`)) {
+      return json(route, {
+        success: true,
+        data: [
+          { ...initialDays[0], id: "historico-1", leiturasTexto: "Êxodo 1", concluido: true },
+          { ...initialDays[1], id: "historico-2", leiturasTexto: "Êxodo 2" }
+        ]
+      });
+    }
+
+    if (path.endsWith("/api/planos-biblicos") && request.method() === "POST") {
+      planExists = true;
       return json(route, { success: true, data: planoAtivo });
     }
 
-    if (path.endsWith(`/api/planos-biblicos/${planId}/dias`)) {
+    if (path.endsWith(`/api/planos-biblicos/${activePlan.id}/dias`)) {
       scheduleGets += 1;
       return json(route, { success: true, data: mutationCompleted ? reconciledDays : initialDays });
     }
 
+    if (path.includes("/api/planos-biblicos/dias/") && request.method() === "POST") {
+      progressWrites.push(path);
+    }
     if (path.endsWith("/api/planos-biblicos/dias/dia-1/concluir") && request.method() === "POST") {
       if (options.mutationDelayMs) {
         await new Promise((resolve) => setTimeout(resolve, options.mutationDelayMs));
@@ -144,7 +197,9 @@ async function mockApi(page: Page, options: MockOptions = {}) {
   });
 
   return {
-    getScheduleGets: () => scheduleGets
+    getScheduleGets: () => scheduleGets,
+    changes,
+    progressWrites
   };
 }
 
@@ -165,7 +220,30 @@ function getDayTwoRow(page: Page) {
   return page.locator(".schedule-row").filter({ hasText: "Dia 2" });
 }
 
-test("concluir leitura reconcilia datas adaptativas sem reload e mostra feedback", async ({ page }) => {
+test("cria sem enviar data inicial e exibe a data civil retornada pela API", async ({ page }) => {
+  await page.clock.setFixedTime(new Date("2026-10-30T00:30:00Z"));
+  await mockApi(page, { startsWithoutPlan: true });
+  await signIn(page);
+  await page.goto("/app/plano-biblico/configurar");
+
+  const creationRequest = page.waitForRequest(
+    (request) => request.method() === "POST" && new URL(request.url()).pathname.endsWith("/api/planos-biblicos")
+  );
+  await page.getByRole("button", { name: "Criar plano", exact: true }).click();
+
+  expect((await creationRequest).postDataJSON()).toEqual({
+    nome: "Plano bíblico de 1 ano",
+    duracaoAnos: 1,
+    duracaoMeses: 0
+  });
+  await expect(page).toHaveURL(/\/app\/plano-biblico$/);
+  const startDate = page.locator("time[datetime='2026-10-29']");
+  await expect(startDate).toHaveText("29/10/2026");
+  await expect(startDate).toHaveAttribute("datetime", "2026-10-29");
+  await expect(getDayTwoRow(page).getByText("2026-10-30", { exact: true })).toBeVisible();
+});
+
+test("concluir leitura preserva datas e reconcilia progresso sem recarregar a página", async ({ page }) => {
   const api = await mockApi(page, { mutationDelayMs: 350 });
   await signIn(page);
   await page.goto("/app/plano-biblico");
@@ -181,10 +259,52 @@ test("concluir leitura reconcilia datas adaptativas sem reload e mostra feedback
   await expect(scheduleButton).toContainText("Salvando");
 
   const successNotice = page.locator('.status-notice[role="status"]');
-  await expect(successNotice).toContainText("Leitura concluída. O cronograma foi ajustado com as novas datas.");
-  await expect(dayTwoRow.getByText("2026-11-03", { exact: true })).toBeVisible();
-  await expect(dayTwoRow.getByText("2026-10-30", { exact: true })).toHaveCount(0);
+  await expect(successNotice).toContainText("Leitura concluída.");
+  await expect(dayTwoRow.getByText("2026-10-30", { exact: true })).toBeVisible();
   expect(api.getScheduleGets()).toBeGreaterThanOrEqual(2);
+});
+
+test("envia o ativo esperado e recarrega o plano após conflito sem reenviar a alteração", async ({ page }) => {
+  const api = await mockApi(page, { changeConflicts: true });
+  await signIn(page);
+  await page.goto("/app/plano-biblico/configurar");
+
+  await expect(page.getByText("Plano atual de 1 ano")).toBeVisible();
+  const save = page.getByRole("button", { name: "Salvar alteração" });
+  await save.click();
+
+  await expect(page.getByRole("status").filter({ hasText: "O plano ativo mudou" })).toBeVisible();
+  await expect(page.getByText("Plano atual de 6 meses")).toBeVisible();
+  await expect(save).toBeEnabled();
+  await expect(page).toHaveURL(/\/plano-biblico\/configurar$/);
+  expect(api.changes).toEqual([{ duracaoAnos: 1, duracaoMeses: 0, modo: 1, planoAtivoId: planId }]);
+
+  await save.click();
+  await expect(page).toHaveURL(/\/app\/plano-biblico$/);
+  expect(api.changes).toHaveLength(2);
+  expect(api.changes[1]).toEqual({ duracaoAnos: 1, duracaoMeses: 0, modo: 1, planoAtivoId: planoNovoAtivo.id });
+});
+
+test("consulta um plano substituído sem oferecer alterações de progresso", async ({ page }) => {
+  const api = await mockApi(page);
+  await signIn(page);
+  await page.goto("/app/plano-biblico");
+  await page.getByRole("link", { name: "Histórico de planos" }).click();
+
+  await expect(page.getByRole("heading", { name: "Histórico de planos" })).toBeVisible();
+  const plan = page.getByRole("combobox", { name: "Plano substituído" });
+  await expect(plan).toHaveValue(planoHistorico.id);
+  await expect(plan.getByRole("option")).toHaveCount(1);
+  await expect(page.getByRole("button", { name: "Reajustar calendário" })).toHaveCount(0);
+  await page.getByRole("button", { name: /Mês 1/ }).click();
+  const schedule = page.getByRole("dialog");
+  await expect(schedule.getByText("Êxodo 1", { exact: true })).toBeVisible();
+  await expect(schedule.getByText("Êxodo 2", { exact: true })).toBeVisible();
+  await expect(schedule.getByText("Concluído", { exact: true })).toBeVisible();
+  await expect(schedule.getByRole("button", { name: /^(Concluir|Desmarcar)$/ })).toHaveCount(0);
+  await page.keyboard.press("Escape");
+  await expect(schedule).toBeHidden();
+  expect(api.progressWrites).toHaveLength(0);
 });
 
 test("falha ao concluir leitura restaura estado anterior e anuncia erro", async ({ page }) => {
@@ -201,5 +321,4 @@ test("falha ao concluir leitura restaura estado anterior e anuncia erro", async 
   await expect(getDayOneScheduleButton(page)).toBeEnabled();
   await expect(getDayOneScheduleButton(page)).toContainText("Concluir");
   await expect(dayTwoRow.getByText("2026-10-30", { exact: true })).toBeVisible();
-  await expect(dayTwoRow.getByText("2026-11-03", { exact: true })).toHaveCount(0);
 });
