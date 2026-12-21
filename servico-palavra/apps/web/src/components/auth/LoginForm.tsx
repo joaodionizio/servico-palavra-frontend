@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { FormEvent, useEffect, useRef, useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
+import { passwordRecoveryEnabled } from "@/lib/passwordRecovery";
 import { offerRecoveryEmail } from "@/lib/recoveryEmail";
 import { getSafePostLoginRedirect } from "@/lib/safeRedirect";
 import { getAuthTransportErrorMessage, useAuthSubmission } from "@/hooks/useAuthSubmission";
@@ -139,15 +140,17 @@ export function LoginForm() {
         </div>
       </div>
 
-      <div className="mt-4 flex justify-end">
-        <Link href="/esqueci-senha" onClick={(event) => {
-          if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey && event.button === 0) {
-            offerRecoveryEmail(emailInput.current?.value ?? "");
-          }
-        }} className="text-sm font-bold text-[#004B87] transition-colors hover:text-[#D3A900] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#004B87] focus-visible:ring-offset-4">
-          Esqueci minha senha
-        </Link>
-      </div>
+      {passwordRecoveryEnabled && (
+        <div className="mt-4 flex justify-end">
+          <Link href="/esqueci-senha" onClick={(event) => {
+            if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey && event.button === 0) {
+              offerRecoveryEmail(emailInput.current?.value ?? "");
+            }
+          }} className="text-sm font-bold text-[#004B87] transition-colors hover:text-[#D3A900] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#004B87] focus-visible:ring-offset-4">
+            Esqueci minha senha
+          </Link>
+        </div>
+      )}
 
       {error && <p role="alert" className="mt-5 animate-fade-in rounded-xl border border-red-100 bg-red-50 p-4 text-sm font-medium text-red-600">{error}</p>}
 
