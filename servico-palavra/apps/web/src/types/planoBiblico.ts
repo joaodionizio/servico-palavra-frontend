@@ -1,5 +1,7 @@
 export type DuracaoPlano = "6_meses" | "1_ano" | "2_anos" | "personalizado";
 
+export type CalendarioAtrasosResumo = { hoje: string; diasEmAtraso: number };
+
 export type PlanoBiblico = {
   id: string;
   nome: string;
@@ -13,6 +15,7 @@ export type PlanoBiblico = {
   sequencia: number;
   dataInicio?: string;
   dataFimPrevista?: string;
+  calendarioAtrasos?: CalendarioAtrasosResumo;
   status?: string;
   leituraHoje?: DiaPlanoBiblico;
 };

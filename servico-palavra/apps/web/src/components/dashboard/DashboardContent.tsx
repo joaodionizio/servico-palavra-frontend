@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import { BiblePlanSummaryCard } from "@/components/dashboard/BiblePlanSummaryCard";
 import { ContinueWatchingCard } from "@/components/dashboard/ContinueWatchingCard";
 import { DashboardCard } from "@/components/dashboard/DashboardCard";
+import { CalendarAdjustment } from "@/components/plano-biblico/CalendarAdjustment";
+import { useAuth } from "@/hooks/useAuth";
 import { ContentCard } from "@/components/conteudos/ContentCard";
 import { Button, LinkButton } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -62,6 +64,7 @@ function DashboardError({ message, onRetry }: { message: string; onRetry: () => 
 }
 
 export function DashboardContent() {
+  const { usuario } = useAuth();
   const [state, setState] = useState<DashboardState>({ status: "loading", data: null });
 
   useEffect(() => {
@@ -88,6 +91,11 @@ export function DashboardContent() {
     }
   }
 
+  async function refreshCalendar(isCurrent: () => boolean) {
+    const data = await getDashboardMe();
+    if (isCurrent()) setState({ status: "ready", data });
+  }
+
   if (state.status === "loading") {
     return <DashboardLoading />;
   }
@@ -110,6 +118,9 @@ export function DashboardContent() {
 
   return (
     <div className="mx-auto max-w-6xl space-y-6 animate-fade-in sm:space-y-8">
+      {usuario?.id && plan?.id && (
+        <CalendarAdjustment key={`${usuario.id}/${plan.id}`} userId={usuario.id} planId={plan.id} atrasos={plan.calendarioAtrasos} refresh={refreshCalendar} />
+      )}
       <section className="dashboard-hero relative min-h-[380px] overflow-hidden rounded-[2rem] border border-slate-200/70 bg-[#FDFDFB] p-8 shadow-sm md:flex md:items-center md:p-14 dark:border-slate-800 dark:bg-slate-900/75">
         <div className="dashboard-ribbon" aria-hidden="true"><i /><i /><i /></div>
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">

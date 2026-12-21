@@ -1,3 +1,5 @@
+import { activateMaintenance } from "@/lib/maintenance";
+
 const configuredApiUrl = process.env.NEXT_PUBLIC_API_URL;
 
 // Production requests must stay on the Vercel origin so HttpOnly cookies are
@@ -66,11 +68,22 @@ type CsrfPayload = {
 
 export class ApiError extends Error {
   status: number;
+  retryAfterMs?: number;
 
-  constructor(message: string, status: number) {
+  constructor(message: string, status: number, retryAfter?: string | null) {
     super(message);
     this.name = "ApiError";
     this.status = status;
+    if (retryAfter) {
+      const delay = /^\d+$/.test(retryAfter) ? Number(retryAfter) * 1000 : Date.parse(retryAfter) - Date.now();
+      if (Number.isFinite(delay)) this.retryAfterMs = Math.max(0, delay);
+    }
+  }
+}
+
+class MaintenanceError extends ApiError {
+  constructor(retryAfter: string | null) {
+    super("Serviço em manutenção. Tente novamente em alguns instantes.", 503, retryAfter);
   }
 }
 
@@ -180,7 +193,12 @@ async function fetchWithSessionCookies(url: string, options: RequestInit) {
   const response = fetch(url, { ...options, cache: "no-store", credentials: "include" });
   pendingResponseHeaders.add(response);
   try {
-    return await response;
+    const result = await response;
+    if (result.status === 503 && result.headers.get("X-ServicoPalavra-Maintenance") === "active") {
+      activateMaintenance();
+      throw new MaintenanceError(result.headers.get("Retry-After"));
+    }
+    return result;
   } finally {
     pendingResponseHeaders.delete(response);
     if (pendingResponseHeaders.size === 0) onPendingHeadersDrained?.();
@@ -228,7 +246,7 @@ function getErrorMessage(data: ApiEnvelope<unknown>) {
 
 async function readCsrfToken(response: Response) {
   if (!response.ok) {
-    throw new ApiError("Nao foi possivel preparar a seguranca da requisicao.", response.status);
+    throw new ApiError("Nao foi possivel preparar a seguranca da requisicao.", response.status, response.headers.get("Retry-After"));
   }
 
   const data = (await response.json()) as ApiEnvelope<CsrfPayload> & CsrfPayload;
@@ -277,6 +295,7 @@ function getCsrfToken(generation: number, transition?: number) {
 }
 
 function isRecoverableCsrfError(error: unknown) {
+  if (error instanceof MaintenanceError) return false;
   return error instanceof TypeError || error instanceof SyntaxError ||
     (error instanceof ApiError && [502, 503, 504].includes(error.status));
 }
@@ -406,7 +425,7 @@ async function request<T>(path: string, options: RequestOptions = {}, generation
       expireSession(message);
     }
 
-    throw new ApiError(message, response.status);
+    throw new ApiError(message, response.status, response.headers.get("Retry-After"));
   }
 
   const data = response.status === 204

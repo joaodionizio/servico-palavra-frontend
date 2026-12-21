@@ -1,3 +1,4 @@
+import { readCalendarioAtrasos } from "@/lib/planoBiblico";
 import { api, ApiError } from "@/lib/api";
 import type { AlterarPlanoBiblicoPayload, CriarPlanoBiblicoPayload, DiaPlanoBiblico, DuracaoPlano, PlanoBiblico } from "@/types/planoBiblico";
 
@@ -14,13 +15,13 @@ type BackendCreatePlanPayload = {
   nome: string;
   duracaoAnos: number;
   duracaoMeses: number;
-  dataInicio: string;
 };
 
 type BackendChangePlanPayload = {
   duracaoAnos: number;
   duracaoMeses: number;
   modo: 1 | 2;
+  planoAtivoId: string;
 };
 
 export class BiblePlanNotFoundError extends Error {
@@ -34,6 +35,13 @@ export class BiblePlanUnauthorizedError extends Error {
   constructor() {
     super("Entre na sua conta para acessar o plano bíblico.");
     this.name = "BiblePlanUnauthorizedError";
+  }
+}
+
+export class BiblePlanConflictError extends Error {
+  constructor() {
+    super("O plano ativo mudou. Confira o plano atual antes de salvar novamente.");
+    this.name = "BiblePlanConflictError";
   }
 }
 
@@ -118,10 +126,6 @@ function getDurationParts(duracaoMeses: number) {
     duracaoAnos: Math.floor(duracaoMeses / 12),
     duracaoMeses: duracaoMeses % 12
   };
-}
-
-function getTodayIsoDate() {
-  return new Date().toISOString().slice(0, 10);
 }
 
 function getDuracaoPlano(duracaoAnos: number, duracaoMeses: number, duracaoDias: number): DuracaoPlano {
@@ -237,7 +241,7 @@ function normalizePlano(value: unknown, dias: DiaPlanoBiblico[] = []): PlanoBibl
   const diasConcluidos = diasConcluidosFromApi >= 0 ? diasConcluidosFromApi : dias.filter((dia) => dia.status === "concluido").length;
   const progresso = readNumber(source, ["progresso", "Progresso", "percentualProgresso", "PercentualProgresso"], duracaoDias > 0 ? (diasConcluidos / duracaoDias) * 100 : 0);
   const leituraHojeValue = source.leituraHoje ?? source.LeituraHoje ?? source.diaAtual ?? source.DiaAtual ?? source.proximaLeitura ?? source.ProximaLeitura;
-  const leituraHoje = leituraHojeValue ? normalizeDia(leituraHojeValue) : dias.find((dia) => dia.status === "pendente") ?? dias[0];
+  const leituraHoje = leituraHojeValue ? normalizeDia(leituraHojeValue) : dias.find((dia) => dia.status === "pendente");
 
   return {
     id,
@@ -252,6 +256,7 @@ function normalizePlano(value: unknown, dias: DiaPlanoBiblico[] = []): PlanoBibl
     sequencia: readNumber(source, ["sequencia", "Sequencia", "sequenciaDias", "SequenciaDias"], diasConcluidos),
     dataInicio: readString(source, ["dataInicio", "DataInicio"], undefined),
     dataFimPrevista: readString(source, ["dataFimPrevista", "DataFimPrevista"], undefined),
+    calendarioAtrasos: readCalendarioAtrasos(source.calendarioAtrasos),
     status: readString(source, ["status", "Status"], undefined),
     leituraHoje
   };
@@ -290,15 +295,15 @@ function getDebuggablePlanError(error: unknown) {
 function toCreatePayload(payload: CriarPlanoBiblicoPayload): BackendCreatePlanPayload {
   return {
     nome: payload.nome,
-    ...getDurationParts(payload.duracaoMeses),
-    dataInicio: getTodayIsoDate()
+    ...getDurationParts(payload.duracaoMeses)
   };
 }
 
-function toChangePayload(payload: AlterarPlanoBiblicoPayload): BackendChangePlanPayload {
+function toChangePayload(planoAtivoId: string, payload: AlterarPlanoBiblicoPayload): BackendChangePlanPayload {
   return {
     ...getDurationParts(payload.duracaoMeses),
-    modo: payload.manterProgresso ? 1 : 2
+    modo: payload.manterProgresso ? 1 : 2,
+    planoAtivoId
   };
 }
 
@@ -321,6 +326,17 @@ export async function getCronograma(planoId?: string): Promise<DiaPlanoBiblico[]
   }
 }
 
+export async function getHistoricoPlanos(): Promise<PlanoBiblico[]> {
+  try {
+    const response = await api.get<ApiEnvelope<unknown[]>>("/api/planos-biblicos/me/historico");
+    return (unwrap(response) ?? [])
+      .map((plano) => normalizePlano(plano))
+      .filter((plano) => plano.status?.toLowerCase() === "substituido");
+  } catch (error) {
+    translateApiError(error);
+  }
+}
+
 export async function criarPlano(payload: CriarPlanoBiblicoPayload) {
   try {
     const response = await api.post<ApiEnvelope<unknown>, BackendCreatePlanPayload>("/api/planos-biblicos", toCreatePayload(payload));
@@ -330,11 +346,14 @@ export async function criarPlano(payload: CriarPlanoBiblicoPayload) {
   }
 }
 
-export async function alterarPlano(payload: AlterarPlanoBiblicoPayload) {
+export async function alterarPlano(planoAtivoId: string, payload: AlterarPlanoBiblicoPayload) {
   try {
-    const response = await api.post<ApiEnvelope<unknown>, BackendChangePlanPayload>("/api/planos-biblicos/alterar", toChangePayload(payload));
+    const response = await api.post<ApiEnvelope<unknown>, BackendChangePlanPayload>("/api/planos-biblicos/alterar", toChangePayload(planoAtivoId, payload));
     return normalizePlano(unwrap(response));
   } catch (error) {
+    if (error instanceof ApiError && error.status === 409) {
+      throw new BiblePlanConflictError();
+    }
     throw getDebuggablePlanError(error);
   }
 }

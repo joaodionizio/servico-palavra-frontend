@@ -1,3 +1,4 @@
+import { readCalendarioAtrasos } from "@/lib/planoBiblico";
 import { api } from "@/lib/api";
 import type { CategoriaConteudo, Conteudo, OrigemConteudo, TipoConteudo } from "@/types/conteudo";
 import type { ConteudoComProgresso, DashboardEstatisticas, DashboardMe } from "@/types/dashboard";
@@ -252,7 +253,7 @@ function normalizePlano(value: unknown, leituraHoje: DiaPlanoBiblico | null): Pl
   const duracaoAnos = readNumber(source, ["duracaoAnos", "DuracaoAnos"], 0);
   const duracaoMeses = readNumber(source, ["duracaoMeses", "DuracaoMeses", "meses", "Meses"], 0);
   const totalMeses = duracaoAnos * 12 + duracaoMeses;
-  const totalDias = readNumber(source, ["duracaoDias", "DuracaoDias", "totalDias", "TotalDias", "diasTotais", "DiasTotais"], totalMeses * 30);
+  const totalDias = readNumber(source, ["totalDias", "TotalDias", "duracaoDias", "DuracaoDias", "diasTotais", "DiasTotais"], totalMeses * 30);
   const diasConcluidos = readNumber(source, ["diasConcluidos", "DiasConcluidos", "leiturasConcluidas", "LeiturasConcluidas"], 0);
   const progresso = readNumber(
     source,
@@ -274,6 +275,7 @@ function normalizePlano(value: unknown, leituraHoje: DiaPlanoBiblico | null): Pl
     sequencia: readNumber(source, ["sequencia", "Sequencia", "sequenciaDias", "SequenciaDias"], diasConcluidos),
     dataInicio: readString(source, ["dataInicio", "DataInicio"], undefined),
     dataFimPrevista: readString(source, ["dataFimPrevista", "DataFimPrevista"], undefined),
+    calendarioAtrasos: readCalendarioAtrasos(source.calendarioAtrasos),
     status: readString(source, ["status", "Status"], undefined),
     leituraHoje: leituraHojeFromPlan ?? leituraHoje ?? undefined
   };

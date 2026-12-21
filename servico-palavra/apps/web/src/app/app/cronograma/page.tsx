@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import { Button, LinkButton } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { StatusNotice } from "@/components/ui/StatusNotice";
+import { ApiError } from "@/lib/api";
+import { PlanEndDate } from "@/components/plano-biblico/PlanEndDate";
 import { MonthlySchedule } from "@/components/plano-biblico/MonthlySchedule";
 import { BiblePlanNotFoundError, BiblePlanUnauthorizedError, concluirDia, desmarcarDia, getCronograma, getPlanoAtivo } from "@/services/biblePlanService";
 import type { DiaPlanoBiblico } from "@/types/planoBiblico";
@@ -13,7 +15,7 @@ type ActionNotice = { variant: "success" | "error" | "info"; message: string } |
 
 async function fetchCronogramaSchedule() {
   const activePlan = await getPlanoAtivo();
-  return getCronograma(activePlan.id);
+  return { dias: await getCronograma(activePlan.id), dataFimPrevista: activePlan.dataFimPrevista };
 }
 
 function getCronogramaErrorState(loadError: unknown): { state: CronogramaViewState; error: string | null } {
@@ -32,7 +34,7 @@ function getCronogramaErrorState(loadError: unknown): { state: CronogramaViewSta
 }
 
 export default function CronogramaPage() {
-  const [dias, setDias] = useState<DiaPlanoBiblico[]>([]);
+  const [schedule, setSchedule] = useState<Awaited<ReturnType<typeof fetchCronogramaSchedule>> | null>(null);
   const [loading, setLoading] = useState(true);
   const [state, setState] = useState<CronogramaViewState>("ready");
   const [error, setError] = useState<string | null>(null);
@@ -43,12 +45,12 @@ export default function CronogramaPage() {
     async function loadInitialCronograma() {
       try {
         const schedule = await fetchCronogramaSchedule();
-        setDias(schedule);
+        setSchedule(schedule);
         setState("ready");
         setError(null);
       } catch (loadError) {
         const next = getCronogramaErrorState(loadError);
-        setDias([]);
+        setSchedule(null);
         setState(next.state);
         setError(next.error);
       } finally {
@@ -65,11 +67,11 @@ export default function CronogramaPage() {
 
     try {
       const schedule = await fetchCronogramaSchedule();
-      setDias(schedule);
+      setSchedule(schedule);
       setState("ready");
     } catch (loadError) {
       const next = getCronogramaErrorState(loadError);
-      setDias([]);
+      setSchedule(null);
       setState(next.state);
       setError(next.error);
     } finally {
@@ -78,13 +80,14 @@ export default function CronogramaPage() {
   }
 
   async function handleToggleDay(dia: DiaPlanoBiblico) {
+    if (!schedule || pendingDayId) return;
     const nextStatus: DiaPlanoBiblico["status"] = dia.status === "concluido" ? "pendente" : "concluido";
-    const previousDays = dias;
-    const nextDays = dias.map((item) => (item.id === dia.id ? { ...item, status: nextStatus } : item));
+    const previous = schedule;
+    const nextDays = schedule.dias.map((item) => (item.id === dia.id ? { ...item, status: nextStatus } : item));
 
     setPendingDayId(dia.id);
     setActionNotice(null);
-    setDias(nextDays);
+    setSchedule({ ...schedule, dias: nextDays });
 
     try {
       if (nextStatus === "concluido") {
@@ -93,7 +96,13 @@ export default function CronogramaPage() {
         await desmarcarDia(dia.actionId ?? dia.id);
       }
     } catch (toggleError) {
-      setDias(previousDays);
+      if (toggleError instanceof ApiError && toggleError.status === 409) {
+        await retryCronograma();
+        setActionNotice({ variant: "info", message: "O plano ativo mudou. Consulte as leituras do plano atual." });
+        setPendingDayId(null);
+        return;
+      }
+      setSchedule(previous);
       setActionNotice({
         variant: "error",
         message: toggleError instanceof Error ? toggleError.message : "Não foi possível atualizar a leitura."
@@ -104,18 +113,15 @@ export default function CronogramaPage() {
 
     try {
       const schedule = await fetchCronogramaSchedule();
-      setDias(schedule);
+      setSchedule(schedule);
       setActionNotice({
         variant: "success",
-        message:
-          nextStatus === "concluido"
-            ? "Leitura concluída. As novas datas do cronograma já foram aplicadas."
-            : "Leitura desmarcada. O cronograma foi realinhado."
+        message: nextStatus === "concluido" ? "Leitura concluída." : "Leitura desmarcada."
       });
     } catch {
       setActionNotice({
         variant: "info",
-        message: "Alteração salva. Não foi possível atualizar as novas datas agora; recarregue a página para sincronizar o cronograma."
+        message: "Leitura salva. Não foi possível atualizar a exibição do cronograma agora."
       });
     } finally {
       setPendingDayId(null);
@@ -190,10 +196,11 @@ export default function CronogramaPage() {
           <p className="mt-4 max-w-2xl text-base font-medium leading-relaxed text-[#003A70]/80 sm:mt-5 sm:text-lg">
             Consulte as principais leituras e fases do plano organizadas por mês. A leitura diária detalhada continua disponível na aba Plano.
           </p>
+          <PlanEndDate date={schedule?.dataFimPrevista} className="mt-3 text-sm text-[#003A70]" />
         </div>
       </section>
       {actionNotice && <StatusNotice variant={actionNotice.variant}>{actionNotice.message}</StatusNotice>}
-      <MonthlySchedule dias={dias} onToggleDay={handleToggleDay} pendingDayId={pendingDayId} />
+      <MonthlySchedule dias={schedule?.dias ?? []} onToggleDay={handleToggleDay} pendingDayId={pendingDayId} />
     </div>
   );
 }

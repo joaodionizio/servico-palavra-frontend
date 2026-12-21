@@ -1,3 +1,4 @@
+import { PlanEndDate } from "@/components/plano-biblico/PlanEndDate";
 import { LinkButton } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { formatPlanoDuracao } from "@/lib/planoBiblico";
@@ -41,14 +42,16 @@ export function BiblePlanSummaryCard({ plano, leituraHoje, loading = false, mess
 
   const dailyReading = plano.leituraHoje ?? leituraHoje;
   const progress = Math.max(0, Math.min(100, plano.progresso));
+  const completed = plano.totalDias > 0 && plano.diasConcluidos >= plano.totalDias;
 
   return (
     <Card>
       <p className="text-sm font-bold uppercase tracking-wider text-[#C99600] dark:text-[#FFCC00]">Plano bíblico ativo</p>
       <h3 className="mt-2 text-xl font-black text-[var(--sp-brand)] dark:text-sky-100">Plano bíblico de {formatPlanoDuracao(plano)}</h3>
       <p className="mt-2 break-words text-gray-500 dark:text-slate-300">
-        {dailyReading ? `Leitura de hoje: ${dailyReading.leitura}` : "Continue seu cronograma quando puder."}
+        {completed ? "Plano concluído." : dailyReading ? `Próxima leitura: ${dailyReading.leitura}` : "Continue seu cronograma quando puder."}
       </p>
+      <PlanEndDate date={plano.dataFimPrevista} className="mt-2 text-sm text-slate-600 dark:text-slate-300" />
       <div className="mt-5 h-3 overflow-hidden rounded-full bg-blue-50 dark:bg-slate-800" role="progressbar" aria-label="Progresso do plano bíblico" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress)}>
         <div className="h-3 rounded-full bg-gradient-to-r from-[#004B87] to-[#FFCC00] transition-[width] duration-500 motion-reduce:transition-none" style={{ width: `${progress}%` }} />
       </div>
