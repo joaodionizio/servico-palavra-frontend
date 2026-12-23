@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { passwordRecoveryEnabled } from "@/lib/passwordRecovery";
 import { useRouter, useSearchParams } from "next/navigation";
-import { FormEvent, useEffect, useState } from "react";
+import { FormEvent, useEffect, useRef, useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
+import { passwordRecoveryEnabled } from "@/lib/passwordRecovery";
+import { offerRecoveryEmail } from "@/lib/recoveryEmail";
 import { getSafePostLoginRedirect } from "@/lib/safeRedirect";
 import { getAuthTransportErrorMessage, useAuthSubmission } from "@/hooks/useAuthSubmission";
 
@@ -16,6 +17,7 @@ export function LoginForm() {
   const [error, setError] = useState<string | null>(null);
   const [fieldError, setFieldError] = useState<{ field: "email" | "senha"; message: string } | null>(null);
   const { loading, progress, start, finish } = useAuthSubmission();
+  const emailInput = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     return () => {
@@ -101,6 +103,7 @@ export function LoginForm() {
             Endereço de e-mail
           </label>
           <input
+            ref={emailInput}
             id="login-email"
             className="login-field w-full rounded-none border-0 border-b border-slate-200 bg-transparent px-0 py-4 outline-none transition-all duration-300 placeholder:text-slate-400 focus:border-[#004B87] focus:ring-0"
             placeholder="voce@exemplo.com"
@@ -139,7 +142,11 @@ export function LoginForm() {
 
       {passwordRecoveryEnabled && (
         <div className="mt-4 flex justify-end">
-          <Link href="/esqueci-senha" className="text-sm font-bold text-[#004B87] transition-colors hover:text-[#D3A900] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#004B87] focus-visible:ring-offset-4">
+          <Link href="/esqueci-senha" onClick={(event) => {
+            if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey && event.button === 0) {
+              offerRecoveryEmail(emailInput.current?.value ?? "");
+            }
+          }} className="text-sm font-bold text-[#004B87] transition-colors hover:text-[#D3A900] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#004B87] focus-visible:ring-offset-4">
             Esqueci minha senha
           </Link>
         </div>

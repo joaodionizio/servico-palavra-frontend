@@ -46,3 +46,8 @@ stories:
     blocked_by:
       - production-environment-validation
       - vercel-build-rate-limit
+
+  entrega-3.2-continuidade-sessao:
+    priority: P0
+    status: in-progress
+    title: "Reconciliação local, continuidade de sessão e observabilidade"

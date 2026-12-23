@@ -705,8 +705,8 @@ test.describe("espera pela conexão de autenticação @session", () => {
     });
     await page.goto("/esqueci-senha");
     await pauseClock(page);
-    await page.getByRole("textbox", { name: "E-mail" }).fill(usuarioB.email);
-    await page.getByRole("button", { name: "Enviar link de recuperação" }).click();
+    await page.getByRole("textbox", { name: "Endereço de e-mail" }).fill(usuarioB.email);
+    await page.getByRole("button", { name: "Solicitar recuperação" }).click();
     await csrf.arrived;
 
     try {

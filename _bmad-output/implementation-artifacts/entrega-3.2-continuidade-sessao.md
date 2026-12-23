@@ -1,0 +1,17 @@
+# Entrega 3.2 — Continuidade de sessão e integração local
+
+Status: in-progress. Story compartilhada `ENTREGA-3.2` com o backend. Escopo aprovado em 23/12/2026. Baselines backend `316216f2eceb82eab1aa9cbf7d447b571a636994`, frontend `daa44dd3fb3dc0ef337aa7c9fd99b45750fe3b85`. Branch local `integration/entrega-3.2` nos dois repositórios.
+
+## Critérios de aceitação
+
+1. Preservar as pontas e o histórico por integração com dois pais. Recuperação de senha bloqueada em build de produção, inclusive quando a flag for true; fixtures dev/mock podem testar as proteções existentes.
+2. Revalidação 200 válida revela conteúdo; 401 atual encerra sessão; 403, 429, 5xx, timeout, rede, resposta inválida e cancelamento têm estados explícitos. Falhas não comprovadamente 401 impedem acesso protegido e oferecem retry limitado sem perda de cookie, sem loops.
+3. Preservar coordenador de geração, observação dos headers com Set-Cookie, logout e transições. Deduplicar revalidação, cancelar intenção obsoleta, evitar repetição de mutações. Retry respeita disponibilidade e Retry-After. Preservar destino, calendário e role. Sem redesign.
+4. Instrumentar revalidação/proxy e redirecionamento com evento e duração, usando correlação validada e sem dados sensíveis. Backend conserva códigos/JSON e autenticação; compatibilidade com versão anterior pela aceitação de ausência de metadados.
+5. Testes determinísticos 200/401/403/429/502/503/504, timeout/rede/inválida/cancelamento, corrida/login/logout/troca de conta. Gates E2E, build/lint/typecheck, recuperação desabilitada e fluxo integrado com PG descartável, benchmark de overhead. Nenhuma publicação.
+
+Ordem: integrar reserva e candidata, executar gates, corrigir sessão, instrumentar junto com backend e validar. API/chamadas/Cookie e comportamento de plano/histórico preservados. Causa histórica da Entrega 2 não demonstrada.
+
+## 3.2.1
+
+Integração incorpora proteções de links de recuperação e recursos candidatos. A regra da reserva (`development` + flag explícita) permanece; build de produção bloqueia recuperação. Typecheck, lint, build padrão e 188 E2E do fixture + 1 E2E recovery false aprovados. A próxima subetapa altera estado de sessão sem exigir mudança de contrato backend.

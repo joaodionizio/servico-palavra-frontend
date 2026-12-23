@@ -48,12 +48,12 @@ export async function register(payload: RegisterPayload, sessionTransition: numb
   return normalizeAuthResponse(response);
 }
 
-export async function requestPasswordReset(payload: ForgotPasswordPayload) {
-  return api.post<ApiMessageResponse, ForgotPasswordPayload>("/api/auth/password/forgot", payload, { skipAuthExpiredHandler: true });
+export async function requestPasswordReset(payload: ForgotPasswordPayload, intent?: AbortSignal) {
+  return api.post<ApiMessageResponse, ForgotPasswordPayload>("/api/auth/password/forgot", payload, { skipAuthExpiredHandler: true, sessionIntent: intent });
 }
 
-export async function resetPassword(payload: ResetPasswordPayload) {
-  return api.post<ApiMessageResponse, ResetPasswordPayload>("/api/auth/password/reset", payload, { skipAuthExpiredHandler: true });
+export async function resetPassword(payload: ResetPasswordPayload, intent?: AbortSignal) {
+  return api.post<ApiMessageResponse, ResetPasswordPayload>("/api/auth/password/reset", payload, { skipAuthExpiredHandler: true, sessionIntent: intent });
 }
 
 export async function getMe() {
