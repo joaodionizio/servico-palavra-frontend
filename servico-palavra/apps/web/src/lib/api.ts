@@ -405,7 +405,9 @@ async function request<T>(path: string, options: RequestOptions = {}, generation
   // The form signal applies up to dispatch. Once sent, observe the response
   // and its cookies even if the form is no longer mounted.
   const response = await fetchWithSessionCookies(getApiUrl(path), { ...requestOptions, headers }, onResponseHeaders);
-  if (response.status === 401 && acceptUnauthorized) {
+  const contentType = response.headers.get("Content-Type");
+  const apiUnauthorized = response.status === 401 && !contentType?.toLowerCase().includes("text/html");
+  if (apiUnauthorized && acceptUnauthorized) {
     assertCurrentSession(generation, sessionTransition);
     return undefined as T;
   }
@@ -430,11 +432,11 @@ async function request<T>(path: string, options: RequestOptions = {}, generation
       if (retryCsrf) {
         return request<T>(path, { ...options, retryCsrf: false }, generation);
       }
-    } else if (response.status === 401 && !skipAuthExpiredHandler) {
+    } else if (apiUnauthorized && !skipAuthExpiredHandler) {
       expireSession(message, validCorrelationId(response.headers.get(CORRELATION_HEADER)));
     }
 
-    throw new ApiError(message, response.status, response.headers.get("Retry-After"), response.headers.get("Content-Type"));
+    throw new ApiError(message, response.status, response.headers.get("Retry-After"), contentType);
   }
 
   const data = response.status === 204

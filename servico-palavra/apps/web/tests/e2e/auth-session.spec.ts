@@ -177,6 +177,19 @@ test.describe("consistência de sessão @session", () => {
     expect(calls.filter((call) => call === "POST /auth/logout")).toHaveLength(1);
   });
 
+  test("401 HTML de intermediário não confirma logout nem expira sessão em leitura comum", async ({ page }) => {
+    const htmlUnauthorized = (route: Route) => route.fulfill({ status: 401, contentType: "text/html", body: "<h1>Intermediário temporariamente indisponível</h1>" });
+    await mockApi(page, { "POST /auth/logout": htmlUnauthorized, "GET /read": htmlUnauthorized });
+    await openProbe(page);
+    await loginAs(page);
+    await start(page, "read", "read");
+    expect(await finish(page, "read")).toMatchObject({ ok: false, name: "ApiError" });
+    await start(page, "logout", "logout");
+    expect(await finish(page, "logout")).toMatchObject({ ok: false, name: "ApiError" });
+    await expect(session(page)).toHaveAttribute("data-status", "authenticated");
+    await expect(page).toHaveURL(`${probeUrl}/`);
+  });
+
   test("401 ao preparar CSRF não confirma logout", async ({ page }) => {
     let csrfCalls = 0;
     const calls = await mockApi(page, {
