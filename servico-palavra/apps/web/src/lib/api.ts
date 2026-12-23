@@ -46,6 +46,7 @@ export type ApiOptions = RequestInit & {
   acceptUnauthorized?: boolean;
   sessionTransition?: number;
   sessionIntent?: AbortSignal;
+  onResponseHeaders?: () => void;
 };
 
 type RequestOptions = ApiOptions & {
@@ -69,11 +70,13 @@ type CsrfPayload = {
 export class ApiError extends Error {
   status: number;
   retryAfterMs?: number;
+  readonly responseContentType?: string | null;
 
-  constructor(message: string, status: number, retryAfter?: string | null) {
+  constructor(message: string, status: number, retryAfter?: string | null, responseContentType?: string | null) {
     super(message);
     this.name = "ApiError";
     this.status = status;
+    this.responseContentType = responseContentType;
     if (retryAfter) {
       const delay = /^\d+$/.test(retryAfter) ? Number(retryAfter) * 1000 : Date.parse(retryAfter) - Date.now();
       if (Number.isFinite(delay)) this.retryAfterMs = Math.max(0, delay);
@@ -81,7 +84,7 @@ export class ApiError extends Error {
   }
 }
 
-class MaintenanceError extends ApiError {
+export class MaintenanceError extends ApiError {
   constructor(retryAfter: string | null) {
     super("Serviço em manutenção. Tente novamente em alguns instantes.", 503, retryAfter);
   }
@@ -370,6 +373,7 @@ async function request<T>(path: string, options: RequestOptions = {}, generation
     acceptUnauthorized = false,
     sessionTransition,
     sessionIntent,
+    onResponseHeaders,
     ...requestOptions
   } = options;
   assertCurrentSession(generation, sessionTransition);
@@ -395,7 +399,7 @@ async function request<T>(path: string, options: RequestOptions = {}, generation
 
   // The form signal applies up to dispatch. Once sent, observe the response
   // and its cookies even if the form is no longer mounted.
-  const response = await fetchWithSessionCookies(getApiUrl(path), { ...requestOptions, headers });
+  const response = await fetchWithSessionCookies(getApiUrl(path), { ...requestOptions, headers }).finally(onResponseHeaders);
   if (response.status === 401 && acceptUnauthorized) {
     assertCurrentSession(generation, sessionTransition);
     return undefined as T;
@@ -425,7 +429,7 @@ async function request<T>(path: string, options: RequestOptions = {}, generation
       expireSession(message);
     }
 
-    throw new ApiError(message, response.status, response.headers.get("Retry-After"));
+    throw new ApiError(message, response.status, response.headers.get("Retry-After"), response.headers.get("Content-Type"));
   }
 
   const data = response.status === 204

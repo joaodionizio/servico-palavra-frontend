@@ -15,3 +15,7 @@ Ordem: integrar reserva e candidata, executar gates, corrigir sessão, instrumen
 ## 3.2.1
 
 Integração incorpora proteções de links de recuperação e recursos candidatos. A regra da reserva (`development` + flag explícita) permanece; build de produção bloqueia recuperação. Typecheck, lint, build padrão e 188 E2E do fixture + 1 E2E recovery false aprovados. A próxima subetapa altera estado de sessão sem exigir mudança de contrato backend.
+
+## 3.2.2
+
+A revalidação possui estado indeterminado e causa tipada. GET `/auth/me` valida perfil (incluindo roles), 401 não HTML confirma invalidez; 403, 429, 502/503/504, rede, timeout local, resposta inválida e cancelamento mantêm cookie e bloqueiam filhos do AuthGate. Um retry automático de leitura após 750 ms, respeitando Retry-After até 2 s, e manual com cooldown. Deadline cliente 100 s; intenção/espera cancelável, headers de requisições enviadas continuam acompanhados pelo coordenador para evitar renovação tardia de cookie. Deduplicação e descarte por geração; recuperação não exige POST login. Typecheck e lint (três avisos prévios de img), 108 E2E focados e seis revalidações após revisão aprovados. Gate de regressão integral de 3.2.4 pendente. Sem mudança funcional no backend.

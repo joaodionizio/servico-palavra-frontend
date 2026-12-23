@@ -93,7 +93,7 @@ export function LoginForm() {
 
       {sessionExpired && !error && (
         <p className="mt-5 animate-fade-in rounded-xl border border-amber-100 bg-amber-50 p-4 text-sm font-medium text-amber-700">
-          Sua sessão expirou por inatividade. Entre novamente para continuar.
+          Sua sessão não está mais válida. Entre novamente para continuar.
         </p>
       )}
 

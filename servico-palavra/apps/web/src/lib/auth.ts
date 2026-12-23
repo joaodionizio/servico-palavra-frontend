@@ -1,4 +1,5 @@
-import { api } from "@/lib/api";
+import { api, ApiError } from "@/lib/api";
+import { InvalidSessionResponseError } from "@/lib/authRevalidation";
 import type {
   ApiEnvelope,
   ApiMessageResponse,
@@ -56,9 +57,22 @@ export async function resetPassword(payload: ResetPasswordPayload, intent?: Abor
   return api.post<ApiMessageResponse, ResetPasswordPayload>("/api/auth/password/reset", payload, { skipAuthExpiredHandler: true, sessionIntent: intent });
 }
 
-export async function getMe() {
-  const response = await api.get<ApiEnvelope<BackendUsuario>>("/api/auth/me", { skipAuthExpiredHandler: true });
-  return normalizeUsuario(response.data);
+export async function getMe(onResponseHeaders?: () => void) {
+  const response = await api.get<ApiEnvelope<BackendUsuario>>("/api/auth/me", { skipAuthExpiredHandler: true, onResponseHeaders })
+    .catch((error: unknown) => {
+      // An HTML login/error page from an intermediary is not the API's 401.
+      if (error instanceof ApiError && error.status === 401 && error.responseContentType?.toLowerCase().includes("text/html")) {
+        throw new InvalidSessionResponseError();
+      }
+      throw error;
+    });
+  const user = response?.data;
+  if (response?.success === false || !user || typeof user.id !== "string" || !user.id.trim() ||
+      typeof user.nome !== "string" || !user.nome.trim() || typeof user.email !== "string" || !user.email.trim() ||
+      !Array.isArray(user.roles) || !user.roles.every((role) => typeof role === "string")) {
+    throw new InvalidSessionResponseError();
+  }
+  return normalizeUsuario(user);
 }
 
 export async function updateMe(payload: UpdateProfilePayload) {

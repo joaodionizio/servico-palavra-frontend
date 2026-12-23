@@ -22,7 +22,7 @@ function Probe() {
     window.sessionWork ??= {};
   }, [auth]);
 
-  return <output aria-label="Sessão">{auth.usuario?.nome ?? auth.status}</output>;
+  return <output aria-label="Sessão" data-status={auth.status} data-failure={auth.failure?.kind}>{auth.usuario?.nome ?? auth.status}</output>;
 }
 
 export default function Page() {

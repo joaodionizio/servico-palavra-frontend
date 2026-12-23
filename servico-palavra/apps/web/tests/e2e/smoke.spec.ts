@@ -489,17 +489,95 @@ test("rota protegida restaura query e fragmento após 401 dentro do dashboard", 
   expect(stats.loginCalls).toBe(1);
 });
 
-test("rota protegida preserva o destino quando a checagem da sessão falha", async ({ page }) => {
+test("503 na revalidação preserva destino e recupera a sessão sem novo login", async ({ page }) => {
   const destination = "/app/favoritos?origem=atalho#main-content";
-  await mockApi(page);
-  await page.route("**/mock-api/api/auth/me", (route) => json(route, { success: false }, 503));
+  const stats = await mockApi(page);
+  let failures = 0;
+  await page.route("**/mock-api/api/auth/me", async (route) => {
+    failures += 1;
+    if (failures <= 2) return json(route, { success: false }, 503);
+    return json(route, { success: true, data: usuario });
+  });
   await page.goto(destination);
-
-  await expect(page).toHaveURL((url) => url.pathname === "/login" && url.searchParams.get("redirect") === destination);
-  await submitLogin(page);
-
+  await expect(page.getByRole("heading", { name: "Não foi possível verificar sua sessão" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Favoritos", exact: true })).toHaveCount(0);
   await expect(page).toHaveURL(destination);
+  expect(failures).toBe(2);
+  await page.getByRole("button", { name: "Tentar novamente" }).click();
   await expect(page.getByRole("heading", { name: "Favoritos", exact: true })).toBeVisible();
+  expect(stats.loginCalls).toBe(0);
+  expect(failures).toBe(3);
+});
+
+for (const { status, message, attempts } of [
+  { status: 403, message: "Não foi possível autorizar", attempts: 1 },
+  { status: 429, message: "Muitas tentativas", attempts: 1 },
+  { status: 502, message: "temporariamente indisponível", attempts: 2 },
+  { status: 503, message: "temporariamente indisponível", attempts: 2 },
+  { status: 504, message: "demorou mais", attempts: 2 },
+]) {
+  test(`HTTP ${status} na revalidação não redireciona nem abre dados protegidos`, async ({ page }) => {
+    const stats = await mockApi(page);
+    let calls = 0;
+    await page.route("**/mock-api/api/auth/me", (route) => {
+      calls += 1;
+      return json(route, { success: false }, status);
+    });
+    await page.goto("/app/dashboard");
+    await expect(page.getByRole("status").filter({ hasText: message })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Sua jornada de formação" })).toHaveCount(0);
+    await expect(page).toHaveURL("/app/dashboard");
+    if (status === 429) await expect(page.getByRole("button", { name: "Tentar novamente" })).toBeDisabled();
+    expect(calls).toBe(attempts);
+    expect(stats.loginCalls).toBe(0);
+  });
+}
+
+for (const kind of ["network", "malformed", "html", "html-401"] as const) {
+  test(`falha ${kind} na revalidação mantém sessão indeterminada`, async ({ page }) => {
+    await mockApi(page);
+    let calls = 0;
+    await page.route("**/mock-api/api/auth/me", async (route) => {
+      calls += 1;
+      if (kind === "network") return route.abort("failed");
+      if (kind.startsWith("html")) return route.fulfill({ status: kind === "html-401" ? 401 : 200, contentType: "text/html", body: "<h1>Serviço temporariamente indisponível</h1>" });
+      return json(route, { success: true, data: { id: "", roles: ["Admin"] } });
+    });
+    await page.goto("/admin/categorias");
+    await expect(page.getByRole("heading", { name: "Não foi possível verificar sua sessão" })).toBeVisible();
+    await expect(page.getByRole("status").filter({ hasText: kind === "network" ? "Verifique sua conexão" : "resposta inesperada" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Categorias", exact: true })).toHaveCount(0);
+    await expect(page).toHaveURL("/admin/categorias");
+    expect(calls).toBe(kind === "network" ? 2 : 1);
+  });
+}
+
+test("429 respeita Retry-After e permite nova verificação após o prazo", async ({ page }) => {
+  await mockApi(page);
+  let calls = 0;
+  await page.route("**/mock-api/api/auth/me", (route) => ++calls === 1
+    ? route.fulfill({ status: 429, headers: { "Retry-After": "12" }, json: { success: false } })
+    : json(route, { success: true, data: usuario }));
+  await page.clock.install();
+  await page.goto("/app/favoritos");
+  const retry = page.getByRole("button", { name: "Tentar novamente" });
+  await expect(retry).toBeDisabled();
+  await page.clock.fastForward(12_001);
+  await expect(retry).toBeEnabled();
+  await retry.click();
+  await expect(page.getByRole("heading", { name: "Favoritos", exact: true })).toBeVisible();
+  expect(calls).toBe(2);
+});
+
+test("503 temporário é recuperado por uma única retentativa automática", async ({ page }) => {
+  const stats = await mockApi(page);
+  let calls = 0;
+  await page.route("**/mock-api/api/auth/me", (route) => ++calls === 1
+    ? json(route, {}, 503) : json(route, { success: true, data: usuario }));
+  await page.goto("/app/favoritos");
+  await expect(page.getByRole("heading", { name: "Favoritos", exact: true })).toBeVisible();
+  expect(calls).toBe(2);
+  expect(stats.loginCalls).toBe(0);
 });
 
 for (const viewport of [

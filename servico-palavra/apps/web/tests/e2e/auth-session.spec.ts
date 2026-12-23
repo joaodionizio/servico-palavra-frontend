@@ -385,6 +385,62 @@ test.describe("consistência de sessão @session", () => {
     await expect(session(page)).toHaveText(usuarioB.nome);
   });
 
+  test("timeout de revalidação preserva cookie e reaproveita GET ainda aguardando headers", async ({ page }) => {
+    const me = holdResponse((route) => json(route, { data: usuarioA }));
+    const calls = await mockApi(page, { "GET /auth/me": me.handle });
+    await openProbe(page);
+    await pauseClock(page);
+    try {
+      await start(page, "timed-out", "refresh");
+      await me.arrived;
+      await page.clock.runFor(100_001);
+      expect(await finish(page, "timed-out")).toMatchObject({ ok: true, value: null });
+      await expect(session(page)).toHaveAttribute("data-status", "indeterminate");
+      await expect(session(page)).toHaveAttribute("data-failure", "timeout");
+      await start(page, "retry", "force");
+      await expect(session(page)).toHaveAttribute("data-status", "loading");
+      expect(calls.filter((call) => call === "GET /auth/me")).toHaveLength(1);
+      me.release();
+      expect(await finish(page, "retry")).toMatchObject({ ok: true, value: { id: usuarioA.id } });
+      await expect(session(page)).toHaveAttribute("data-status", "authenticated");
+    } finally {
+      me.release();
+    }
+  });
+
+  test("logout explícito cancela o retry de revalidação e não restaura a sessão", async ({ page }) => {
+    const calls = await mockApi(page, { "GET /auth/me": (route) => json(route, {}, { status: 503 }) });
+    await openProbe(page);
+    await loginAs(page);
+    await pauseClock(page);
+    const response = page.waitForResponse((item) => item.url().endsWith("/auth/me"));
+    await start(page, "refresh-failing", "force");
+    await response;
+    await expect(session(page)).toHaveAttribute("data-status", "loading");
+    await start(page, "logout", "logout");
+    expect(await finish(page, "logout")).toMatchObject({ ok: true });
+    expect(await finish(page, "refresh-failing")).toMatchObject({ ok: true, value: null });
+    await page.clock.runFor(10_000);
+    expect(calls.filter((call) => call === "GET /auth/me")).toHaveLength(1);
+    await expect(session(page)).toHaveAttribute("data-status", "signed-out");
+  });
+
+  test("403 de revalidação forçada bloqueia a sessão até nova confirmação", async ({ page }) => {
+    let calls = 0;
+    await mockApi(page, { "GET /auth/me": (route) => ++calls === 1
+      ? json(route, {}, { status: 403 }) : json(route, { data: usuarioA }) });
+    await openProbe(page);
+    await loginAs(page);
+    await start(page, "denied", "force");
+    expect(await finish(page, "denied")).toMatchObject({ ok: true, value: null });
+    await expect(session(page)).toHaveAttribute("data-status", "indeterminate");
+    await expect(session(page)).toHaveAttribute("data-failure", "forbidden");
+    await expect(page).toHaveURL(`${probeUrl}/`);
+    await start(page, "recovered", "refresh");
+    expect(await finish(page, "recovered")).toMatchObject({ ok: true, value: { id: usuarioA.id } });
+    await expect(session(page)).toHaveAttribute("data-status", "authenticated");
+  });
+
   test("retry de CSRF mantém opções, respeita o limite e não expira em 401 ignorado", async ({ page }) => {
     const headers: (string | undefined)[] = [];
     let writes = 0;
