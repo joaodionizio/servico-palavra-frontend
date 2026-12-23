@@ -4,10 +4,11 @@ import { useRouter } from "next/navigation";
 import { createContext, useCallback, useContext, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { resetCalendarOffer } from "@/lib/calendarOffer";
 import { getMe, login, logout, register, updateMe } from "@/lib/auth";
+import { CORRELATION_HEADER, reportAuthEvent, validCorrelationId } from "@/lib/authDiagnostics";
 import { automaticRetryDelay, awaitRevalidation, classifyRevalidationFailure, waitForRevalidationRetry, type RevalidationFailure } from "@/lib/authRevalidation";
 import {
   ApiError, AUTH_EXPIRED_EVENT, expireSession, getSessionGeneration, getSessionTransition,
-  invalidateSession, runSessionTransition, SessionChangedError, type SessionTransitionKind
+  invalidateSession, runSessionTransition, SessionChangedError, type SessionTransitionKind, type AuthExpiredDetail
 } from "@/lib/api";
 import type { LoginPayload, RegisterPayload, UpdateProfilePayload, Usuario } from "@/types/auth";
 
@@ -36,7 +37,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const currentSession = useRef<Session>({ usuario: null, status: "idle" });
   const lifetime = useRef<AbortController | null>(null);
   const pendingGetMe = useRef<{ generation: number; request: Promise<Usuario | null>; controller: AbortController } | null>(null);
-  const pendingTransport = useRef<{ generation: number; headersSettled: boolean; request: Promise<Usuario> } | null>(null);
+  const pendingTransport = useRef<{ generation: number; headersSettled: boolean; request: Promise<Usuario>; correlationId?: string } | null>(null);
 
   const cancelRevalidation = useCallback(() => {
     pendingGetMe.current?.controller.abort();
@@ -82,20 +83,34 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         return lifetime.current === owner && !controller.signal.aborted && pendingGetMe.current?.request === request &&
           pendingGetMe.current.generation === getSessionGeneration();
       }
-      function readCurrentSession() {
+      async function readCurrentSession() {
         if (!isCurrent()) throw new SessionChangedError();
         const currentGeneration = getSessionGeneration();
-        const pending = pendingTransport.current;
+        let transport = pendingTransport.current;
         // A sent GET may renew the cookie. Reuse it until its headers arrive;
         // cancellation/deadline only stops observing the obsolete intention.
-        if (pending?.generation === currentGeneration && !pending.headersSettled) {
-          return awaitRevalidation(pending.request, controller.signal);
+        if (!transport || transport.generation !== currentGeneration || transport.headersSettled) {
+          const next: NonNullable<typeof pendingTransport.current> = {
+            generation: currentGeneration,
+            headersSettled: false,
+            request: getMe((response) => {
+              next.headersSettled = true;
+              next.correlationId = validCorrelationId(response?.headers.get(CORRELATION_HEADER));
+            })
+          };
+          pendingTransport.current = next;
+          transport = next;
         }
-        const transport = { generation: currentGeneration, headersSettled: false, request: getMe(() => {
-          transport.headersSettled = true;
-        }) };
-        pendingTransport.current = transport;
-        return awaitRevalidation(transport.request, controller.signal);
+        const started = performance.now();
+        try {
+          const usuario = await awaitRevalidation(transport.request, controller.signal);
+          reportAuthEvent("revalidation", "session_valid", performance.now() - started, transport.correlationId);
+          return usuario;
+        } catch (error) {
+          const outcome = error instanceof ApiError && error.status === 401 ? "session_invalid" : classifyRevalidationFailure(error).kind;
+          reportAuthEvent("revalidation", outcome, performance.now() - started, transport.correlationId);
+          throw error;
+        }
       }
 
       if (!isCurrent()) return null;
@@ -121,7 +136,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       } catch (error) {
         if (!isCurrent()) return null;
         if (error instanceof ApiError && error.status === 401) {
-          expireSession(error.message);
+          expireSession(error.message, pendingTransport.current?.correlationId);
         } else {
           publishSession(currentSession.current.usuario, "indeterminate", classifyRevalidationFailure(error));
         }
@@ -213,7 +228,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [cancelRevalidation]);
 
   useLayoutEffect(() => {
-    function handleAuthExpired() {
+    function handleAuthExpired(event: Event) {
       if (["expired", "signed-out"].includes(currentSession.current.status)) return;
       const { pathname, search, hash } = window.location;
       const currentPath = `${pathname}${search}${hash}`;
@@ -223,7 +238,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (priorUserId) resetCalendarOffer(priorUserId);
       cancelRevalidation();
       publishSession(null, "expired");
-      if (currentPath !== redirectTarget) router.replace(redirectTarget);
+      if (currentPath !== redirectTarget) {
+        reportAuthEvent("redirect_login", "session_invalid", undefined, (event as CustomEvent<AuthExpiredDetail>).detail?.correlationId);
+        router.replace(redirectTarget);
+      }
     }
 
     window.addEventListener(AUTH_EXPIRED_EVENT, handleAuthExpired);

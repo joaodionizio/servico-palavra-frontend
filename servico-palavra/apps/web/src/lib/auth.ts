@@ -57,7 +57,7 @@ export async function resetPassword(payload: ResetPasswordPayload, intent?: Abor
   return api.post<ApiMessageResponse, ResetPasswordPayload>("/api/auth/password/reset", payload, { skipAuthExpiredHandler: true, sessionIntent: intent });
 }
 
-export async function getMe(onResponseHeaders?: () => void) {
+export async function getMe(onResponseHeaders?: (response?: Response) => void) {
   const response = await api.get<ApiEnvelope<BackendUsuario>>("/api/auth/me", { skipAuthExpiredHandler: true, onResponseHeaders })
     .catch((error: unknown) => {
       // An HTML login/error page from an intermediary is not the API's 401.

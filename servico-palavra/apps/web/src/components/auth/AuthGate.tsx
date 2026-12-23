@@ -4,6 +4,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import type { RevalidationFailure, RevalidationFailureKind } from "@/lib/authRevalidation";
+import { reportAuthEvent } from "@/lib/authDiagnostics";
 import { useAuth } from "@/hooks/useAuth";
 import { BrandEyebrow } from "@/components/branding/BrandEyebrow";
 import type { Usuario } from "@/types/auth";
@@ -99,7 +100,10 @@ export function AuthGate({ children, requiredRole, unauthorizedRedirect = "/app"
       const expired = status === "expired" ? "expired=1&" : "";
       router.replace(`/login?${expired}redirect=${encodeURIComponent(returnPath)}`);
     } else if (status === "signed-out") {
-      router.replace("/login");
+      if (window.location.pathname !== "/login") {
+        reportAuthEvent("redirect_login", "signed_out");
+        router.replace("/login");
+      }
     }
   }, [pathname, refreshUsuario, router, status]);
 

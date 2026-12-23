@@ -569,15 +569,28 @@ test("429 respeita Retry-After e permite nova verificação após o prazo", asyn
   expect(calls).toBe(2);
 });
 
-test("503 temporário é recuperado por uma única retentativa automática", async ({ page }) => {
+test("503 temporário é recuperado por uma única retentativa automática e registra diagnóstico sanitizado", async ({ page }) => {
   const stats = await mockApi(page);
   let calls = 0;
+  const failedCorrelation = "9a6674e0-9fb1-4e1e-a8ec-2e90e20f504e";
+  const recoveredCorrelation = "4e477285-3aa5-4162-a68a-eed81ae33ab0";
+  const events: Record<string, unknown>[] = [];
+  page.on("console", async (message) => {
+    if (message.text().startsWith("[auth]")) events.push(await message.args()[1].jsonValue());
+  });
   await page.route("**/mock-api/api/auth/me", (route) => ++calls === 1
-    ? json(route, {}, 503) : json(route, { success: true, data: usuario }));
+    ? route.fulfill({ status: 503, headers: { "X-Correlation-ID": failedCorrelation }, json: { message: "synthetic-private-body" } })
+    : route.fulfill({ status: 200, headers: { "X-Correlation-ID": recoveredCorrelation }, json: { success: true, data: usuario } }));
   await page.goto("/app/favoritos");
   await expect(page.getByRole("heading", { name: "Favoritos", exact: true })).toBeVisible();
   expect(calls).toBe(2);
   expect(stats.loginCalls).toBe(0);
+  await expect.poll(() => events.length).toBe(2);
+  expect(events[0]).toMatchObject({ event: "revalidation", outcome: "unavailable", correlationId: failedCorrelation, durationMs: expect.any(Number) });
+  expect(events[1]).toMatchObject({ event: "revalidation", outcome: "session_valid", correlationId: recoveredCorrelation, durationMs: expect.any(Number) });
+  expect(JSON.stringify(events)).not.toContain("synthetic-private-body");
+  expect(JSON.stringify(events)).not.toContain(usuario.email);
+  expect(JSON.stringify(events)).not.toContain(usuario.id);
 });
 
 for (const viewport of [

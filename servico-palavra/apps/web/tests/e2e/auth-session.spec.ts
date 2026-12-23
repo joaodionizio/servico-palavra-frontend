@@ -953,6 +953,7 @@ test("cookies HttpOnly reais pelo proxy respeitam a ordem de perfil, login e log
   const observed: string[] = [];
   const csrfCookies: (string | undefined)[] = [];
 
+  const correlationIds: string[] = [];
   const server = createServer(async (request, response) => {
     const sid = request.headers.cookie?.match(/(?:^|; )fixture-session=([^;]+)/)?.[1];
     const setCookie = (value: string) => `fixture-session=${value}; HttpOnly; Path=/; SameSite=Lax`;
@@ -996,6 +997,7 @@ test("cookies HttpOnly reais pelo proxy respeitam a ordem de perfil, login e log
         response.end(JSON.stringify({ data: { ...usuarioA, nome: "A alterada" } }));
         break;
       case "GET /api/auth/me":
+        correlationIds.push(request.headers["x-correlation-id"] as string);
         observed.push(`me: ${sid}`);
         meArrived.resolve();
         await allowMeHeaders.promise;
@@ -1074,6 +1076,14 @@ test("cookies HttpOnly reais pelo proxy respeitam a ordem de perfil, login e log
     expect(observed).toEqual([
       "login a: undefined", "profile: a", "login b: a-renewed", "me: b", "logout: b-renewed"
     ]);
+    expect(correlationIds).toHaveLength(1);
+    expect(correlationIds[0]).toMatch(/^[0-9a-f-]{36}$/);
+    const injected = "00000000-0000-4000-8000-000000000001";
+    const correlated = await page.request.get(`${probeUrl}/api/backend/auth/me`, { headers: { "X-Correlation-ID": injected } });
+    expect(correlated.status()).toBe(200);
+    expect(correlationIds[1]).toMatch(/^[0-9a-f-]{36}$/);
+    expect(correlationIds[1]).not.toBe(injected);
+    expect(correlated.headers()["x-correlation-id"]).toBe(correlationIds[1]);
   } finally {
     allowProfileHeaders.resolve();
     allowMeHeaders.resolve();

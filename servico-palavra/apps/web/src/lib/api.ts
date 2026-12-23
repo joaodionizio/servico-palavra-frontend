@@ -1,4 +1,5 @@
 import { activateMaintenance } from "@/lib/maintenance";
+import { CORRELATION_HEADER, validCorrelationId } from "@/lib/authDiagnostics";
 
 const configuredApiUrl = process.env.NEXT_PUBLIC_API_URL;
 
@@ -35,6 +36,7 @@ function getApiUrl(path: string) {
 export type AuthExpiredDetail = {
   status: 401;
   message: string;
+  correlationId?: string;
 };
 
 export const AUTH_EXPIRED_EVENT = "servico-palavra:auth-expired";
@@ -46,7 +48,7 @@ export type ApiOptions = RequestInit & {
   acceptUnauthorized?: boolean;
   sessionTransition?: number;
   sessionIntent?: AbortSignal;
-  onResponseHeaders?: () => void;
+  onResponseHeaders?: (response?: Response) => void;
 };
 
 type RequestOptions = ApiOptions & {
@@ -192,11 +194,14 @@ function assertCurrentSession(generation: number, transition?: number) {
   }
 }
 
-async function fetchWithSessionCookies(url: string, options: RequestInit) {
+async function fetchWithSessionCookies(url: string, options: RequestInit, onResponseHeaders?: (response?: Response) => void) {
   const response = fetch(url, { ...options, cache: "no-store", credentials: "include" });
   pendingResponseHeaders.add(response);
   try {
-    const result = await response;
+    const result = onResponseHeaders ? await response.then(
+      (received) => { onResponseHeaders?.(received); return received; },
+      (error: unknown) => { onResponseHeaders(); throw error; }
+    ) : await response;
     if (result.status === 503 && result.headers.get("X-ServicoPalavra-Maintenance") === "active") {
       activateMaintenance();
       throw new MaintenanceError(result.headers.get("Retry-After"));
@@ -208,7 +213,7 @@ async function fetchWithSessionCookies(url: string, options: RequestInit) {
   }
 }
 
-export function expireSession(message: string) {
+export function expireSession(message: string, correlationId?: string) {
   invalidateSession();
 
   if (typeof window === "undefined") {
@@ -217,7 +222,7 @@ export function expireSession(message: string) {
 
   window.dispatchEvent(
     new CustomEvent<AuthExpiredDetail>(AUTH_EXPIRED_EVENT, {
-      detail: { status: 401, message }
+      detail: { status: 401, message, correlationId: validCorrelationId(correlationId) }
     })
   );
 }
@@ -399,7 +404,7 @@ async function request<T>(path: string, options: RequestOptions = {}, generation
 
   // The form signal applies up to dispatch. Once sent, observe the response
   // and its cookies even if the form is no longer mounted.
-  const response = await fetchWithSessionCookies(getApiUrl(path), { ...requestOptions, headers }).finally(onResponseHeaders);
+  const response = await fetchWithSessionCookies(getApiUrl(path), { ...requestOptions, headers }, onResponseHeaders);
   if (response.status === 401 && acceptUnauthorized) {
     assertCurrentSession(generation, sessionTransition);
     return undefined as T;
@@ -426,7 +431,7 @@ async function request<T>(path: string, options: RequestOptions = {}, generation
         return request<T>(path, { ...options, retryCsrf: false }, generation);
       }
     } else if (response.status === 401 && !skipAuthExpiredHandler) {
-      expireSession(message);
+      expireSession(message, validCorrelationId(response.headers.get(CORRELATION_HEADER)));
     }
 
     throw new ApiError(message, response.status, response.headers.get("Retry-After"), response.headers.get("Content-Type"));
