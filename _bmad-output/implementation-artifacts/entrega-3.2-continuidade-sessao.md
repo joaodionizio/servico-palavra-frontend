@@ -1,6 +1,6 @@
 # Entrega 3.2 — Continuidade de sessão e integração local
 
-Status: in-progress. Story compartilhada `ENTREGA-3.2` com o backend. Escopo aprovado em 23/12/2026. Baselines backend `316216f2eceb82eab1aa9cbf7d447b571a636994`, frontend `daa44dd3fb3dc0ef337aa7c9fd99b45750fe3b85`. Branch local `integration/entrega-3.2` nos dois repositórios.
+Status: review. Story compartilhada `ENTREGA-3.2` com o backend. Escopo aprovado em 23/12/2026. Baselines backend `316216f2eceb82eab1aa9cbf7d447b571a636994`, frontend `daa44dd3fb3dc0ef337aa7c9fd99b45750fe3b85`. Branch local `integration/entrega-3.2` nos dois repositórios.
 
 ## Critérios de aceitação
 
@@ -23,3 +23,7 @@ A revalidação possui estado indeterminado e causa tipada. GET `/auth/me` valid
 ## 3.2.3
 
 Proxy gera correlação aleatória (substitui IDs de origem não confiável), mantém assinatura/headers e retorna ID compatível com a API anterior. GET `/auth/me` possui deadline upstream 90 s, separando timeout 504, cancelamento e erro de transporte; nenhum deadline novo para mutações e nenhuma repetição automática de escrita. Logs do proxy contêm evento fixo, status, correlação e duração até headers. Console local da sessão registra resultado da tentativa, duração e ID verificado quando recebido, e motivo genérico do redirect; sem URLs, dados pessoais ou credenciais. Typecheck, lint, build e 202 E2E + 1 recovery false aprovados; teste de cookie real verifica substituição do ID injetado e teste de indisponibilidade verifica eventos sanitizados. Overhead e continuidade entre versões no gate 3.2.4.
+
+## 3.2.4
+
+Reforço de revisão: 401 HTML de intermediário não confirma logout nem invalida sessão em leitura comum. Gate final 203 E2E + 1 recovery false, typecheck/lint/build e auditorias npm com zero vulnerabilidades. Chromium → proxy TLS/HMAC → API real → PG descartável aprovou contas, autorização, CSRF, 429, cookie HttpOnly, cold start simulado e GET /me 503 duas vezes, retry para 200 na mesma rota, sem novo login. Overhead isolado do proxy n=50 por perfil, p50 0,85→0,87 ms, p95 1,22→1,61 ms. Timeout real 90.010 ms, HTTP 504; rede 503. Sem alteração visual fora do estado de verificação. Status review até aprovação; publicação e entrega 3.3 seguem autorizações próprias.
