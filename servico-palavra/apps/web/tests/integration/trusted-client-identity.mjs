@@ -117,6 +117,8 @@ try {
     INITIAL_ADMIN_NAME: "Proxy Integration",
     INITIAL_ADMIN_PASSWORD: password,
     RENDER: "true",
+    Maintenance__Mode: "open",
+    Email__PasswordReset__Enabled: "false",
     TrustedClientIdentity__Mode: "required",
     TRUSTED_CLIENT_IDENTITY_KEY: secret,
     RateLimiting__Testing__auth: "2"
