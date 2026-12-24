@@ -73,6 +73,7 @@ async function mockApi(page: Page) {
   await page.route("**/mock-api/**", async (route) => {
     const request = route.request();
     const path = new URL(request.url()).pathname;
+    if (/\/api\/planos-biblicos\/me\/ativo\/(resumo|cronograma)$/.test(path)) return route.fulfill({ status: 404 });
 
     if (path.endsWith("/api/auth/csrf")) return json(route, { success: true, data: { token: "test-csrf-token" } });
     if (path.endsWith("/api/auth/login") && request.method() === "POST") return json(route, { success: true, data: { usuario } });

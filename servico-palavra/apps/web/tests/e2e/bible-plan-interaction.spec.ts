@@ -100,6 +100,7 @@ async function json(route: Route, body: unknown, status = 200) {
 }
 
 type MockOptions = {
+  newContracts?: boolean;
   mutationFails?: boolean;
   mutationDelayMs?: number;
   startsWithoutPlan?: boolean;
@@ -132,6 +133,18 @@ async function mockApi(page: Page, options: MockOptions = {}) {
 
     if (path.endsWith("/api/dashboard/me")) {
       return json(route, { success: true, data: dashboard });
+    }
+
+    if (path.endsWith("/api/planos-biblicos/me/ativo/resumo") ||
+        path.endsWith("/api/planos-biblicos/me/ativo/cronograma")) {
+      if (!options.newContracts) return json(route, { success: false }, 404);
+      if (!planExists) return json(route, { success: true, data: null });
+      const days = mutationCompleted ? reconciledDays : initialDays;
+      return json(route, { success: true, data: path.endsWith("/resumo")
+        ? { plano: activePlan, totalDias: days.length, diasConcluidos: days.filter(d => d.concluido).length,
+          sequencia: days.findIndex(d => !d.concluido) < 0 ? days.length : days.findIndex(d => !d.concluido),
+          proximaLeitura: days.find(d => !d.concluido) ?? null, primeirosDias: days }
+        : { plano: activePlan, dias: days } });
     }
 
     if (path.endsWith("/api/planos-biblicos/ativo")) {
@@ -219,6 +232,19 @@ function getDayOneScheduleButton(page: Page) {
 function getDayTwoRow(page: Page) {
   return page.locator(".schedule-row").filter({ hasText: "Dia 2" });
 }
+
+test("usa o resumo e cronograma aditivos e atualiza a próxima leitura", async ({ page }) => {
+  const api = await mockApi(page, { newContracts: true });
+  await signIn(page);
+  await page.goto("/app/plano-biblico");
+  await expect(getDayOneScheduleButton(page)).toBeVisible();
+  await getDayOneScheduleButton(page).click();
+  await expect(page.getByText("Leitura concluída.", { exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Gênesis 4–6" })).toBeVisible();
+  await page.goto("/app/cronograma");
+  await expect(page.getByText("Cronograma Completo")).toBeVisible();
+  expect(api.getScheduleGets()).toBe(0);
+});
 
 test("cria sem enviar data inicial e exibe a data civil retornada pela API", async ({ page }) => {
   await page.clock.setFixedTime(new Date("2026-10-30T00:30:00Z"));

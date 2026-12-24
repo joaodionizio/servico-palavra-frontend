@@ -1,0 +1,350 @@
+[
+  {
+    "journey": "detalhe-plano",
+    "paths": [
+      "/planos-biblicos/6abeb78d-ca33-6bb0-8de3-76cea3e883a0"
+    ],
+    "samples": [
+      {
+        "ms": 41.0375,
+        "requests": 1,
+        "wire_bytes": 335,
+        "body_bytes": 335
+      },
+      {
+        "ms": 9.968625000000008,
+        "requests": 1,
+        "wire_bytes": 335,
+        "body_bytes": 335
+      },
+      {
+        "ms": 13.578417000000009,
+        "requests": 1,
+        "wire_bytes": 335,
+        "body_bytes": 335
+      },
+      {
+        "ms": 7.909541999999991,
+        "requests": 1,
+        "wire_bytes": 335,
+        "body_bytes": 335
+      },
+      {
+        "ms": 6.928084000000001,
+        "requests": 1,
+        "wire_bytes": 335,
+        "body_bytes": 335
+      },
+      {
+        "ms": 6.675750000000036,
+        "requests": 1,
+        "wire_bytes": 335,
+        "body_bytes": 335
+      },
+      {
+        "ms": 7.406917000000012,
+        "requests": 1,
+        "wire_bytes": 335,
+        "body_bytes": 335
+      },
+      {
+        "ms": 7.996082999999987,
+        "requests": 1,
+        "wire_bytes": 335,
+        "body_bytes": 335
+      },
+      {
+        "ms": 5.500042000000038,
+        "requests": 1,
+        "wire_bytes": 335,
+        "body_bytes": 335
+      },
+      {
+        "ms": 5.436374999999993,
+        "requests": 1,
+        "wire_bytes": 335,
+        "body_bytes": 335
+      },
+      {
+        "ms": 6.453791999999958,
+        "requests": 1,
+        "wire_bytes": 335,
+        "body_bytes": 335
+      },
+      {
+        "ms": 5.222999999999978,
+        "requests": 1,
+        "wire_bytes": 335,
+        "body_bytes": 335
+      }
+    ],
+    "sql": {
+      "calls": 48,
+      "exec_ms": 0.620792,
+      "rows": 24
+    },
+    "p50_ms": 7.167500500000006,
+    "p95_ms": 41.0375
+  },
+  {
+    "journey": "dias-leitura",
+    "paths": [
+      "/planos-biblicos/6abeb78d-ca33-6bb0-8de3-76cea3e883a0/dias"
+    ],
+    "samples": [
+      {
+        "ms": 10.292291000000064,
+        "requests": 1,
+        "wire_bytes": 66332,
+        "body_bytes": 66332
+      },
+      {
+        "ms": 6.801459000000065,
+        "requests": 1,
+        "wire_bytes": 66332,
+        "body_bytes": 66332
+      },
+      {
+        "ms": 7.353500000000013,
+        "requests": 1,
+        "wire_bytes": 66332,
+        "body_bytes": 66332
+      },
+      {
+        "ms": 6.569833999999997,
+        "requests": 1,
+        "wire_bytes": 66332,
+        "body_bytes": 66332
+      },
+      {
+        "ms": 7.702624999999963,
+        "requests": 1,
+        "wire_bytes": 66332,
+        "body_bytes": 66332
+      },
+      {
+        "ms": 7.620207999999962,
+        "requests": 1,
+        "wire_bytes": 66332,
+        "body_bytes": 66332
+      },
+      {
+        "ms": 7.137750000000054,
+        "requests": 1,
+        "wire_bytes": 66332,
+        "body_bytes": 66332
+      },
+      {
+        "ms": 7.3408750000000245,
+        "requests": 1,
+        "wire_bytes": 66332,
+        "body_bytes": 66332
+      },
+      {
+        "ms": 6.430290999999921,
+        "requests": 1,
+        "wire_bytes": 66332,
+        "body_bytes": 66332
+      },
+      {
+        "ms": 7.325542000000018,
+        "requests": 1,
+        "wire_bytes": 66332,
+        "body_bytes": 66332
+      },
+      {
+        "ms": 6.413874999999902,
+        "requests": 1,
+        "wire_bytes": 66332,
+        "body_bytes": 66332
+      },
+      {
+        "ms": 7.5621670000000085,
+        "requests": 1,
+        "wire_bytes": 66332,
+        "body_bytes": 66332
+      }
+    ],
+    "sql": {
+      "calls": 48,
+      "exec_ms": 2.959666,
+      "rows": 4392
+    },
+    "p50_ms": 7.333208500000021,
+    "p95_ms": 10.292291000000064
+  },
+  {
+    "journey": "atrasos",
+    "paths": [
+      "/planos-biblicos/6abeb78d-ca33-6bb0-8de3-76cea3e883a0/calendario/atrasos"
+    ],
+    "samples": [
+      {
+        "ms": 41.15141700000002,
+        "requests": 1,
+        "wire_bytes": 343,
+        "body_bytes": 343
+      },
+      {
+        "ms": 9.801957999999944,
+        "requests": 1,
+        "wire_bytes": 343,
+        "body_bytes": 343
+      },
+      {
+        "ms": 8.561457999999966,
+        "requests": 1,
+        "wire_bytes": 343,
+        "body_bytes": 343
+      },
+      {
+        "ms": 6.705917000000006,
+        "requests": 1,
+        "wire_bytes": 343,
+        "body_bytes": 343
+      },
+      {
+        "ms": 6.506875000000023,
+        "requests": 1,
+        "wire_bytes": 343,
+        "body_bytes": 343
+      },
+      {
+        "ms": 6.49266599999998,
+        "requests": 1,
+        "wire_bytes": 343,
+        "body_bytes": 343
+      },
+      {
+        "ms": 5.8410420000000185,
+        "requests": 1,
+        "wire_bytes": 343,
+        "body_bytes": 343
+      },
+      {
+        "ms": 6.053958000000081,
+        "requests": 1,
+        "wire_bytes": 343,
+        "body_bytes": 343
+      },
+      {
+        "ms": 5.983624999999937,
+        "requests": 1,
+        "wire_bytes": 343,
+        "body_bytes": 343
+      },
+      {
+        "ms": 12.174166999999958,
+        "requests": 1,
+        "wire_bytes": 343,
+        "body_bytes": 343
+      },
+      {
+        "ms": 7.3994160000000475,
+        "requests": 1,
+        "wire_bytes": 343,
+        "body_bytes": 343
+      },
+      {
+        "ms": 6.006458999999964,
+        "requests": 1,
+        "wire_bytes": 343,
+        "body_bytes": 343
+      }
+    ],
+    "sql": {
+      "calls": 48,
+      "exec_ms": 3.532377,
+      "rows": 4392
+    },
+    "p50_ms": 6.606396000000014,
+    "p95_ms": 41.15141700000002
+  },
+  {
+    "journey": "simulacao-voluntaria",
+    "paths": [
+      "/planos-biblicos/6abeb78d-ca33-6bb0-8de3-76cea3e883a0/calendario/simulacao"
+    ],
+    "samples": [
+      {
+        "ms": 12.91091699999991,
+        "requests": 1,
+        "wire_bytes": 431,
+        "body_bytes": 431
+      },
+      {
+        "ms": 7.082000000000033,
+        "requests": 1,
+        "wire_bytes": 431,
+        "body_bytes": 431
+      },
+      {
+        "ms": 7.333250000000069,
+        "requests": 1,
+        "wire_bytes": 431,
+        "body_bytes": 431
+      },
+      {
+        "ms": 6.4567080000002,
+        "requests": 1,
+        "wire_bytes": 431,
+        "body_bytes": 431
+      },
+      {
+        "ms": 6.259875000000026,
+        "requests": 1,
+        "wire_bytes": 431,
+        "body_bytes": 431
+      },
+      {
+        "ms": 5.716124999999961,
+        "requests": 1,
+        "wire_bytes": 431,
+        "body_bytes": 431
+      },
+      {
+        "ms": 5.636916999999908,
+        "requests": 1,
+        "wire_bytes": 431,
+        "body_bytes": 431
+      },
+      {
+        "ms": 6.077625000000086,
+        "requests": 1,
+        "wire_bytes": 431,
+        "body_bytes": 431
+      },
+      {
+        "ms": 5.6730419999999615,
+        "requests": 1,
+        "wire_bytes": 431,
+        "body_bytes": 431
+      },
+      {
+        "ms": 7.489708000000039,
+        "requests": 1,
+        "wire_bytes": 431,
+        "body_bytes": 431
+      },
+      {
+        "ms": 7.381292000000039,
+        "requests": 1,
+        "wire_bytes": 431,
+        "body_bytes": 431
+      },
+      {
+        "ms": 5.965624999999974,
+        "requests": 1,
+        "wire_bytes": 431,
+        "body_bytes": 431
+      }
+    ],
+    "sql": {
+      "calls": 48,
+      "exec_ms": 3.031212,
+      "rows": 4392
+    },
+    "p50_ms": 6.358291500000113,
+    "p95_ms": 12.91091699999991
+  }
+]

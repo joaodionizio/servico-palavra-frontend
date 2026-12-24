@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { NavigationLink } from "@/components/layout/NavigationLink";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useAuth } from "@/hooks/useAuth";
@@ -171,15 +171,15 @@ export function AppShell({ children, admin = false }: { children: React.ReactNod
         {items.map(([label, href, icon]) => {
           const active = !admin && isActivePath(pathname, href);
           return (
-            <Link key={href} href={href} prefetch={false} aria-current={active ? "page" : undefined} className={active ? "active" : ""} onClick={closeMenu}>
+            <NavigationLink key={href} href={href} aria-current={active ? "page" : undefined} className={active ? "active" : ""} onClick={closeMenu}>
               <span aria-hidden="true">{icon}</span><b>{label}</b>
-            </Link>
+            </NavigationLink>
           );
         })}
         {showAdminLink && (
-          <Link prefetch={false} href="/app/admin/conteudos" className={admin || pathname.includes("/admin") ? "active" : ""} onClick={closeMenu}>
+          <NavigationLink href="/app/admin/conteudos" className={admin || pathname.includes("/admin") ? "active" : ""} onClick={closeMenu}>
             <span aria-hidden="true">□</span><b>Admin</b>
-          </Link>
+          </NavigationLink>
         )}
       </nav>
       <div className="app-rail-actions">
@@ -201,7 +201,7 @@ export function AppShell({ children, admin = false }: { children: React.ReactNod
   return (
     <div className={`app-experience min-h-screen bg-[#F4F7F8] text-gray-800 dark:bg-[#050505] dark:text-slate-100 ${railCollapsed ? "rail-collapsed" : ""}`}>
       <header className="app-mobile-header">
-        <Link prefetch={false} href="/app" onClick={closeMenu}><BrandEyebrow variant="light" className="text-lg font-black" /></Link>
+        <NavigationLink href="/app" onClick={closeMenu}><BrandEyebrow variant="light" className="text-lg font-black" /></NavigationLink>
         <button
           type="button"
           aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
@@ -215,10 +215,10 @@ export function AppShell({ children, admin = false }: { children: React.ReactNod
 
       <aside ref={drawerRef} id="app-navigation-drawer" className={`app-rail ${menuOpen ? "open" : ""}`} aria-label="Menu da aplicação">
         <button type="button" className="app-rail-toggle" onClick={toggleRail} aria-label={railCollapsed ? "Expandir menu" : "Recolher menu"} title={railCollapsed ? "Expandir menu" : "Recolher menu"}>{railCollapsed ? "›" : "‹"}</button>
-        <Link prefetch={false} href="/app" className="app-rail-brand" onClick={closeMenu}>
+        <NavigationLink href="/app" className="app-rail-brand" onClick={closeMenu}>
           <BrandEyebrow variant="onBlue" className="text-xl font-semibold" />
           <strong>{admin ? "Admin Serviço da Palavra" : "Serviço da Palavra"}</strong>
-        </Link>
+        </NavigationLink>
         <div className="app-rail-art" aria-hidden="true"><i /><i /><i /></div>
         {navigation}
       </aside>

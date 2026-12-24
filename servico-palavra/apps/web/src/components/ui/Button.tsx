@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { NavigationLink } from "@/components/layout/NavigationLink";
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
@@ -35,9 +36,10 @@ export function Button({ children, variant = "primary", className, loading = fal
 }
 
 export function LinkButton({ children, variant = "primary", className, href, prefetch, ...props }: LinkButtonProps) {
+  const LinkComponent = href.startsWith("/app") || href.startsWith("/admin") ? NavigationLink : Link;
   return (
-    <Link href={href} prefetch={prefetch ?? (href.startsWith("/app") || href.startsWith("/admin") ? false : undefined)} className={cn(base, variants[variant], className)} {...props}>
+    <LinkComponent href={href} prefetch={prefetch} className={cn(base, variants[variant], className)} {...props}>
       {children}
-    </Link>
+    </LinkComponent>
   );
 }

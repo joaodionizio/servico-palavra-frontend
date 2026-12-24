@@ -7,15 +7,15 @@ import { StatusNotice } from "@/components/ui/StatusNotice";
 import { ApiError } from "@/lib/api";
 import { PlanEndDate } from "@/components/plano-biblico/PlanEndDate";
 import { MonthlySchedule } from "@/components/plano-biblico/MonthlySchedule";
-import { BiblePlanNotFoundError, BiblePlanUnauthorizedError, concluirDia, desmarcarDia, getCronograma, getPlanoAtivo } from "@/services/biblePlanService";
+import { BiblePlanNotFoundError, BiblePlanUnauthorizedError, concluirDia, desmarcarDia, getCronogramaAtivo } from "@/services/biblePlanService";
 import type { DiaPlanoBiblico } from "@/types/planoBiblico";
 
 type CronogramaViewState = "ready" | "empty" | "unauthorized" | "error";
 type ActionNotice = { variant: "success" | "error" | "info"; message: string } | null;
 
 async function fetchCronogramaSchedule() {
-  const activePlan = await getPlanoAtivo();
-  return { dias: await getCronograma(activePlan.id), dataFimPrevista: activePlan.dataFimPrevista };
+  const { plano, dias } = await getCronogramaAtivo();
+  return { dias, dataFimPrevista: plano.dataFimPrevista };
 }
 
 function getCronogramaErrorState(loadError: unknown): { state: CronogramaViewState; error: string | null } {

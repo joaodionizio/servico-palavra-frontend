@@ -1,0 +1,20 @@
+{
+  "frontend": {
+    "typecheck": "aprovado",
+    "lint": { "errors": 0, "warnings_preexistentes": 3 },
+    "build_producao_recuperacao_desabilitada": "aprovado",
+    "e2e_chromium": { "passed": 208, "failed": 0 },
+    "e2e_recuperacao_desabilitada": { "passed": 1, "failed": 0 },
+    "e2e_primeira_execucao": { "passed": 207, "failed": 1, "causa": "recarga do Next durante edição; repetição completa aprovada" }
+  },
+  "backend": {
+    "build_release": "aprovado",
+    "unitarios": 4,
+    "integracao_postgresql": { "passed": 335, "skipped": 0 },
+    "integracao_sqlite": { "passed": 281, "skipped": 54 }
+  },
+  "openapi": { "rotas_adicionadas": 2, "rotas_existentes_alteradas": 0, "schemas_existentes_alterados": 0 },
+  "auditoria_npm": { "vulnerabilidades": 0 },
+  "auditoria_nuget": { "vulnerabilidades_reportadas": 0 },
+  "gitleaks": { "versao": "8.30.1", "frontend_exit": 0, "backend_exit": 0 }
+}

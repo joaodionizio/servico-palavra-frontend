@@ -1,0 +1,8 @@
+{
+  "added_paths": [
+    "/api/planos-biblicos/me/ativo/cronograma",
+    "/api/planos-biblicos/me/ativo/resumo"
+  ],
+  "changed_existing_paths": [],
+  "changed_existing_schemas": []
+}

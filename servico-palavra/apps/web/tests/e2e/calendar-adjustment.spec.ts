@@ -40,6 +40,7 @@ async function mockCalendar(context: BrowserContext, options: MockOptions = {}) 
   await context.route("**/mock-api/**", async (route: Route) => {
     const request = route.request();
     const path = new URL(request.url()).pathname.replace("/mock-api", "");
+    if (/\/api\/planos-biblicos\/me\/ativo\/(resumo|cronograma)$/.test(path)) return route.fulfill({ status: 404 });
     const ok = (data: unknown) => route.fulfill({ json: { success: true, data } });
     const overdue = applied ? 0 : options.overdue ?? 5;
     const plan = {

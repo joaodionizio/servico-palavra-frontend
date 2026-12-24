@@ -393,7 +393,7 @@ async function prepareAuthCsrf(generation: number, transition: number | undefine
 
 // Only these read-only contracts may be retried. Authentication and writes
 // retain their own coordination and are never retried here.
-const safeRead = /^\/api\/(?:dashboard\/me|categorias|conteudos(?:\/[^/?]+)?|favoritos|planos-biblicos\/(?:ativo|me\/(?:ativo|historico)|progresso\/posicao-atual|[^/?]+(?:\/dias|\/calendario\/atrasos)?))$/;
+const safeRead = /^\/api\/(?:dashboard\/me|categorias|conteudos(?:\/[^/?]+)?|favoritos|planos-biblicos\/(?:ativo|me\/(?:ativo(?:\/(?:resumo|cronograma))?|historico)|progresso\/posicao-atual|[^/?]+(?:\/dias|\/calendario\/atrasos)?))$/;
 const pendingReads = new Map<string, number>();
 let retrySlots = 0;
 let retryWindowStarted = 0;

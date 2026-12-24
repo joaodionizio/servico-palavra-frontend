@@ -326,6 +326,52 @@ export async function getCronograma(planoId?: string): Promise<DiaPlanoBiblico[]
   }
 }
 
+// Os contratos novos são aditivos. Um servidor anterior responde 404 para a rota
+// desconhecida; falhas de sessão e de transporte continuam sendo propagadas.
+export async function getCronogramaAtivo() {
+  try {
+    const response = await api.get<ApiEnvelope<{ plano: unknown; dias: unknown[] }>>("/api/planos-biblicos/me/ativo/cronograma");
+    const data = unwrap(response);
+    if (!data) throw new BiblePlanNotFoundError();
+    return { plano: normalizePlano(data.plano), dias: data.dias.map(normalizeDia) };
+  } catch (error) {
+    if (error instanceof ApiError && error.status === 404) {
+      const plano = await getPlanoAtivo();
+      return { plano, dias: await getCronograma(plano.id) };
+    }
+    return translateApiError(error);
+  }
+}
+
+export async function getResumoPlanoAtivo() {
+  try {
+    const response = await api.get<ApiEnvelope<{
+      plano: unknown; totalDias: number; diasConcluidos: number; sequencia: number;
+      proximaLeitura: unknown | null; primeirosDias: unknown[];
+    }>>("/api/planos-biblicos/me/ativo/resumo");
+    const data = unwrap(response);
+    if (!data) throw new BiblePlanNotFoundError();
+    const plano = normalizePlano(data.plano);
+    return {
+      plano: { ...plano, totalDias: data.totalDias, diasConcluidos: data.diasConcluidos, sequencia: data.sequencia,
+        progresso: data.totalDias ? 100 * data.diasConcluidos / data.totalDias : 0,
+        leituraHoje: data.proximaLeitura ? normalizeDia(data.proximaLeitura) : undefined },
+      dias: data.primeirosDias.map(normalizeDia)
+    };
+  } catch (error) {
+    if (error instanceof ApiError && error.status === 404) {
+      const plano = await getPlanoAtivo();
+      const dias = await getCronograma(plano.id);
+      const diasConcluidos = dias.filter(d => d.status === "concluido").length;
+      const firstPending = dias.findIndex(d => d.status === "pendente");
+      return { plano: { ...plano, totalDias: dias.length, diasConcluidos, sequencia: firstPending < 0 ? dias.length : firstPending,
+        progresso: dias.length ? 100 * diasConcluidos / dias.length : 0,
+        leituraHoje: dias.find(d => d.status === "pendente") }, dias: dias.slice(0, 7) };
+    }
+    return translateApiError(error);
+  }
+}
+
 export async function getHistoricoPlanos(): Promise<PlanoBiblico[]> {
   try {
     const response = await api.get<ApiEnvelope<unknown[]>>("/api/planos-biblicos/me/historico");

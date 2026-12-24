@@ -17,8 +17,7 @@ import {
   BiblePlanUnauthorizedError,
   concluirDia,
   desmarcarDia,
-  getCronograma,
-  getPlanoAtivo
+  getResumoPlanoAtivo
 } from "@/services/biblePlanService";
 import type { DiaPlanoBiblico, PlanoBiblico } from "@/types/planoBiblico";
 
@@ -26,29 +25,7 @@ type PlanoViewState = "ready" | "empty" | "unauthorized" | "error";
 type ActionNotice = { variant: "success" | "error" | "info"; message: string } | null;
 
 async function fetchPlanoData() {
-  const plano = await getPlanoAtivo();
-  const dias = plano.id ? await getCronograma(plano.id) : [];
-  return { plano, dias };
-}
-
-function buildScheduleState(plano: PlanoBiblico, dias: DiaPlanoBiblico[]) {
-  const sorted = [...dias].sort((a, b) => a.dia - b.dia);
-  const leituraHoje = sorted.find((dia) => dia.status === "pendente");
-  const diasConcluidos = sorted.filter((dia) => dia.status === "concluido").length;
-  const totalDias = sorted.length;
-  const progresso = totalDias > 0 ? (diasConcluidos / totalDias) * 100 : 0;
-  const sequencia = sorted.findIndex((dia) => dia.status !== "concluido");
-
-  return {
-    plano: {
-      ...plano,
-      leituraHoje,
-      diasConcluidos,
-      progresso,
-      sequencia: sequencia === -1 ? sorted.length : sequencia
-    },
-    dias: sorted
-  };
+  return getResumoPlanoAtivo();
 }
 
 function getPlanoErrorState(loadError: unknown): { state: PlanoViewState; error: string | null } {
@@ -80,9 +57,8 @@ export default function PlanoBiblicoPage() {
     async function loadInitialPlano() {
       try {
         const { plano, dias } = await fetchPlanoData();
-        const next = buildScheduleState(plano, dias);
-        setPlanoAtivo(next.plano);
-        setDiasPlano(next.dias);
+        setPlanoAtivo(plano);
+        setDiasPlano(dias);
         setState("ready");
         setError(null);
       } catch (loadError) {
@@ -105,9 +81,8 @@ export default function PlanoBiblicoPage() {
 
     try {
       const { plano, dias } = await fetchPlanoData();
-      const next = buildScheduleState(plano, dias);
-      setPlanoAtivo(next.plano);
-      setDiasPlano(next.dias);
+      setPlanoAtivo(plano);
+      setDiasPlano(dias);
       setState("ready");
     } catch (loadError) {
       const next = getPlanoErrorState(loadError);
@@ -124,9 +99,8 @@ export default function PlanoBiblicoPage() {
     try {
       const { plano, dias } = await fetchPlanoData();
       if (!isCurrent()) return;
-      const next = buildScheduleState(plano, dias);
-      setPlanoAtivo(next.plano);
-      setDiasPlano(next.dias);
+      setPlanoAtivo(plano);
+      setDiasPlano(dias);
       setActionNotice(null);
     } catch (loadError) {
       if (isCurrent() && loadError instanceof BiblePlanNotFoundError) {
@@ -147,12 +121,20 @@ export default function PlanoBiblicoPage() {
     const previousPlan = planoAtivo;
     const previousDays = diasPlano;
     const nextDays = diasPlano.map((item) => (item.id === dia.id ? { ...item, status: nextStatus } : item));
-    const nextSchedule = buildScheduleState(planoAtivo, nextDays);
+    const completed = Math.max(0, Math.min(planoAtivo.totalDias,
+      planoAtivo.diasConcluidos + (nextStatus === "concluido" ? 1 : -1)));
+    const firstPending = nextDays.findIndex(d => d.status === "pendente");
+    const previousNext = planoAtivo.leituraHoje?.id === dia.id ? undefined : planoAtivo.leituraHoje;
+    const nextPlan = { ...planoAtivo, diasConcluidos: completed,
+      progresso: planoAtivo.totalDias ? 100 * completed / planoAtivo.totalDias : 0,
+      sequencia: firstPending >= 0 ? firstPending : Math.min(planoAtivo.totalDias,
+        planoAtivo.sequencia + (nextStatus === "concluido" ? 1 : 0)),
+      leituraHoje: nextDays.find(d => d.status === "pendente") ?? previousNext };
 
     setCompletingDayId(dia.id);
     setActionNotice(null);
-    setPlanoAtivo(nextSchedule.plano);
-    setDiasPlano(nextSchedule.dias);
+    setPlanoAtivo(nextPlan);
+    setDiasPlano(nextDays);
 
     try {
       if (nextStatus === "concluido") {
@@ -179,9 +161,8 @@ export default function PlanoBiblicoPage() {
 
     try {
       const { plano, dias } = await fetchPlanoData();
-      const reconciled = buildScheduleState(plano, dias);
-      setPlanoAtivo(reconciled.plano);
-      setDiasPlano(reconciled.dias);
+      setPlanoAtivo(plano);
+      setDiasPlano(dias);
       setActionNotice({
         variant: "success",
         message:
@@ -287,13 +268,18 @@ export default function PlanoBiblicoPage() {
       ) : (
         <Card>
           <h2 className="text-2xl font-black text-[var(--sp-brand)] dark:text-sky-100">
-            {diasPlano.length > 0 ? "Plano concluído" : "Base bíblica indisponível"}
+            {planoAtivo.diasConcluidos < planoAtivo.totalDias ? "Próxima leitura indisponível"
+              : planoAtivo.totalDias > 0 ? "Plano concluído" : "Base bíblica indisponível"}
           </h2>
           <p className="mt-3 text-gray-500 dark:text-slate-300">
-            {diasPlano.length > 0
+            {planoAtivo.diasConcluidos < planoAtivo.totalDias
+              ? "Atualize os dados para consultar a próxima leitura."
+              : planoAtivo.totalDias > 0
               ? "Todas as leituras deste plano foram concluídas. Você pode consultá-las no cronograma."
               : "Não há leituras disponíveis para este plano no momento."}
           </p>
+          {planoAtivo.diasConcluidos < planoAtivo.totalDias &&
+            <Button className="mt-4" variant="secondary" onClick={() => void retryPlano()}>Atualizar plano</Button>}
         </Card>
       )}
       <BibleProgressCard plano={planoAtivo} />

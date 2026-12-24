@@ -1,0 +1,3248 @@
+[
+  {
+    "journey": "dashboard",
+    "version": "legacy",
+    "samples": [
+      {
+        "ms": 8.755834000000018,
+        "requests": 1,
+        "wire_bytes": 3655,
+        "body_bytes": 3655,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/dashboard/me",
+            "duration_ms": 8.643292000000024,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 7.3805419999999895,
+        "requests": 1,
+        "wire_bytes": 3655,
+        "body_bytes": 3655,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/dashboard/me",
+            "duration_ms": 7.34970800000001,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 6.540040999999997,
+        "requests": 1,
+        "wire_bytes": 3655,
+        "body_bytes": 3655,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/dashboard/me",
+            "duration_ms": 6.514582999999963,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 6.38829099999999,
+        "requests": 1,
+        "wire_bytes": 3655,
+        "body_bytes": 3655,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/dashboard/me",
+            "duration_ms": 6.358749999999969,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 6.733500000000003,
+        "requests": 1,
+        "wire_bytes": 3655,
+        "body_bytes": 3655,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/dashboard/me",
+            "duration_ms": 6.709041999999998,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 7.263542000000012,
+        "requests": 1,
+        "wire_bytes": 3655,
+        "body_bytes": 3655,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/dashboard/me",
+            "duration_ms": 7.239790999999995,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 7.175874999999998,
+        "requests": 1,
+        "wire_bytes": 3655,
+        "body_bytes": 3655,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/dashboard/me",
+            "duration_ms": 7.148917000000033,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 6.495082999999957,
+        "requests": 1,
+        "wire_bytes": 3655,
+        "body_bytes": 3655,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/dashboard/me",
+            "duration_ms": 6.470499999999991,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 6.406124999999985,
+        "requests": 1,
+        "wire_bytes": 3655,
+        "body_bytes": 3655,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/dashboard/me",
+            "duration_ms": 6.382041999999977,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 7.041124999999981,
+        "requests": 1,
+        "wire_bytes": 3655,
+        "body_bytes": 3655,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/dashboard/me",
+            "duration_ms": 7.017999999999969,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 6.554959000000027,
+        "requests": 1,
+        "wire_bytes": 3655,
+        "body_bytes": 3655,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/dashboard/me",
+            "duration_ms": 6.533832999999989,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 6.89483399999996,
+        "requests": 1,
+        "wire_bytes": 3655,
+        "body_bytes": 3655,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/dashboard/me",
+            "duration_ms": 6.871249999999995,
+            "start_ms": 0
+          }
+        ]
+      }
+    ],
+    "sql": {
+      "calls": 120,
+      "exec_ms": 5.064624,
+      "rows": 144
+    },
+    "p50_ms": 6.814166999999982,
+    "p95_ms": 8.755834000000018
+  },
+  {
+    "journey": "dashboard",
+    "version": "candidate",
+    "samples": [
+      {
+        "ms": 8.443209000000007,
+        "requests": 1,
+        "wire_bytes": 3655,
+        "body_bytes": 3655,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/dashboard/me",
+            "duration_ms": 8.364334000000028,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 7.480584000000013,
+        "requests": 1,
+        "wire_bytes": 3655,
+        "body_bytes": 3655,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/dashboard/me",
+            "duration_ms": 7.453166999999983,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 6.856625000000005,
+        "requests": 1,
+        "wire_bytes": 3655,
+        "body_bytes": 3655,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/dashboard/me",
+            "duration_ms": 6.830500000000017,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 7.2359160000000085,
+        "requests": 1,
+        "wire_bytes": 3655,
+        "body_bytes": 3655,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/dashboard/me",
+            "duration_ms": 7.208333999999983,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 6.436333000000016,
+        "requests": 1,
+        "wire_bytes": 3655,
+        "body_bytes": 3655,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/dashboard/me",
+            "duration_ms": 6.410083999999983,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 6.74466600000001,
+        "requests": 1,
+        "wire_bytes": 3655,
+        "body_bytes": 3655,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/dashboard/me",
+            "duration_ms": 6.720540999999969,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 6.807834000000012,
+        "requests": 1,
+        "wire_bytes": 3655,
+        "body_bytes": 3655,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/dashboard/me",
+            "duration_ms": 6.784417000000042,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 6.440417000000032,
+        "requests": 1,
+        "wire_bytes": 3655,
+        "body_bytes": 3655,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/dashboard/me",
+            "duration_ms": 6.418250000000015,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 6.897584000000013,
+        "requests": 1,
+        "wire_bytes": 3655,
+        "body_bytes": 3655,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/dashboard/me",
+            "duration_ms": 6.878041999999973,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 6.3214580000000575,
+        "requests": 1,
+        "wire_bytes": 3655,
+        "body_bytes": 3655,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/dashboard/me",
+            "duration_ms": 6.298416000000029,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 6.3897080000000495,
+        "requests": 1,
+        "wire_bytes": 3655,
+        "body_bytes": 3655,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/dashboard/me",
+            "duration_ms": 6.37004200000002,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 6.123624999999966,
+        "requests": 1,
+        "wire_bytes": 3655,
+        "body_bytes": 3655,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/dashboard/me",
+            "duration_ms": 6.102916000000014,
+            "start_ms": 0
+          }
+        ]
+      }
+    ],
+    "sql": {
+      "calls": 120,
+      "exec_ms": 4.665125999999999,
+      "rows": 144
+    },
+    "p50_ms": 6.776250000000012,
+    "p95_ms": 8.443209000000007
+  },
+  {
+    "journey": "plano",
+    "version": "legacy",
+    "samples": [
+      {
+        "ms": 11.969333000000027,
+        "requests": 2,
+        "wire_bytes": 66701,
+        "body_bytes": 66701,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/planos-biblicos/ativo",
+            "duration_ms": 6.058290999999993,
+            "start_ms": 0
+          },
+          {
+            "path": "/planos-biblicos/9e706851-cba4-9dde-1255-d4fbb6499380/dias",
+            "duration_ms": 5.787333000000006,
+            "start_ms": 6.058290999999993
+          }
+        ]
+      },
+      {
+        "ms": 10.84133300000001,
+        "requests": 2,
+        "wire_bytes": 66701,
+        "body_bytes": 66701,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/planos-biblicos/ativo",
+            "duration_ms": 5.269375000000021,
+            "start_ms": 0
+          },
+          {
+            "path": "/planos-biblicos/9e706851-cba4-9dde-1255-d4fbb6499380/dias",
+            "duration_ms": 5.515875000000059,
+            "start_ms": 5.269375000000021
+          }
+        ]
+      },
+      {
+        "ms": 10.40041700000005,
+        "requests": 2,
+        "wire_bytes": 66701,
+        "body_bytes": 66701,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/planos-biblicos/ativo",
+            "duration_ms": 4.257000000000066,
+            "start_ms": 0
+          },
+          {
+            "path": "/planos-biblicos/9e706851-cba4-9dde-1255-d4fbb6499380/dias",
+            "duration_ms": 6.097791000000075,
+            "start_ms": 4.257000000000066
+          }
+        ]
+      },
+      {
+        "ms": 12.098249999999977,
+        "requests": 2,
+        "wire_bytes": 66701,
+        "body_bytes": 66701,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/planos-biblicos/ativo",
+            "duration_ms": 5.430375000000098,
+            "start_ms": 0
+          },
+          {
+            "path": "/planos-biblicos/9e706851-cba4-9dde-1255-d4fbb6499380/dias",
+            "duration_ms": 6.601583000000022,
+            "start_ms": 5.430375000000098
+          }
+        ]
+      },
+      {
+        "ms": 10.298582999999972,
+        "requests": 2,
+        "wire_bytes": 66701,
+        "body_bytes": 66701,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/planos-biblicos/ativo",
+            "duration_ms": 5.086249999999959,
+            "start_ms": 0
+          },
+          {
+            "path": "/planos-biblicos/9e706851-cba4-9dde-1255-d4fbb6499380/dias",
+            "duration_ms": 5.152791999999962,
+            "start_ms": 5.086249999999959
+          }
+        ]
+      },
+      {
+        "ms": 9.223792000000008,
+        "requests": 2,
+        "wire_bytes": 66701,
+        "body_bytes": 66701,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/planos-biblicos/ativo",
+            "duration_ms": 4.184540999999986,
+            "start_ms": 0
+          },
+          {
+            "path": "/planos-biblicos/9e706851-cba4-9dde-1255-d4fbb6499380/dias",
+            "duration_ms": 4.98491599999995,
+            "start_ms": 4.184540999999986
+          }
+        ]
+      },
+      {
+        "ms": 10.10074999999999,
+        "requests": 2,
+        "wire_bytes": 66701,
+        "body_bytes": 66701,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/planos-biblicos/ativo",
+            "duration_ms": 4.404832999999941,
+            "start_ms": 0
+          },
+          {
+            "path": "/planos-biblicos/9e706851-cba4-9dde-1255-d4fbb6499380/dias",
+            "duration_ms": 5.641792000000034,
+            "start_ms": 4.404832999999941
+          }
+        ]
+      },
+      {
+        "ms": 9.750625000000014,
+        "requests": 2,
+        "wire_bytes": 66701,
+        "body_bytes": 66701,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/planos-biblicos/ativo",
+            "duration_ms": 4.199167000000004,
+            "start_ms": 0
+          },
+          {
+            "path": "/planos-biblicos/9e706851-cba4-9dde-1255-d4fbb6499380/dias",
+            "duration_ms": 5.498375000000055,
+            "start_ms": 4.199167000000004
+          }
+        ]
+      },
+      {
+        "ms": 10.764249999999919,
+        "requests": 2,
+        "wire_bytes": 66701,
+        "body_bytes": 66701,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/planos-biblicos/ativo",
+            "duration_ms": 4.646625000000015,
+            "start_ms": 0
+          },
+          {
+            "path": "/planos-biblicos/9e706851-cba4-9dde-1255-d4fbb6499380/dias",
+            "duration_ms": 6.063417000000015,
+            "start_ms": 4.646625000000015
+          }
+        ]
+      },
+      {
+        "ms": 10.303457999999988,
+        "requests": 2,
+        "wire_bytes": 66701,
+        "body_bytes": 66701,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/planos-biblicos/ativo",
+            "duration_ms": 4.616249999999988,
+            "start_ms": 0
+          },
+          {
+            "path": "/planos-biblicos/9e706851-cba4-9dde-1255-d4fbb6499380/dias",
+            "duration_ms": 5.628917000000011,
+            "start_ms": 4.616249999999988
+          }
+        ]
+      },
+      {
+        "ms": 10.421999999999931,
+        "requests": 2,
+        "wire_bytes": 66701,
+        "body_bytes": 66701,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/planos-biblicos/ativo",
+            "duration_ms": 5.002874999999962,
+            "start_ms": 0
+          },
+          {
+            "path": "/planos-biblicos/9e706851-cba4-9dde-1255-d4fbb6499380/dias",
+            "duration_ms": 5.348499999999978,
+            "start_ms": 5.002874999999962
+          }
+        ]
+      },
+      {
+        "ms": 10.687708000000073,
+        "requests": 2,
+        "wire_bytes": 66701,
+        "body_bytes": 66701,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/planos-biblicos/ativo",
+            "duration_ms": 5.218958000000051,
+            "start_ms": 0
+          },
+          {
+            "path": "/planos-biblicos/9e706851-cba4-9dde-1255-d4fbb6499380/dias",
+            "duration_ms": 5.411917000000099,
+            "start_ms": 5.218958000000051
+          }
+        ]
+      }
+    ],
+    "sql": {
+      "calls": 96,
+      "exec_ms": 3.6223289999999992,
+      "rows": 4416
+    },
+    "p50_ms": 10.41120849999999,
+    "p95_ms": 12.098249999999977
+  },
+  {
+    "journey": "plano",
+    "version": "candidate",
+    "samples": [
+      {
+        "ms": 8.709625000000054,
+        "requests": 1,
+        "wire_bytes": 1884,
+        "body_bytes": 1884,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/planos-biblicos/me/ativo/resumo",
+            "duration_ms": 8.616040999999907,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 7.320709000000036,
+        "requests": 1,
+        "wire_bytes": 1884,
+        "body_bytes": 1884,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/planos-biblicos/me/ativo/resumo",
+            "duration_ms": 7.2950830000000355,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 6.531167000000004,
+        "requests": 1,
+        "wire_bytes": 1884,
+        "body_bytes": 1884,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/planos-biblicos/me/ativo/resumo",
+            "duration_ms": 6.508124999999976,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 7.18079100000002,
+        "requests": 1,
+        "wire_bytes": 1884,
+        "body_bytes": 1884,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/planos-biblicos/me/ativo/resumo",
+            "duration_ms": 7.159625000000003,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 6.447917000000025,
+        "requests": 1,
+        "wire_bytes": 1884,
+        "body_bytes": 1884,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/planos-biblicos/me/ativo/resumo",
+            "duration_ms": 6.425000000000014,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 7.234457999999999,
+        "requests": 1,
+        "wire_bytes": 1884,
+        "body_bytes": 1884,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/planos-biblicos/me/ativo/resumo",
+            "duration_ms": 7.207167000000014,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 6.585791999999979,
+        "requests": 1,
+        "wire_bytes": 1884,
+        "body_bytes": 1884,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/planos-biblicos/me/ativo/resumo",
+            "duration_ms": 6.561332999999947,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 6.755417000000041,
+        "requests": 1,
+        "wire_bytes": 1884,
+        "body_bytes": 1884,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/planos-biblicos/me/ativo/resumo",
+            "duration_ms": 6.734750000000012,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 7.078250000000064,
+        "requests": 1,
+        "wire_bytes": 1884,
+        "body_bytes": 1884,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/planos-biblicos/me/ativo/resumo",
+            "duration_ms": 7.056791999999978,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 11.771167000000027,
+        "requests": 1,
+        "wire_bytes": 1884,
+        "body_bytes": 1884,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/planos-biblicos/me/ativo/resumo",
+            "duration_ms": 11.749999999999927,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 7.108583000000057,
+        "requests": 1,
+        "wire_bytes": 1884,
+        "body_bytes": 1884,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/planos-biblicos/me/ativo/resumo",
+            "duration_ms": 7.081957999999999,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 6.974000000000036,
+        "requests": 1,
+        "wire_bytes": 1884,
+        "body_bytes": 1884,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/planos-biblicos/me/ativo/resumo",
+            "duration_ms": 6.949041000000045,
+            "start_ms": 0
+          }
+        ]
+      }
+    ],
+    "sql": {
+      "calls": 132,
+      "exec_ms": 4.500211,
+      "rows": 156
+    },
+    "p50_ms": 7.09341650000006,
+    "p95_ms": 11.771167000000027
+  },
+  {
+    "journey": "cronograma",
+    "version": "legacy",
+    "samples": [
+      {
+        "ms": 13.757958000000015,
+        "requests": 2,
+        "wire_bytes": 66701,
+        "body_bytes": 66701,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/planos-biblicos/ativo",
+            "duration_ms": 6.940458999999954,
+            "start_ms": 0
+          },
+          {
+            "path": "/planos-biblicos/5b1acc3d-cc09-b3bc-1438-a30d4603dbb3/dias",
+            "duration_ms": 6.671166999999922,
+            "start_ms": 6.940458999999954
+          }
+        ]
+      },
+      {
+        "ms": 11.183541999999935,
+        "requests": 2,
+        "wire_bytes": 66701,
+        "body_bytes": 66701,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/planos-biblicos/ativo",
+            "duration_ms": 4.930875000000112,
+            "start_ms": 0
+          },
+          {
+            "path": "/planos-biblicos/5b1acc3d-cc09-b3bc-1438-a30d4603dbb3/dias",
+            "duration_ms": 6.191083000000042,
+            "start_ms": 4.930875000000112
+          }
+        ]
+      },
+      {
+        "ms": 11.016375000000078,
+        "requests": 2,
+        "wire_bytes": 66701,
+        "body_bytes": 66701,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/planos-biblicos/ativo",
+            "duration_ms": 5.742458000000061,
+            "start_ms": 0
+          },
+          {
+            "path": "/planos-biblicos/5b1acc3d-cc09-b3bc-1438-a30d4603dbb3/dias",
+            "duration_ms": 5.208749999999984,
+            "start_ms": 5.742458000000061
+          }
+        ]
+      },
+      {
+        "ms": 11.153457999999894,
+        "requests": 2,
+        "wire_bytes": 66701,
+        "body_bytes": 66701,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/planos-biblicos/ativo",
+            "duration_ms": 5.347875000000002,
+            "start_ms": 0
+          },
+          {
+            "path": "/planos-biblicos/5b1acc3d-cc09-b3bc-1438-a30d4603dbb3/dias",
+            "duration_ms": 5.74279100000008,
+            "start_ms": 5.347875000000002
+          }
+        ]
+      },
+      {
+        "ms": 9.725208999999957,
+        "requests": 2,
+        "wire_bytes": 66701,
+        "body_bytes": 66701,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/planos-biblicos/ativo",
+            "duration_ms": 4.356125000000155,
+            "start_ms": 0
+          },
+          {
+            "path": "/planos-biblicos/5b1acc3d-cc09-b3bc-1438-a30d4603dbb3/dias",
+            "duration_ms": 5.317500000000086,
+            "start_ms": 4.356125000000155
+          }
+        ]
+      },
+      {
+        "ms": 10.534666999999942,
+        "requests": 2,
+        "wire_bytes": 66701,
+        "body_bytes": 66701,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/planos-biblicos/ativo",
+            "duration_ms": 5.113417000000009,
+            "start_ms": 0
+          },
+          {
+            "path": "/planos-biblicos/5b1acc3d-cc09-b3bc-1438-a30d4603dbb3/dias",
+            "duration_ms": 5.362124999999995,
+            "start_ms": 5.113417000000009
+          }
+        ]
+      },
+      {
+        "ms": 10.031375000000065,
+        "requests": 2,
+        "wire_bytes": 66701,
+        "body_bytes": 66701,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/planos-biblicos/ativo",
+            "duration_ms": 4.464958000000019,
+            "start_ms": 0
+          },
+          {
+            "path": "/planos-biblicos/5b1acc3d-cc09-b3bc-1438-a30d4603dbb3/dias",
+            "duration_ms": 5.506291999999968,
+            "start_ms": 4.464958000000019
+          }
+        ]
+      },
+      {
+        "ms": 9.571666999999895,
+        "requests": 2,
+        "wire_bytes": 66701,
+        "body_bytes": 66701,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/planos-biblicos/ativo",
+            "duration_ms": 4.72537499999981,
+            "start_ms": 0
+          },
+          {
+            "path": "/planos-biblicos/5b1acc3d-cc09-b3bc-1438-a30d4603dbb3/dias",
+            "duration_ms": 4.796041999999945,
+            "start_ms": 4.72537499999981
+          }
+        ]
+      },
+      {
+        "ms": 11.275458999999932,
+        "requests": 2,
+        "wire_bytes": 66701,
+        "body_bytes": 66701,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/planos-biblicos/ativo",
+            "duration_ms": 4.763791999999878,
+            "start_ms": 0
+          },
+          {
+            "path": "/planos-biblicos/5b1acc3d-cc09-b3bc-1438-a30d4603dbb3/dias",
+            "duration_ms": 6.4565420000000096,
+            "start_ms": 4.763791999999878
+          }
+        ]
+      },
+      {
+        "ms": 14.139792000000151,
+        "requests": 2,
+        "wire_bytes": 66701,
+        "body_bytes": 66701,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/planos-biblicos/ativo",
+            "duration_ms": 4.953167000000036,
+            "start_ms": 0
+          },
+          {
+            "path": "/planos-biblicos/5b1acc3d-cc09-b3bc-1438-a30d4603dbb3/dias",
+            "duration_ms": 9.099417000000054,
+            "start_ms": 4.953167000000036
+          }
+        ]
+      },
+      {
+        "ms": 12.024166000000003,
+        "requests": 2,
+        "wire_bytes": 66701,
+        "body_bytes": 66701,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/planos-biblicos/ativo",
+            "duration_ms": 6.07908299999993,
+            "start_ms": 0
+          },
+          {
+            "path": "/planos-biblicos/5b1acc3d-cc09-b3bc-1438-a30d4603dbb3/dias",
+            "duration_ms": 5.873624999999993,
+            "start_ms": 6.07908299999993
+          }
+        ]
+      },
+      {
+        "ms": 10.532709000000029,
+        "requests": 2,
+        "wire_bytes": 66701,
+        "body_bytes": 66701,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/planos-biblicos/ativo",
+            "duration_ms": 5.234959000000039,
+            "start_ms": 0
+          },
+          {
+            "path": "/planos-biblicos/5b1acc3d-cc09-b3bc-1438-a30d4603dbb3/dias",
+            "duration_ms": 5.234999999999879,
+            "start_ms": 5.234959000000039
+          }
+        ]
+      }
+    ],
+    "sql": {
+      "calls": 96,
+      "exec_ms": 3.912167,
+      "rows": 4416
+    },
+    "p50_ms": 11.084916499999986,
+    "p95_ms": 14.139792000000151
+  },
+  {
+    "journey": "cronograma",
+    "version": "candidate",
+    "samples": [
+      {
+        "ms": 8.27425000000015,
+        "requests": 1,
+        "wire_bytes": 66666,
+        "body_bytes": 66666,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/planos-biblicos/me/ativo/cronograma",
+            "duration_ms": 8.162208999999976,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 6.806292000000047,
+        "requests": 1,
+        "wire_bytes": 66666,
+        "body_bytes": 66666,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/planos-biblicos/me/ativo/cronograma",
+            "duration_ms": 6.7669999999999675,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 6.841875000000108,
+        "requests": 1,
+        "wire_bytes": 66666,
+        "body_bytes": 66666,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/planos-biblicos/me/ativo/cronograma",
+            "duration_ms": 6.809582999999897,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 7.461249999999975,
+        "requests": 1,
+        "wire_bytes": 66666,
+        "body_bytes": 66666,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/planos-biblicos/me/ativo/cronograma",
+            "duration_ms": 7.420500000000052,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 7.263584000000156,
+        "requests": 1,
+        "wire_bytes": 66666,
+        "body_bytes": 66666,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/planos-biblicos/me/ativo/cronograma",
+            "duration_ms": 7.225499999999885,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 7.308791999999897,
+        "requests": 1,
+        "wire_bytes": 66666,
+        "body_bytes": 66666,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/planos-biblicos/me/ativo/cronograma",
+            "duration_ms": 7.269332999999989,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 6.755041999999989,
+        "requests": 1,
+        "wire_bytes": 66666,
+        "body_bytes": 66666,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/planos-biblicos/me/ativo/cronograma",
+            "duration_ms": 6.717167000000135,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 7.009625000000019,
+        "requests": 1,
+        "wire_bytes": 66666,
+        "body_bytes": 66666,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/planos-biblicos/me/ativo/cronograma",
+            "duration_ms": 6.973167000000169,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 6.172917,
+        "requests": 1,
+        "wire_bytes": 66666,
+        "body_bytes": 66666,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/planos-biblicos/me/ativo/cronograma",
+            "duration_ms": 6.140374999999976,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 5.70891699999998,
+        "requests": 1,
+        "wire_bytes": 66666,
+        "body_bytes": 66666,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/planos-biblicos/me/ativo/cronograma",
+            "duration_ms": 5.679040999999829,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 6.584166000000113,
+        "requests": 1,
+        "wire_bytes": 66666,
+        "body_bytes": 66666,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/planos-biblicos/me/ativo/cronograma",
+            "duration_ms": 6.552208000000004,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 6.253915999999915,
+        "requests": 1,
+        "wire_bytes": 66666,
+        "body_bytes": 66666,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/planos-biblicos/me/ativo/cronograma",
+            "duration_ms": 6.219666000000013,
+            "start_ms": 0
+          }
+        ]
+      }
+    ],
+    "sql": {
+      "calls": 84,
+      "exec_ms": 3.034499,
+      "rows": 4404
+    },
+    "p50_ms": 6.824083500000078,
+    "p95_ms": 8.27425000000015
+  },
+  {
+    "journey": "cronograma",
+    "version": "upstream-compression",
+    "identity": {
+      "wire_bytes": 66666,
+      "body_bytes": 66666,
+      "encoding": "identity",
+      "ms": 4.089500000000079
+    },
+    "gzip": {
+      "wire_bytes": 19357,
+      "body_bytes": 66666,
+      "encoding": "gzip",
+      "ms": 3.2877910000002064
+    }
+  },
+  {
+    "journey": "historico",
+    "version": "legacy",
+    "samples": [
+      {
+        "ms": 10.97999999999999,
+        "requests": 2,
+        "wire_bytes": 6072,
+        "body_bytes": 6072,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/planos-biblicos/me/historico",
+            "duration_ms": 5.798374999999911,
+            "start_ms": 0
+          },
+          {
+            "path": "/planos-biblicos/ebe7dc2a-8a34-0b11-c294-bd1ccb6e2647/dias",
+            "duration_ms": 5.0732920000000625,
+            "start_ms": 5.798374999999911
+          }
+        ]
+      },
+      {
+        "ms": 10.16312500000005,
+        "requests": 2,
+        "wire_bytes": 6072,
+        "body_bytes": 6072,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/planos-biblicos/me/historico",
+            "duration_ms": 4.94349999999999,
+            "start_ms": 0
+          },
+          {
+            "path": "/planos-biblicos/ebe7dc2a-8a34-0b11-c294-bd1ccb6e2647/dias",
+            "duration_ms": 5.170917000000053,
+            "start_ms": 4.94349999999999
+          }
+        ]
+      },
+      {
+        "ms": 9.948416999999932,
+        "requests": 2,
+        "wire_bytes": 6072,
+        "body_bytes": 6072,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/planos-biblicos/me/historico",
+            "duration_ms": 4.885916000000101,
+            "start_ms": 0
+          },
+          {
+            "path": "/planos-biblicos/ebe7dc2a-8a34-0b11-c294-bd1ccb6e2647/dias",
+            "duration_ms": 5.0018750000000445,
+            "start_ms": 4.885916000000101
+          }
+        ]
+      },
+      {
+        "ms": 9.516875000000091,
+        "requests": 2,
+        "wire_bytes": 6072,
+        "body_bytes": 6072,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/planos-biblicos/me/historico",
+            "duration_ms": 4.645709000000053,
+            "start_ms": 0
+          },
+          {
+            "path": "/planos-biblicos/ebe7dc2a-8a34-0b11-c294-bd1ccb6e2647/dias",
+            "duration_ms": 4.820708000000007,
+            "start_ms": 4.645709000000053
+          }
+        ]
+      },
+      {
+        "ms": 8.41604100000004,
+        "requests": 2,
+        "wire_bytes": 6072,
+        "body_bytes": 6072,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/planos-biblicos/me/historico",
+            "duration_ms": 4.01091599999992,
+            "start_ms": 0
+          },
+          {
+            "path": "/planos-biblicos/ebe7dc2a-8a34-0b11-c294-bd1ccb6e2647/dias",
+            "duration_ms": 4.3658749999999635,
+            "start_ms": 4.01091599999992
+          }
+        ]
+      },
+      {
+        "ms": 8.92391700000017,
+        "requests": 2,
+        "wire_bytes": 6072,
+        "body_bytes": 6072,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/planos-biblicos/me/historico",
+            "duration_ms": 4.3702079999998755,
+            "start_ms": 0
+          },
+          {
+            "path": "/planos-biblicos/ebe7dc2a-8a34-0b11-c294-bd1ccb6e2647/dias",
+            "duration_ms": 4.504792000000091,
+            "start_ms": 4.3702079999998755
+          }
+        ]
+      },
+      {
+        "ms": 11.159750000000024,
+        "requests": 2,
+        "wire_bytes": 6072,
+        "body_bytes": 6072,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/planos-biblicos/me/historico",
+            "duration_ms": 4.490542000000097,
+            "start_ms": 0
+          },
+          {
+            "path": "/planos-biblicos/ebe7dc2a-8a34-0b11-c294-bd1ccb6e2647/dias",
+            "duration_ms": 6.616417000000041,
+            "start_ms": 4.490542000000097
+          }
+        ]
+      },
+      {
+        "ms": 24.118167000000135,
+        "requests": 2,
+        "wire_bytes": 6072,
+        "body_bytes": 6072,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/planos-biblicos/me/historico",
+            "duration_ms": 10.187500000000016,
+            "start_ms": 0
+          },
+          {
+            "path": "/planos-biblicos/ebe7dc2a-8a34-0b11-c294-bd1ccb6e2647/dias",
+            "duration_ms": 13.840167000000125,
+            "start_ms": 10.187500000000016
+          }
+        ]
+      },
+      {
+        "ms": 16.8111660000001,
+        "requests": 2,
+        "wire_bytes": 6072,
+        "body_bytes": 6072,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/planos-biblicos/me/historico",
+            "duration_ms": 8.466207999999975,
+            "start_ms": 0
+          },
+          {
+            "path": "/planos-biblicos/ebe7dc2a-8a34-0b11-c294-bd1ccb6e2647/dias",
+            "duration_ms": 8.273667000000096,
+            "start_ms": 8.466207999999975
+          }
+        ]
+      },
+      {
+        "ms": 20.520624999999846,
+        "requests": 2,
+        "wire_bytes": 6072,
+        "body_bytes": 6072,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/planos-biblicos/me/historico",
+            "duration_ms": 8.465458999999953,
+            "start_ms": 0
+          },
+          {
+            "path": "/planos-biblicos/ebe7dc2a-8a34-0b11-c294-bd1ccb6e2647/dias",
+            "duration_ms": 11.991500000000155,
+            "start_ms": 8.465458999999953
+          }
+        ]
+      },
+      {
+        "ms": 10.20845799999992,
+        "requests": 2,
+        "wire_bytes": 6072,
+        "body_bytes": 6072,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/planos-biblicos/me/historico",
+            "duration_ms": 4.841625000000072,
+            "start_ms": 0
+          },
+          {
+            "path": "/planos-biblicos/ebe7dc2a-8a34-0b11-c294-bd1ccb6e2647/dias",
+            "duration_ms": 5.314916999999975,
+            "start_ms": 4.841625000000072
+          }
+        ]
+      },
+      {
+        "ms": 9.223208999999954,
+        "requests": 2,
+        "wire_bytes": 6072,
+        "body_bytes": 6072,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/planos-biblicos/me/historico",
+            "duration_ms": 4.417291000000212,
+            "start_ms": 0
+          },
+          {
+            "path": "/planos-biblicos/ebe7dc2a-8a34-0b11-c294-bd1ccb6e2647/dias",
+            "duration_ms": 4.759665999999996,
+            "start_ms": 4.417291000000212
+          }
+        ]
+      }
+    ],
+    "sql": {
+      "calls": 96,
+      "exec_ms": 1.297291,
+      "rows": 408
+    },
+    "p50_ms": 10.185791499999986,
+    "p95_ms": 24.118167000000135
+  },
+  {
+    "journey": "historico",
+    "version": "candidate",
+    "samples": [
+      {
+        "ms": 10.707250000000057,
+        "requests": 2,
+        "wire_bytes": 6072,
+        "body_bytes": 6072,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/planos-biblicos/me/historico",
+            "duration_ms": 5.699042000000043,
+            "start_ms": 0
+          },
+          {
+            "path": "/planos-biblicos/ebe7dc2a-8a34-0b11-c294-bd1ccb6e2647/dias",
+            "duration_ms": 4.884708000000071,
+            "start_ms": 5.699042000000043
+          }
+        ]
+      },
+      {
+        "ms": 10.092875000000001,
+        "requests": 2,
+        "wire_bytes": 6072,
+        "body_bytes": 6072,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/planos-biblicos/me/historico",
+            "duration_ms": 4.658708000000011,
+            "start_ms": 0
+          },
+          {
+            "path": "/planos-biblicos/ebe7dc2a-8a34-0b11-c294-bd1ccb6e2647/dias",
+            "duration_ms": 5.386874999999902,
+            "start_ms": 4.658708000000011
+          }
+        ]
+      },
+      {
+        "ms": 8.837667000000105,
+        "requests": 2,
+        "wire_bytes": 6072,
+        "body_bytes": 6072,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/planos-biblicos/me/historico",
+            "duration_ms": 4.105207999999916,
+            "start_ms": 0
+          },
+          {
+            "path": "/planos-biblicos/ebe7dc2a-8a34-0b11-c294-bd1ccb6e2647/dias",
+            "duration_ms": 4.692083999999985,
+            "start_ms": 4.105207999999916
+          }
+        ]
+      },
+      {
+        "ms": 10.051084000000099,
+        "requests": 2,
+        "wire_bytes": 6072,
+        "body_bytes": 6072,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/planos-biblicos/me/historico",
+            "duration_ms": 4.646458999999936,
+            "start_ms": 0
+          },
+          {
+            "path": "/planos-biblicos/ebe7dc2a-8a34-0b11-c294-bd1ccb6e2647/dias",
+            "duration_ms": 5.3557500000001035,
+            "start_ms": 4.646458999999936
+          }
+        ]
+      },
+      {
+        "ms": 8.843374999999876,
+        "requests": 2,
+        "wire_bytes": 6072,
+        "body_bytes": 6072,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/planos-biblicos/me/historico",
+            "duration_ms": 4.050584000000024,
+            "start_ms": 0
+          },
+          {
+            "path": "/planos-biblicos/ebe7dc2a-8a34-0b11-c294-bd1ccb6e2647/dias",
+            "duration_ms": 4.75099999999995,
+            "start_ms": 4.050584000000024
+          }
+        ]
+      },
+      {
+        "ms": 9.197208000000012,
+        "requests": 2,
+        "wire_bytes": 6072,
+        "body_bytes": 6072,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/planos-biblicos/me/historico",
+            "duration_ms": 4.656375000000157,
+            "start_ms": 0
+          },
+          {
+            "path": "/planos-biblicos/ebe7dc2a-8a34-0b11-c294-bd1ccb6e2647/dias",
+            "duration_ms": 4.492750000000045,
+            "start_ms": 4.656375000000157
+          }
+        ]
+      },
+      {
+        "ms": 10.35974999999989,
+        "requests": 2,
+        "wire_bytes": 6072,
+        "body_bytes": 6072,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/planos-biblicos/me/historico",
+            "duration_ms": 5.3281659999999675,
+            "start_ms": 0
+          },
+          {
+            "path": "/planos-biblicos/ebe7dc2a-8a34-0b11-c294-bd1ccb6e2647/dias",
+            "duration_ms": 4.989208000000023,
+            "start_ms": 5.3281659999999675
+          }
+        ]
+      },
+      {
+        "ms": 8.627916999999874,
+        "requests": 2,
+        "wire_bytes": 6072,
+        "body_bytes": 6072,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/planos-biblicos/me/historico",
+            "duration_ms": 4.601917000000011,
+            "start_ms": 0
+          },
+          {
+            "path": "/planos-biblicos/ebe7dc2a-8a34-0b11-c294-bd1ccb6e2647/dias",
+            "duration_ms": 3.982750000000035,
+            "start_ms": 4.601917000000011
+          }
+        ]
+      },
+      {
+        "ms": 8.455958999999957,
+        "requests": 2,
+        "wire_bytes": 6072,
+        "body_bytes": 6072,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/planos-biblicos/me/historico",
+            "duration_ms": 3.9738750000000156,
+            "start_ms": 0
+          },
+          {
+            "path": "/planos-biblicos/ebe7dc2a-8a34-0b11-c294-bd1ccb6e2647/dias",
+            "duration_ms": 4.44670799999991,
+            "start_ms": 3.9738750000000156
+          }
+        ]
+      },
+      {
+        "ms": 9.30366699999996,
+        "requests": 2,
+        "wire_bytes": 6072,
+        "body_bytes": 6072,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/planos-biblicos/me/historico",
+            "duration_ms": 4.722083000000099,
+            "start_ms": 0
+          },
+          {
+            "path": "/planos-biblicos/ebe7dc2a-8a34-0b11-c294-bd1ccb6e2647/dias",
+            "duration_ms": 4.539792000000098,
+            "start_ms": 4.722083000000099
+          }
+        ]
+      },
+      {
+        "ms": 9.73487499999992,
+        "requests": 2,
+        "wire_bytes": 6072,
+        "body_bytes": 6072,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/planos-biblicos/me/historico",
+            "duration_ms": 4.469625000000033,
+            "start_ms": 0
+          },
+          {
+            "path": "/planos-biblicos/ebe7dc2a-8a34-0b11-c294-bd1ccb6e2647/dias",
+            "duration_ms": 5.219542000000077,
+            "start_ms": 4.469625000000033
+          }
+        ]
+      },
+      {
+        "ms": 8.599083000000007,
+        "requests": 2,
+        "wire_bytes": 6072,
+        "body_bytes": 6072,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/planos-biblicos/me/historico",
+            "duration_ms": 4.045999999999994,
+            "start_ms": 0
+          },
+          {
+            "path": "/planos-biblicos/ebe7dc2a-8a34-0b11-c294-bd1ccb6e2647/dias",
+            "duration_ms": 4.505624999999958,
+            "start_ms": 4.045999999999994
+          }
+        ]
+      }
+    ],
+    "sql": {
+      "calls": 96,
+      "exec_ms": 1.198831,
+      "rows": 408
+    },
+    "p50_ms": 9.250437499999986,
+    "p95_ms": 10.707250000000057
+  },
+  {
+    "journey": "formacoes",
+    "version": "legacy",
+    "samples": [
+      {
+        "ms": 10.196166000000062,
+        "requests": 2,
+        "wire_bytes": 5351,
+        "body_bytes": 5351,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/conteudos?pagina=1&tamanhoPagina=12",
+            "duration_ms": 7.172832999999823,
+            "start_ms": 0
+          },
+          {
+            "path": "/categorias",
+            "duration_ms": 6.68341700000008,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 5.79049999999981,
+        "requests": 2,
+        "wire_bytes": 5351,
+        "body_bytes": 5351,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/conteudos?pagina=1&tamanhoPagina=12",
+            "duration_ms": 5.636540999999884,
+            "start_ms": 0
+          },
+          {
+            "path": "/categorias",
+            "duration_ms": 4.973666999999793,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 5.59383300000027,
+        "requests": 2,
+        "wire_bytes": 5351,
+        "body_bytes": 5351,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/conteudos?pagina=1&tamanhoPagina=12",
+            "duration_ms": 5.434791999999966,
+            "start_ms": 0
+          },
+          {
+            "path": "/categorias",
+            "duration_ms": 4.962166000000323,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 5.74362500000003,
+        "requests": 2,
+        "wire_bytes": 5351,
+        "body_bytes": 5351,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/conteudos?pagina=1&tamanhoPagina=12",
+            "duration_ms": 5.590499999999832,
+            "start_ms": 0
+          },
+          {
+            "path": "/categorias",
+            "duration_ms": 5.1834999999997855,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 5.717917000000128,
+        "requests": 2,
+        "wire_bytes": 5351,
+        "body_bytes": 5351,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/conteudos?pagina=1&tamanhoPagina=12",
+            "duration_ms": 5.578665999999899,
+            "start_ms": 0
+          },
+          {
+            "path": "/categorias",
+            "duration_ms": 5.069499999999838,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 7.195582999999672,
+        "requests": 2,
+        "wire_bytes": 5351,
+        "body_bytes": 5351,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/conteudos?pagina=1&tamanhoPagina=12",
+            "duration_ms": 7.036124999999949,
+            "start_ms": 0
+          },
+          {
+            "path": "/categorias",
+            "duration_ms": 6.649416999999769,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 5.950249999999713,
+        "requests": 2,
+        "wire_bytes": 5351,
+        "body_bytes": 5351,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/conteudos?pagina=1&tamanhoPagina=12",
+            "duration_ms": 5.776375000000389,
+            "start_ms": 0
+          },
+          {
+            "path": "/categorias",
+            "duration_ms": 5.240791999999939,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 5.270582999999718,
+        "requests": 2,
+        "wire_bytes": 5351,
+        "body_bytes": 5351,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/conteudos?pagina=1&tamanhoPagina=12",
+            "duration_ms": 5.113082999999907,
+            "start_ms": 0
+          },
+          {
+            "path": "/categorias",
+            "duration_ms": 4.56045900000035,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 5.216792000000137,
+        "requests": 2,
+        "wire_bytes": 5351,
+        "body_bytes": 5351,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/conteudos?pagina=1&tamanhoPagina=12",
+            "duration_ms": 5.076042000000225,
+            "start_ms": 0
+          },
+          {
+            "path": "/categorias",
+            "duration_ms": 4.603083000000119,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 6.030792000000229,
+        "requests": 2,
+        "wire_bytes": 5351,
+        "body_bytes": 5351,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/conteudos?pagina=1&tamanhoPagina=12",
+            "duration_ms": 5.888208000000006,
+            "start_ms": 0
+          },
+          {
+            "path": "/categorias",
+            "duration_ms": 5.352625,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 5.730457999999938,
+        "requests": 2,
+        "wire_bytes": 5351,
+        "body_bytes": 5351,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/conteudos?pagina=1&tamanhoPagina=12",
+            "duration_ms": 5.589334000000168,
+            "start_ms": 0
+          },
+          {
+            "path": "/categorias",
+            "duration_ms": 5.113417000000009,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 5.607874999999929,
+        "requests": 2,
+        "wire_bytes": 5351,
+        "body_bytes": 5351,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/conteudos?pagina=1&tamanhoPagina=12",
+            "duration_ms": 5.465082999999815,
+            "start_ms": 0
+          },
+          {
+            "path": "/categorias",
+            "duration_ms": 4.88112499999982,
+            "start_ms": 0
+          }
+        ]
+      }
+    ],
+    "sql": {
+      "calls": 120,
+      "exec_ms": 1.050344,
+      "rows": 228
+    },
+    "p50_ms": 5.737041499999984,
+    "p95_ms": 10.196166000000062
+  },
+  {
+    "journey": "formacoes",
+    "version": "candidate",
+    "samples": [
+      {
+        "ms": 6.706208999999852,
+        "requests": 2,
+        "wire_bytes": 5351,
+        "body_bytes": 5351,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/conteudos?pagina=1&tamanhoPagina=12",
+            "duration_ms": 6.415958999999916,
+            "start_ms": 0
+          },
+          {
+            "path": "/categorias",
+            "duration_ms": 5.872040999999939,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 6.061291999999607,
+        "requests": 2,
+        "wire_bytes": 5351,
+        "body_bytes": 5351,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/conteudos?pagina=1&tamanhoPagina=12",
+            "duration_ms": 5.919415999999789,
+            "start_ms": 0
+          },
+          {
+            "path": "/categorias",
+            "duration_ms": 5.082917000000187,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 5.254708999999913,
+        "requests": 2,
+        "wire_bytes": 5351,
+        "body_bytes": 5351,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/conteudos?pagina=1&tamanhoPagina=12",
+            "duration_ms": 5.1218749999999424,
+            "start_ms": 0
+          },
+          {
+            "path": "/categorias",
+            "duration_ms": 4.605000000000192,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 5.489332999999874,
+        "requests": 2,
+        "wire_bytes": 5351,
+        "body_bytes": 5351,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/conteudos?pagina=1&tamanhoPagina=12",
+            "duration_ms": 5.355124999999905,
+            "start_ms": 0
+          },
+          {
+            "path": "/categorias",
+            "duration_ms": 4.856499999999819,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 5.751832999999706,
+        "requests": 2,
+        "wire_bytes": 5351,
+        "body_bytes": 5351,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/conteudos?pagina=1&tamanhoPagina=12",
+            "duration_ms": 5.610708999999936,
+            "start_ms": 0
+          },
+          {
+            "path": "/categorias",
+            "duration_ms": 5.01991600000018,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 5.187207999999721,
+        "requests": 2,
+        "wire_bytes": 5351,
+        "body_bytes": 5351,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/conteudos?pagina=1&tamanhoPagina=12",
+            "duration_ms": 5.052791999999862,
+            "start_ms": 0
+          },
+          {
+            "path": "/categorias",
+            "duration_ms": 4.608875000000179,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 7.273082999999847,
+        "requests": 2,
+        "wire_bytes": 5351,
+        "body_bytes": 5351,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/conteudos?pagina=1&tamanhoPagina=12",
+            "duration_ms": 7.14091700000008,
+            "start_ms": 0
+          },
+          {
+            "path": "/categorias",
+            "duration_ms": 6.703708999999947,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 5.654749999999709,
+        "requests": 2,
+        "wire_bytes": 5351,
+        "body_bytes": 5351,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/conteudos?pagina=1&tamanhoPagina=12",
+            "duration_ms": 5.5090419999999085,
+            "start_ms": 0
+          },
+          {
+            "path": "/categorias",
+            "duration_ms": 5.063291999999997,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 5.099500000000035,
+        "requests": 2,
+        "wire_bytes": 5351,
+        "body_bytes": 5351,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/conteudos?pagina=1&tamanhoPagina=12",
+            "duration_ms": 4.966082999999788,
+            "start_ms": 0
+          },
+          {
+            "path": "/categorias",
+            "duration_ms": 4.379166000000101,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 5.249874999999626,
+        "requests": 2,
+        "wire_bytes": 5351,
+        "body_bytes": 5351,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/conteudos?pagina=1&tamanhoPagina=12",
+            "duration_ms": 5.121374999999873,
+            "start_ms": 0
+          },
+          {
+            "path": "/categorias",
+            "duration_ms": 4.582500000000156,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 6.014541999999956,
+        "requests": 2,
+        "wire_bytes": 5351,
+        "body_bytes": 5351,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/conteudos?pagina=1&tamanhoPagina=12",
+            "duration_ms": 5.867999999999984,
+            "start_ms": 0
+          },
+          {
+            "path": "/categorias",
+            "duration_ms": 5.385416999999837,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 5.120208999999765,
+        "requests": 2,
+        "wire_bytes": 5351,
+        "body_bytes": 5351,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/conteudos?pagina=1&tamanhoPagina=12",
+            "duration_ms": 4.999291999999933,
+            "start_ms": 0
+          },
+          {
+            "path": "/categorias",
+            "duration_ms": 4.503583999999616,
+            "start_ms": 0
+          }
+        ]
+      }
+    ],
+    "sql": {
+      "calls": 120,
+      "exec_ms": 0.996572,
+      "rows": 228
+    },
+    "p50_ms": 5.572041499999791,
+    "p95_ms": 7.273082999999847
+  },
+  {
+    "journey": "detalhe",
+    "version": "legacy",
+    "samples": [
+      {
+        "ms": 6.633583000000165,
+        "requests": 1,
+        "wire_bytes": 1904,
+        "body_bytes": 1904,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/conteudos/sp344-item-000001",
+            "duration_ms": 6.544207999999774,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 5.877708000000315,
+        "requests": 1,
+        "wire_bytes": 1904,
+        "body_bytes": 1904,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/conteudos/sp344-item-000001",
+            "duration_ms": 5.8549169999997375,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 5.733792000000015,
+        "requests": 1,
+        "wire_bytes": 1904,
+        "body_bytes": 1904,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/conteudos/sp344-item-000001",
+            "duration_ms": 5.7096250000001625,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 5.108375000000276,
+        "requests": 1,
+        "wire_bytes": 1904,
+        "body_bytes": 1904,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/conteudos/sp344-item-000001",
+            "duration_ms": 5.087666000000102,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 5.648499999999945,
+        "requests": 1,
+        "wire_bytes": 1904,
+        "body_bytes": 1904,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/conteudos/sp344-item-000001",
+            "duration_ms": 5.6292920000000635,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 5.536957999999981,
+        "requests": 1,
+        "wire_bytes": 1904,
+        "body_bytes": 1904,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/conteudos/sp344-item-000001",
+            "duration_ms": 5.513582999999933,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 5.002082999999935,
+        "requests": 1,
+        "wire_bytes": 1904,
+        "body_bytes": 1904,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/conteudos/sp344-item-000001",
+            "duration_ms": 4.978458000000074,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 5.274082999999763,
+        "requests": 1,
+        "wire_bytes": 1904,
+        "body_bytes": 1904,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/conteudos/sp344-item-000001",
+            "duration_ms": 5.2539579999999475,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 5.2576250000000435,
+        "requests": 1,
+        "wire_bytes": 1904,
+        "body_bytes": 1904,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/conteudos/sp344-item-000001",
+            "duration_ms": 5.236166999999625,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 5.240499999999759,
+        "requests": 1,
+        "wire_bytes": 1904,
+        "body_bytes": 1904,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/conteudos/sp344-item-000001",
+            "duration_ms": 5.217708999999626,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 5.123749999999649,
+        "requests": 1,
+        "wire_bytes": 1904,
+        "body_bytes": 1904,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/conteudos/sp344-item-000001",
+            "duration_ms": 5.10320799999997,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 5.698707999999719,
+        "requests": 1,
+        "wire_bytes": 1904,
+        "body_bytes": 1904,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/conteudos/sp344-item-000001",
+            "duration_ms": 5.675708000000057,
+            "start_ms": 0
+          }
+        ]
+      }
+    ],
+    "sql": {
+      "calls": 96,
+      "exec_ms": 0.5853309999999999,
+      "rows": 36
+    },
+    "p50_ms": 5.405520499999872,
+    "p95_ms": 6.633583000000165
+  },
+  {
+    "journey": "detalhe",
+    "version": "candidate",
+    "samples": [
+      {
+        "ms": 6.688832999999672,
+        "requests": 1,
+        "wire_bytes": 1904,
+        "body_bytes": 1904,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/conteudos/sp344-item-000001",
+            "duration_ms": 6.593250000000328,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 6.6910000000000025,
+        "requests": 1,
+        "wire_bytes": 1904,
+        "body_bytes": 1904,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/conteudos/sp344-item-000001",
+            "duration_ms": 6.660790999999833,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 5.680917000000285,
+        "requests": 1,
+        "wire_bytes": 1904,
+        "body_bytes": 1904,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/conteudos/sp344-item-000001",
+            "duration_ms": 5.644332999999779,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 5.390209000000201,
+        "requests": 1,
+        "wire_bytes": 1904,
+        "body_bytes": 1904,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/conteudos/sp344-item-000001",
+            "duration_ms": 5.364999999999842,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 5.773208000000363,
+        "requests": 1,
+        "wire_bytes": 1904,
+        "body_bytes": 1904,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/conteudos/sp344-item-000001",
+            "duration_ms": 5.747624999999701,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 5.087957999999837,
+        "requests": 1,
+        "wire_bytes": 1904,
+        "body_bytes": 1904,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/conteudos/sp344-item-000001",
+            "duration_ms": 5.0649589999998135,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 5.081582999999945,
+        "requests": 1,
+        "wire_bytes": 1904,
+        "body_bytes": 1904,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/conteudos/sp344-item-000001",
+            "duration_ms": 5.0618749999999935,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 5.329665999999733,
+        "requests": 1,
+        "wire_bytes": 1904,
+        "body_bytes": 1904,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/conteudos/sp344-item-000001",
+            "duration_ms": 5.305667000000014,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 5.1544580000002505,
+        "requests": 1,
+        "wire_bytes": 1904,
+        "body_bytes": 1904,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/conteudos/sp344-item-000001",
+            "duration_ms": 5.132500000000206,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 5.01741599999983,
+        "requests": 1,
+        "wire_bytes": 1904,
+        "body_bytes": 1904,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/conteudos/sp344-item-000001",
+            "duration_ms": 4.999625000000396,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 5.360167000000082,
+        "requests": 1,
+        "wire_bytes": 1904,
+        "body_bytes": 1904,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/conteudos/sp344-item-000001",
+            "duration_ms": 5.335957999999863,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 5.576707999999986,
+        "requests": 1,
+        "wire_bytes": 1904,
+        "body_bytes": 1904,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/conteudos/sp344-item-000001",
+            "duration_ms": 5.550625000000142,
+            "start_ms": 0
+          }
+        ]
+      }
+    ],
+    "sql": {
+      "calls": 96,
+      "exec_ms": 0.610923,
+      "rows": 36
+    },
+    "p50_ms": 5.375188000000142,
+    "p95_ms": 6.6910000000000025
+  },
+  {
+    "journey": "favoritos",
+    "version": "legacy",
+    "samples": [
+      {
+        "ms": 5.944292000000129,
+        "requests": 1,
+        "wire_bytes": 9044,
+        "body_bytes": 9044,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/favoritos",
+            "duration_ms": 5.85579100000011,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 5.095792000000099,
+        "requests": 1,
+        "wire_bytes": 9044,
+        "body_bytes": 9044,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/favoritos",
+            "duration_ms": 5.072957999999961,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 5.1819580000000975,
+        "requests": 1,
+        "wire_bytes": 9044,
+        "body_bytes": 9044,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/favoritos",
+            "duration_ms": 5.156667000000059,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 4.383792000000053,
+        "requests": 1,
+        "wire_bytes": 9044,
+        "body_bytes": 9044,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/favoritos",
+            "duration_ms": 4.3643329999998315,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 4.040999999999961,
+        "requests": 1,
+        "wire_bytes": 9044,
+        "body_bytes": 9044,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/favoritos",
+            "duration_ms": 4.022165999999938,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 3.912541000000047,
+        "requests": 1,
+        "wire_bytes": 9044,
+        "body_bytes": 9044,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/favoritos",
+            "duration_ms": 3.8936249999999006,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 4.18658400000016,
+        "requests": 1,
+        "wire_bytes": 9044,
+        "body_bytes": 9044,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/favoritos",
+            "duration_ms": 4.167915999999661,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 4.292791999999768,
+        "requests": 1,
+        "wire_bytes": 9044,
+        "body_bytes": 9044,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/favoritos",
+            "duration_ms": 4.271082999999898,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 4.036417000000014,
+        "requests": 1,
+        "wire_bytes": 9044,
+        "body_bytes": 9044,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/favoritos",
+            "duration_ms": 4.019791000000161,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 4.204958000000314,
+        "requests": 1,
+        "wire_bytes": 9044,
+        "body_bytes": 9044,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/favoritos",
+            "duration_ms": 4.18729200000012,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 6.231875000000109,
+        "requests": 1,
+        "wire_bytes": 9044,
+        "body_bytes": 9044,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/favoritos",
+            "duration_ms": 6.2033330000002,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 4.682292000000032,
+        "requests": 1,
+        "wire_bytes": 9044,
+        "body_bytes": 9044,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/favoritos",
+            "duration_ms": 4.654500000000006,
+            "start_ms": 0
+          }
+        ]
+      }
+    ],
+    "sql": {
+      "calls": 48,
+      "exec_ms": 0.630332,
+      "rows": 72
+    },
+    "p50_ms": 4.33829199999991,
+    "p95_ms": 6.231875000000109
+  },
+  {
+    "journey": "favoritos",
+    "version": "candidate",
+    "samples": [
+      {
+        "ms": 6.177249999999912,
+        "requests": 1,
+        "wire_bytes": 9044,
+        "body_bytes": 9044,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/favoritos",
+            "duration_ms": 6.082583999999613,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 5.605084000000371,
+        "requests": 1,
+        "wire_bytes": 9044,
+        "body_bytes": 9044,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/favoritos",
+            "duration_ms": 5.577333000000184,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 4.833415999999868,
+        "requests": 1,
+        "wire_bytes": 9044,
+        "body_bytes": 9044,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/favoritos",
+            "duration_ms": 4.808665999999739,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 5.005417000000012,
+        "requests": 1,
+        "wire_bytes": 9044,
+        "body_bytes": 9044,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/favoritos",
+            "duration_ms": 4.985374999999959,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 5.424542000000088,
+        "requests": 1,
+        "wire_bytes": 9044,
+        "body_bytes": 9044,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/favoritos",
+            "duration_ms": 5.398666000000052,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 4.87216700000026,
+        "requests": 1,
+        "wire_bytes": 9044,
+        "body_bytes": 9044,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/favoritos",
+            "duration_ms": 4.846750000000011,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 4.887874999999653,
+        "requests": 1,
+        "wire_bytes": 9044,
+        "body_bytes": 9044,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/favoritos",
+            "duration_ms": 4.866959000000115,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 4.79750000000001,
+        "requests": 1,
+        "wire_bytes": 9044,
+        "body_bytes": 9044,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/favoritos",
+            "duration_ms": 4.774124999999962,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 4.507958000000034,
+        "requests": 1,
+        "wire_bytes": 9044,
+        "body_bytes": 9044,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/favoritos",
+            "duration_ms": 4.485750000000177,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 4.077833000000197,
+        "requests": 1,
+        "wire_bytes": 9044,
+        "body_bytes": 9044,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/favoritos",
+            "duration_ms": 4.058166000000085,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 4.738624999999885,
+        "requests": 1,
+        "wire_bytes": 9044,
+        "body_bytes": 9044,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/favoritos",
+            "duration_ms": 4.717334000000406,
+            "start_ms": 0
+          }
+        ]
+      },
+      {
+        "ms": 4.927708000000308,
+        "requests": 1,
+        "wire_bytes": 9044,
+        "body_bytes": 9044,
+        "encodings": [
+          "identity"
+        ],
+        "waterfall": [
+          {
+            "path": "/favoritos",
+            "duration_ms": 4.903124999999786,
+            "start_ms": 0
+          }
+        ]
+      }
+    ],
+    "sql": {
+      "calls": 48,
+      "exec_ms": 0.680629,
+      "rows": 72
+    },
+    "p50_ms": 4.880020999999957,
+    "p95_ms": 6.177249999999912
+  }
+]
