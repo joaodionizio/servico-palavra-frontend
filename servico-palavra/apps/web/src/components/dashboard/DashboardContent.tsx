@@ -26,7 +26,7 @@ function getDashboardErrorMessage(error: unknown) {
 
 function DashboardLoading() {
   return (
-    <div className="mx-auto max-w-6xl space-y-6 animate-fade-in sm:space-y-8">
+    <div className="mx-auto max-w-6xl space-y-6 sm:space-y-8">
       <Card className="sm:p-8 md:p-10">
         <div className="space-y-4">
           <div className="h-4 w-36 animate-pulse rounded bg-yellow-100 dark:bg-yellow-300/15" />
@@ -50,7 +50,7 @@ function DashboardLoading() {
 
 function DashboardError({ message, onRetry }: { message: string; onRetry: () => void }) {
   return (
-    <div className="mx-auto max-w-6xl animate-fade-in">
+    <div className="mx-auto max-w-6xl">
       <Card className="border-red-100 bg-red-50/60 dark:border-red-950/70 dark:bg-red-950/20">
         <p className="text-sm font-bold uppercase tracking-wider text-red-600 dark:text-red-300">Dashboard indisponível</p>
         <h2 className="mt-3 text-2xl font-black text-[var(--sp-brand)] dark:text-sky-100">Não foi possível carregar sua jornada agora</h2>
@@ -117,7 +117,7 @@ export function DashboardContent() {
     : null;
 
   return (
-    <div className="mx-auto max-w-6xl space-y-6 animate-fade-in sm:space-y-8">
+    <div className="mx-auto max-w-6xl space-y-6 sm:space-y-8">
       {usuario?.id && plan?.id && (
         <CalendarAdjustment key={`${usuario.id}/${plan.id}`} userId={usuario.id} planId={plan.id} atrasos={plan.calendarioAtrasos} refresh={refreshCalendar} />
       )}

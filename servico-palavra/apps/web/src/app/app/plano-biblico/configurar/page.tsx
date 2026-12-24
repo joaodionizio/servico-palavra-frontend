@@ -79,7 +79,7 @@ export default function ConfigurarPlanoPage() {
 
   if (state.status === "loading") {
     return (
-      <div className="mx-auto grid max-w-5xl gap-6 animate-fade-in">
+      <div className="mx-auto grid max-w-5xl gap-6">
         <section className="rounded-2xl border border-gray-100 bg-white p-8 shadow-sm">
           <p className="text-sm font-bold uppercase tracking-widest text-[#FFCC00]">Plano bíblico</p>
           <h1 className="mt-3 text-3xl font-black text-[#004B87]">Configurar plano bíblico</h1>
@@ -91,7 +91,7 @@ export default function ConfigurarPlanoPage() {
 
   if (state.status === "unauthorized") {
     return (
-      <div className="mx-auto grid max-w-5xl gap-6 animate-fade-in">
+      <div className="mx-auto grid max-w-5xl gap-6">
         <section className="rounded-2xl border border-gray-100 bg-white p-8 shadow-sm">
           <p className="text-sm font-bold uppercase tracking-widest text-[#FFCC00]">Plano bíblico</p>
           <h1 className="mt-3 text-3xl font-black text-[#004B87]">Acesse sua conta</h1>
@@ -116,7 +116,7 @@ export default function ConfigurarPlanoPage() {
 
   const mode = state.plano ? "change" : "create";
   return (
-    <div className="mx-auto grid max-w-5xl gap-6 animate-fade-in">
+    <div className="mx-auto grid max-w-5xl gap-6">
       <section className="page-stage">
         <p className="text-sm font-bold uppercase tracking-widest text-[#FFCC00]">Plano bíblico</p>
         <h1 className="mt-3 text-5xl font-black tracking-[-.05em] text-[#004B87] md:text-6xl">{mode === "change" ? "Alterar plano bíblico" : "Criar plano bíblico"}</h1>

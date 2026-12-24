@@ -86,7 +86,7 @@ export function FormacaoDetailContent({ slug }: { slug: string }) {
 
   if (state.status === "loading") {
     return (
-      <div className="mx-auto max-w-5xl animate-fade-in">
+      <div className="mx-auto max-w-5xl">
         <Loading label="Carregando formação..." />
       </div>
     );
@@ -94,7 +94,7 @@ export function FormacaoDetailContent({ slug }: { slug: string }) {
 
   if (state.status === "error") {
     return (
-      <div className="mx-auto max-w-5xl animate-fade-in">
+      <div className="mx-auto max-w-5xl">
         <EmptyState title="Formação indisponível" description={state.message} />
       </div>
     );
@@ -103,7 +103,7 @@ export function FormacaoDetailContent({ slug }: { slug: string }) {
   const conteudo = state.conteudo;
 
   return (
-    <div className="mx-auto grid max-w-5xl gap-6 animate-fade-in">
+    <div className="mx-auto grid max-w-5xl gap-6">
       <div className="content-detail-stage relative overflow-hidden rounded-[2rem] bg-[#003A70] p-8 text-white shadow-xl md:p-12">
         <div className="content-detail-light" aria-hidden="true" />
         <div className="relative z-10">

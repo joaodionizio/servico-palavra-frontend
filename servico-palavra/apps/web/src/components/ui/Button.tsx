@@ -14,7 +14,7 @@ type ButtonProps = BaseProps &
     loadingLabel?: ReactNode;
   };
 
-type LinkButtonProps = BaseProps & AnchorHTMLAttributes<HTMLAnchorElement> & { href: string };
+type LinkButtonProps = BaseProps & AnchorHTMLAttributes<HTMLAnchorElement> & { href: string; prefetch?: boolean };
 
 const variants = {
   primary: "ui-button-primary",
@@ -34,9 +34,9 @@ export function Button({ children, variant = "primary", className, loading = fal
   );
 }
 
-export function LinkButton({ children, variant = "primary", className, href, ...props }: LinkButtonProps) {
+export function LinkButton({ children, variant = "primary", className, href, prefetch, ...props }: LinkButtonProps) {
   return (
-    <Link href={href} className={cn(base, variants[variant], className)} {...props}>
+    <Link href={href} prefetch={prefetch ?? (href.startsWith("/app") || href.startsWith("/admin") ? false : undefined)} className={cn(base, variants[variant], className)} {...props}>
       {children}
     </Link>
   );

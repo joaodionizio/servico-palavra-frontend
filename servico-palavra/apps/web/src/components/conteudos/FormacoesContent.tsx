@@ -105,7 +105,7 @@ export function FormacoesContent() {
   const hasMore = state.status === "ready" && state.page.pagina < state.page.totalPaginas;
 
   return (
-    <div className="mx-auto max-w-6xl space-y-5 animate-fade-in sm:space-y-6">
+    <div className="mx-auto max-w-6xl space-y-5 sm:space-y-6">
       <section className="formation-hero relative overflow-hidden rounded-[var(--sp-radius-hero)] bg-[#003A70] p-6 text-white shadow-xl shadow-blue-950/10 sm:p-8 md:p-12 dark:bg-[#061D33]">
         <div className="formation-sculpture" aria-hidden="true"><i /><i /><i /></div>
         <div className="relative z-10 max-w-2xl">

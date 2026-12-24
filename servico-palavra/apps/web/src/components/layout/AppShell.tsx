@@ -171,13 +171,13 @@ export function AppShell({ children, admin = false }: { children: React.ReactNod
         {items.map(([label, href, icon]) => {
           const active = !admin && isActivePath(pathname, href);
           return (
-            <Link key={href} href={href} aria-current={active ? "page" : undefined} className={active ? "active" : ""} onClick={closeMenu}>
+            <Link key={href} href={href} prefetch={false} aria-current={active ? "page" : undefined} className={active ? "active" : ""} onClick={closeMenu}>
               <span aria-hidden="true">{icon}</span><b>{label}</b>
             </Link>
           );
         })}
         {showAdminLink && (
-          <Link href="/app/admin/conteudos" className={admin || pathname.includes("/admin") ? "active" : ""} onClick={closeMenu}>
+          <Link prefetch={false} href="/app/admin/conteudos" className={admin || pathname.includes("/admin") ? "active" : ""} onClick={closeMenu}>
             <span aria-hidden="true">□</span><b>Admin</b>
           </Link>
         )}
@@ -201,7 +201,7 @@ export function AppShell({ children, admin = false }: { children: React.ReactNod
   return (
     <div className={`app-experience min-h-screen bg-[#F4F7F8] text-gray-800 dark:bg-[#050505] dark:text-slate-100 ${railCollapsed ? "rail-collapsed" : ""}`}>
       <header className="app-mobile-header">
-        <Link href="/app" onClick={closeMenu}><BrandEyebrow variant="light" className="text-lg font-black" /></Link>
+        <Link prefetch={false} href="/app" onClick={closeMenu}><BrandEyebrow variant="light" className="text-lg font-black" /></Link>
         <button
           type="button"
           aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
@@ -215,7 +215,7 @@ export function AppShell({ children, admin = false }: { children: React.ReactNod
 
       <aside ref={drawerRef} id="app-navigation-drawer" className={`app-rail ${menuOpen ? "open" : ""}`} aria-label="Menu da aplicação">
         <button type="button" className="app-rail-toggle" onClick={toggleRail} aria-label={railCollapsed ? "Expandir menu" : "Recolher menu"} title={railCollapsed ? "Expandir menu" : "Recolher menu"}>{railCollapsed ? "›" : "‹"}</button>
-        <Link href="/app" className="app-rail-brand" onClick={closeMenu}>
+        <Link prefetch={false} href="/app" className="app-rail-brand" onClick={closeMenu}>
           <BrandEyebrow variant="onBlue" className="text-xl font-semibold" />
           <strong>{admin ? "Admin Serviço da Palavra" : "Serviço da Palavra"}</strong>
         </Link>
@@ -225,7 +225,7 @@ export function AppShell({ children, admin = false }: { children: React.ReactNod
 
       {menuOpen && <button className="app-menu-backdrop" aria-label="Fechar menu" tabIndex={-1} onClick={closeMenu} />}
 
-      <main ref={mainRef} className="app-main" id="main-content"><div className="animate-fade-in">{children}</div></main>
+      <main ref={mainRef} className="app-main" id="main-content"><div>{children}</div></main>
     </div>
   );
 }

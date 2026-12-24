@@ -201,7 +201,7 @@ export default function PlanoBiblicoPage() {
 
   if (loading) {
     return (
-      <div className="mx-auto grid max-w-5xl gap-6 animate-fade-in">
+      <div className="mx-auto grid max-w-5xl gap-6">
         <Card>
           <p className="text-sm font-bold uppercase tracking-widest text-[#C99600] dark:text-[#FFCC00]">Plano bíblico</p>
           <h1 className="mt-3 text-3xl font-black text-[var(--sp-brand)] dark:text-sky-100">Plano Bíblico</h1>
@@ -214,7 +214,7 @@ export default function PlanoBiblicoPage() {
 
   if (state === "unauthorized") {
     return (
-      <div className="mx-auto grid max-w-5xl gap-6 animate-fade-in">
+      <div className="mx-auto grid max-w-5xl gap-6">
         <Card>
           <p className="text-sm font-bold uppercase tracking-widest text-[#C99600] dark:text-[#FFCC00]">Plano bíblico</p>
           <h1 className="mt-3 text-3xl font-black text-[var(--sp-brand)] dark:text-sky-100">Acesse sua conta</h1>
@@ -229,7 +229,7 @@ export default function PlanoBiblicoPage() {
 
   if (state === "error") {
     return (
-      <div className="mx-auto grid max-w-5xl gap-6 animate-fade-in">
+      <div className="mx-auto grid max-w-5xl gap-6">
         <Card className="border-red-100 bg-red-50/60 dark:border-red-950/70 dark:bg-red-950/20">
           <p className="text-sm font-bold uppercase tracking-widest text-red-600 dark:text-red-300">Plano bíblico</p>
           <h1 className="mt-3 text-3xl font-black text-[var(--sp-brand)] dark:text-sky-100">Não foi possível carregar o plano</h1>
@@ -244,7 +244,7 @@ export default function PlanoBiblicoPage() {
 
   if (!planoAtivo) {
     return (
-      <div className="mx-auto grid max-w-5xl gap-6 animate-fade-in">
+      <div className="mx-auto grid max-w-5xl gap-6">
         <Card>
           <p className="text-sm font-bold uppercase tracking-widest text-[#C99600] dark:text-[#FFCC00]">Plano bíblico</p>
           <h1 className="mt-3 text-3xl font-black text-[var(--sp-brand)] dark:text-sky-100">Plano Bíblico</h1>
@@ -259,7 +259,7 @@ export default function PlanoBiblicoPage() {
   }
 
   return (
-    <div className="mx-auto grid max-w-5xl gap-5 animate-fade-in sm:gap-6">
+    <div className="mx-auto grid max-w-5xl gap-5 sm:gap-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div className="min-w-0">
           <p className="text-sm font-bold uppercase tracking-widest text-[#C99600] dark:text-[#FFCC00]">Plano bíblico</p>

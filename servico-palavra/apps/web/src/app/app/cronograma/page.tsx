@@ -130,7 +130,7 @@ export default function CronogramaPage() {
 
   if (loading) {
     return (
-      <div className="mx-auto max-w-5xl space-y-6 animate-fade-in">
+      <div className="mx-auto max-w-5xl space-y-6">
         <Card>
           <p className="text-sm font-bold uppercase tracking-widest text-[#C99600] dark:text-[#FFCC00]">Cronograma</p>
           <h1 className="mt-3 text-3xl font-black text-[var(--sp-brand)] dark:text-sky-100">Cronograma</h1>
@@ -143,7 +143,7 @@ export default function CronogramaPage() {
 
   if (state === "unauthorized") {
     return (
-      <div className="mx-auto max-w-5xl space-y-6 animate-fade-in">
+      <div className="mx-auto max-w-5xl space-y-6">
         <Card>
           <p className="text-sm font-bold uppercase tracking-widest text-[#C99600] dark:text-[#FFCC00]">Cronograma</p>
           <h1 className="mt-3 text-3xl font-black text-[var(--sp-brand)] dark:text-sky-100">Acesse sua conta</h1>
@@ -158,7 +158,7 @@ export default function CronogramaPage() {
 
   if (state === "empty") {
     return (
-      <div className="mx-auto max-w-5xl space-y-6 animate-fade-in">
+      <div className="mx-auto max-w-5xl space-y-6">
         <Card>
           <p className="text-sm font-bold uppercase tracking-widest text-[#C99600] dark:text-[#FFCC00]">Cronograma</p>
           <h1 className="mt-3 text-3xl font-black text-[var(--sp-brand)] dark:text-sky-100">Nenhum plano ativo</h1>
@@ -173,7 +173,7 @@ export default function CronogramaPage() {
 
   if (state === "error") {
     return (
-      <div className="mx-auto max-w-5xl space-y-6 animate-fade-in">
+      <div className="mx-auto max-w-5xl space-y-6">
         <Card className="border-red-100 bg-red-50/60 dark:border-red-950/70 dark:bg-red-950/20">
           <p className="text-sm font-bold uppercase tracking-widest text-red-600 dark:text-red-300">Cronograma</p>
           <h1 className="mt-3 text-3xl font-black text-[var(--sp-brand)] dark:text-sky-100">Não foi possível carregar o cronograma</h1>
@@ -187,7 +187,7 @@ export default function CronogramaPage() {
   }
 
   return (
-    <div className="mx-auto max-w-6xl space-y-7 animate-fade-in sm:space-y-10 lg:space-y-12">
+    <div className="mx-auto max-w-6xl space-y-7 sm:space-y-10 lg:space-y-12">
       <section className="schedule-stage relative mx-auto overflow-hidden rounded-[var(--sp-radius-hero)] bg-[#FFCC00] px-6 py-10 text-left sm:px-8 sm:py-12 md:px-14 md:py-16 lg:py-20 dark:bg-[#EAB308]">
         <div className="schedule-orbit" aria-hidden="true" />
         <div className="relative z-10 max-w-3xl">

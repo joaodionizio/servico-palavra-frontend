@@ -151,7 +151,7 @@ export function AdminConteudosContent() {
   const conteudos = state.status === "ready" ? state.page.itens : [];
 
   return (
-    <div className="mx-auto max-w-6xl space-y-6 animate-fade-in">
+    <div className="mx-auto max-w-6xl space-y-6">
       <div className="admin-stage flex flex-wrap items-start justify-between gap-4 p-8 md:p-12">
         <div>
           <p className="text-sm font-bold uppercase tracking-widest text-[#FFCC00]">Admin</p>

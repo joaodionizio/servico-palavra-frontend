@@ -1,0 +1,716 @@
+{
+  "/": {
+    "scripts": [
+      {
+        "path": "/_next/static/chunks/3794-8ccaf3ad8a419c8d.js",
+        "bytes": 241745,
+        "gzip_bytes": 66989
+      },
+      {
+        "path": "/_next/static/chunks/4bd1b696-e199e788e58acf79.js",
+        "bytes": 203722,
+        "gzip_bytes": 63942
+      },
+      {
+        "path": "/_next/static/chunks/6267-4816320474eb8c84.js",
+        "bytes": 9073,
+        "gzip_bytes": 3294
+      },
+      {
+        "path": "/_next/static/chunks/7529-ed14b5794cd8c370.js",
+        "bytes": 9439,
+        "gzip_bytes": 3929
+      },
+      {
+        "path": "/_next/static/chunks/8500-107859ed31978aa3.js",
+        "bytes": 7643,
+        "gzip_bytes": 3225
+      },
+      {
+        "path": "/_next/static/chunks/app/error-2ce823fcbf372b2b.js",
+        "bytes": 2128,
+        "gzip_bytes": 1119
+      },
+      {
+        "path": "/_next/static/chunks/app/layout-66a103b3ca0db7fc.js",
+        "bytes": 3374,
+        "gzip_bytes": 1527
+      },
+      {
+        "path": "/_next/static/chunks/app/login/page-e80daf2ec4519ef2.js",
+        "bytes": 7220,
+        "gzip_bytes": 2890
+      },
+      {
+        "path": "/_next/static/chunks/main-app-4a818de155339ae5.js",
+        "bytes": 516,
+        "gzip_bytes": 226
+      },
+      {
+        "path": "/_next/static/chunks/polyfills-42372ed130431b0a.js",
+        "bytes": 112594,
+        "gzip_bytes": 39373
+      },
+      {
+        "path": "/_next/static/chunks/webpack-4b0fd6673bfb4238.js",
+        "bytes": 3371,
+        "gzip_bytes": 1705
+      }
+    ],
+    "bytes": 600825,
+    "gzip_bytes": 188219
+  },
+  "/login": {
+    "scripts": [
+      {
+        "path": "/_next/static/chunks/3794-8ccaf3ad8a419c8d.js",
+        "bytes": 241745,
+        "gzip_bytes": 66989
+      },
+      {
+        "path": "/_next/static/chunks/4bd1b696-e199e788e58acf79.js",
+        "bytes": 203722,
+        "gzip_bytes": 63942
+      },
+      {
+        "path": "/_next/static/chunks/6267-4816320474eb8c84.js",
+        "bytes": 9073,
+        "gzip_bytes": 3294
+      },
+      {
+        "path": "/_next/static/chunks/7529-ed14b5794cd8c370.js",
+        "bytes": 9439,
+        "gzip_bytes": 3929
+      },
+      {
+        "path": "/_next/static/chunks/8500-107859ed31978aa3.js",
+        "bytes": 7643,
+        "gzip_bytes": 3225
+      },
+      {
+        "path": "/_next/static/chunks/app/error-2ce823fcbf372b2b.js",
+        "bytes": 2128,
+        "gzip_bytes": 1119
+      },
+      {
+        "path": "/_next/static/chunks/app/layout-66a103b3ca0db7fc.js",
+        "bytes": 3374,
+        "gzip_bytes": 1527
+      },
+      {
+        "path": "/_next/static/chunks/app/login/page-e80daf2ec4519ef2.js",
+        "bytes": 7220,
+        "gzip_bytes": 2890
+      },
+      {
+        "path": "/_next/static/chunks/main-app-4a818de155339ae5.js",
+        "bytes": 516,
+        "gzip_bytes": 226
+      },
+      {
+        "path": "/_next/static/chunks/polyfills-42372ed130431b0a.js",
+        "bytes": 112594,
+        "gzip_bytes": 39373
+      },
+      {
+        "path": "/_next/static/chunks/webpack-4b0fd6673bfb4238.js",
+        "bytes": 3371,
+        "gzip_bytes": 1705
+      }
+    ],
+    "bytes": 600825,
+    "gzip_bytes": 188219
+  },
+  "/app/dashboard": {
+    "scripts": [
+      {
+        "path": "/_next/static/chunks/1419-56799b6dff76407c.js",
+        "bytes": 22466,
+        "gzip_bytes": 6345
+      },
+      {
+        "path": "/_next/static/chunks/337-ff97de79cf38b45e.js",
+        "bytes": 12662,
+        "gzip_bytes": 4640
+      },
+      {
+        "path": "/_next/static/chunks/3794-8ccaf3ad8a419c8d.js",
+        "bytes": 241745,
+        "gzip_bytes": 66989
+      },
+      {
+        "path": "/_next/static/chunks/4711-8dd9fd1effe2c179.js",
+        "bytes": 13065,
+        "gzip_bytes": 4897
+      },
+      {
+        "path": "/_next/static/chunks/4bd1b696-e199e788e58acf79.js",
+        "bytes": 203722,
+        "gzip_bytes": 63942
+      },
+      {
+        "path": "/_next/static/chunks/6267-4816320474eb8c84.js",
+        "bytes": 9073,
+        "gzip_bytes": 3294
+      },
+      {
+        "path": "/_next/static/chunks/7529-ed14b5794cd8c370.js",
+        "bytes": 9439,
+        "gzip_bytes": 3929
+      },
+      {
+        "path": "/_next/static/chunks/8500-107859ed31978aa3.js",
+        "bytes": 7643,
+        "gzip_bytes": 3225
+      },
+      {
+        "path": "/_next/static/chunks/app/app/dashboard/page-93dba0500e02e081.js",
+        "bytes": 149,
+        "gzip_bytes": 139
+      },
+      {
+        "path": "/_next/static/chunks/app/app/layout-ca5758ed34efdb5f.js",
+        "bytes": 142,
+        "gzip_bytes": 135
+      },
+      {
+        "path": "/_next/static/chunks/app/error-2ce823fcbf372b2b.js",
+        "bytes": 2128,
+        "gzip_bytes": 1119
+      },
+      {
+        "path": "/_next/static/chunks/app/layout-66a103b3ca0db7fc.js",
+        "bytes": 3374,
+        "gzip_bytes": 1527
+      },
+      {
+        "path": "/_next/static/chunks/main-app-4a818de155339ae5.js",
+        "bytes": 516,
+        "gzip_bytes": 226
+      },
+      {
+        "path": "/_next/static/chunks/polyfills-42372ed130431b0a.js",
+        "bytes": 112594,
+        "gzip_bytes": 39373
+      },
+      {
+        "path": "/_next/static/chunks/webpack-4b0fd6673bfb4238.js",
+        "bytes": 3371,
+        "gzip_bytes": 1705
+      }
+    ],
+    "bytes": 642089,
+    "gzip_bytes": 201485
+  },
+  "/app/plano-biblico": {
+    "scripts": [
+      {
+        "path": "/_next/static/chunks/337-ff97de79cf38b45e.js",
+        "bytes": 12662,
+        "gzip_bytes": 4640
+      },
+      {
+        "path": "/_next/static/chunks/3794-8ccaf3ad8a419c8d.js",
+        "bytes": 241745,
+        "gzip_bytes": 66989
+      },
+      {
+        "path": "/_next/static/chunks/4711-8dd9fd1effe2c179.js",
+        "bytes": 13065,
+        "gzip_bytes": 4897
+      },
+      {
+        "path": "/_next/static/chunks/4bd1b696-e199e788e58acf79.js",
+        "bytes": 203722,
+        "gzip_bytes": 63942
+      },
+      {
+        "path": "/_next/static/chunks/6267-4816320474eb8c84.js",
+        "bytes": 9073,
+        "gzip_bytes": 3294
+      },
+      {
+        "path": "/_next/static/chunks/7529-ed14b5794cd8c370.js",
+        "bytes": 9439,
+        "gzip_bytes": 3929
+      },
+      {
+        "path": "/_next/static/chunks/8500-107859ed31978aa3.js",
+        "bytes": 7643,
+        "gzip_bytes": 3225
+      },
+      {
+        "path": "/_next/static/chunks/app/app/layout-ca5758ed34efdb5f.js",
+        "bytes": 142,
+        "gzip_bytes": 135
+      },
+      {
+        "path": "/_next/static/chunks/app/app/plano-biblico/page-6e6292f703743009.js",
+        "bytes": 17488,
+        "gzip_bytes": 5282
+      },
+      {
+        "path": "/_next/static/chunks/app/error-2ce823fcbf372b2b.js",
+        "bytes": 2128,
+        "gzip_bytes": 1119
+      },
+      {
+        "path": "/_next/static/chunks/app/layout-66a103b3ca0db7fc.js",
+        "bytes": 3374,
+        "gzip_bytes": 1527
+      },
+      {
+        "path": "/_next/static/chunks/main-app-4a818de155339ae5.js",
+        "bytes": 516,
+        "gzip_bytes": 226
+      },
+      {
+        "path": "/_next/static/chunks/polyfills-42372ed130431b0a.js",
+        "bytes": 112594,
+        "gzip_bytes": 39373
+      },
+      {
+        "path": "/_next/static/chunks/webpack-4b0fd6673bfb4238.js",
+        "bytes": 3371,
+        "gzip_bytes": 1705
+      }
+    ],
+    "bytes": 636962,
+    "gzip_bytes": 200283
+  },
+  "/app/cronograma": {
+    "scripts": [
+      {
+        "path": "/_next/static/chunks/2176-72a408c5a505ba5c.js",
+        "bytes": 18378,
+        "gzip_bytes": 6370
+      },
+      {
+        "path": "/_next/static/chunks/337-ff97de79cf38b45e.js",
+        "bytes": 12662,
+        "gzip_bytes": 4640
+      },
+      {
+        "path": "/_next/static/chunks/3794-8ccaf3ad8a419c8d.js",
+        "bytes": 241745,
+        "gzip_bytes": 66989
+      },
+      {
+        "path": "/_next/static/chunks/4bd1b696-e199e788e58acf79.js",
+        "bytes": 203722,
+        "gzip_bytes": 63942
+      },
+      {
+        "path": "/_next/static/chunks/6267-4816320474eb8c84.js",
+        "bytes": 9073,
+        "gzip_bytes": 3294
+      },
+      {
+        "path": "/_next/static/chunks/7529-ed14b5794cd8c370.js",
+        "bytes": 9439,
+        "gzip_bytes": 3929
+      },
+      {
+        "path": "/_next/static/chunks/8500-107859ed31978aa3.js",
+        "bytes": 7643,
+        "gzip_bytes": 3225
+      },
+      {
+        "path": "/_next/static/chunks/app/app/cronograma/page-a715298ebbe16612.js",
+        "bytes": 5667,
+        "gzip_bytes": 1902
+      },
+      {
+        "path": "/_next/static/chunks/app/app/layout-ca5758ed34efdb5f.js",
+        "bytes": 142,
+        "gzip_bytes": 135
+      },
+      {
+        "path": "/_next/static/chunks/app/error-2ce823fcbf372b2b.js",
+        "bytes": 2128,
+        "gzip_bytes": 1119
+      },
+      {
+        "path": "/_next/static/chunks/app/layout-66a103b3ca0db7fc.js",
+        "bytes": 3374,
+        "gzip_bytes": 1527
+      },
+      {
+        "path": "/_next/static/chunks/main-app-4a818de155339ae5.js",
+        "bytes": 516,
+        "gzip_bytes": 226
+      },
+      {
+        "path": "/_next/static/chunks/polyfills-42372ed130431b0a.js",
+        "bytes": 112594,
+        "gzip_bytes": 39373
+      },
+      {
+        "path": "/_next/static/chunks/webpack-4b0fd6673bfb4238.js",
+        "bytes": 3371,
+        "gzip_bytes": 1705
+      }
+    ],
+    "bytes": 630454,
+    "gzip_bytes": 198376
+  },
+  "/app/plano-biblico/historico": {
+    "scripts": [
+      {
+        "path": "/_next/static/chunks/2176-72a408c5a505ba5c.js",
+        "bytes": 18378,
+        "gzip_bytes": 6370
+      },
+      {
+        "path": "/_next/static/chunks/337-ff97de79cf38b45e.js",
+        "bytes": 12662,
+        "gzip_bytes": 4640
+      },
+      {
+        "path": "/_next/static/chunks/3794-8ccaf3ad8a419c8d.js",
+        "bytes": 241745,
+        "gzip_bytes": 66989
+      },
+      {
+        "path": "/_next/static/chunks/4bd1b696-e199e788e58acf79.js",
+        "bytes": 203722,
+        "gzip_bytes": 63942
+      },
+      {
+        "path": "/_next/static/chunks/6267-4816320474eb8c84.js",
+        "bytes": 9073,
+        "gzip_bytes": 3294
+      },
+      {
+        "path": "/_next/static/chunks/7529-ed14b5794cd8c370.js",
+        "bytes": 9439,
+        "gzip_bytes": 3929
+      },
+      {
+        "path": "/_next/static/chunks/8500-107859ed31978aa3.js",
+        "bytes": 7643,
+        "gzip_bytes": 3225
+      },
+      {
+        "path": "/_next/static/chunks/app/app/layout-ca5758ed34efdb5f.js",
+        "bytes": 142,
+        "gzip_bytes": 135
+      },
+      {
+        "path": "/_next/static/chunks/app/app/plano-biblico/historico/page-8dacb24c26fb8d5f.js",
+        "bytes": 2797,
+        "gzip_bytes": 1227
+      },
+      {
+        "path": "/_next/static/chunks/app/error-2ce823fcbf372b2b.js",
+        "bytes": 2128,
+        "gzip_bytes": 1119
+      },
+      {
+        "path": "/_next/static/chunks/app/layout-66a103b3ca0db7fc.js",
+        "bytes": 3374,
+        "gzip_bytes": 1527
+      },
+      {
+        "path": "/_next/static/chunks/main-app-4a818de155339ae5.js",
+        "bytes": 516,
+        "gzip_bytes": 226
+      },
+      {
+        "path": "/_next/static/chunks/polyfills-42372ed130431b0a.js",
+        "bytes": 112594,
+        "gzip_bytes": 39373
+      },
+      {
+        "path": "/_next/static/chunks/webpack-4b0fd6673bfb4238.js",
+        "bytes": 3371,
+        "gzip_bytes": 1705
+      }
+    ],
+    "bytes": 627584,
+    "gzip_bytes": 197701
+  },
+  "/app/formacoes": {
+    "scripts": [
+      {
+        "path": "/_next/static/chunks/337-ff97de79cf38b45e.js",
+        "bytes": 12662,
+        "gzip_bytes": 4640
+      },
+      {
+        "path": "/_next/static/chunks/3794-8ccaf3ad8a419c8d.js",
+        "bytes": 241745,
+        "gzip_bytes": 66989
+      },
+      {
+        "path": "/_next/static/chunks/4bd1b696-e199e788e58acf79.js",
+        "bytes": 203722,
+        "gzip_bytes": 63942
+      },
+      {
+        "path": "/_next/static/chunks/6267-4816320474eb8c84.js",
+        "bytes": 9073,
+        "gzip_bytes": 3294
+      },
+      {
+        "path": "/_next/static/chunks/7529-ed14b5794cd8c370.js",
+        "bytes": 9439,
+        "gzip_bytes": 3929
+      },
+      {
+        "path": "/_next/static/chunks/8500-107859ed31978aa3.js",
+        "bytes": 7643,
+        "gzip_bytes": 3225
+      },
+      {
+        "path": "/_next/static/chunks/app/app/formacoes/page-daf208abcc21a582.js",
+        "bytes": 18012,
+        "gzip_bytes": 5954
+      },
+      {
+        "path": "/_next/static/chunks/app/app/layout-ca5758ed34efdb5f.js",
+        "bytes": 142,
+        "gzip_bytes": 135
+      },
+      {
+        "path": "/_next/static/chunks/app/error-2ce823fcbf372b2b.js",
+        "bytes": 2128,
+        "gzip_bytes": 1119
+      },
+      {
+        "path": "/_next/static/chunks/app/layout-66a103b3ca0db7fc.js",
+        "bytes": 3374,
+        "gzip_bytes": 1527
+      },
+      {
+        "path": "/_next/static/chunks/main-app-4a818de155339ae5.js",
+        "bytes": 516,
+        "gzip_bytes": 226
+      },
+      {
+        "path": "/_next/static/chunks/polyfills-42372ed130431b0a.js",
+        "bytes": 112594,
+        "gzip_bytes": 39373
+      },
+      {
+        "path": "/_next/static/chunks/webpack-4b0fd6673bfb4238.js",
+        "bytes": 3371,
+        "gzip_bytes": 1705
+      }
+    ],
+    "bytes": 624421,
+    "gzip_bytes": 196058
+  },
+  "/app/formacoes/sp344-item-000001": {
+    "scripts": [
+      {
+        "path": "/_next/static/chunks/337-ff97de79cf38b45e.js",
+        "bytes": 12662,
+        "gzip_bytes": 4640
+      },
+      {
+        "path": "/_next/static/chunks/3794-8ccaf3ad8a419c8d.js",
+        "bytes": 241745,
+        "gzip_bytes": 66989
+      },
+      {
+        "path": "/_next/static/chunks/4bd1b696-e199e788e58acf79.js",
+        "bytes": 203722,
+        "gzip_bytes": 63942
+      },
+      {
+        "path": "/_next/static/chunks/6267-4816320474eb8c84.js",
+        "bytes": 9073,
+        "gzip_bytes": 3294
+      },
+      {
+        "path": "/_next/static/chunks/7529-ed14b5794cd8c370.js",
+        "bytes": 9439,
+        "gzip_bytes": 3929
+      },
+      {
+        "path": "/_next/static/chunks/8500-107859ed31978aa3.js",
+        "bytes": 7643,
+        "gzip_bytes": 3225
+      },
+      {
+        "path": "/_next/static/chunks/app/app/layout-ca5758ed34efdb5f.js",
+        "bytes": 142,
+        "gzip_bytes": 135
+      },
+      {
+        "path": "/_next/static/chunks/app/error-2ce823fcbf372b2b.js",
+        "bytes": 2128,
+        "gzip_bytes": 1119
+      },
+      {
+        "path": "/_next/static/chunks/app/layout-66a103b3ca0db7fc.js",
+        "bytes": 3374,
+        "gzip_bytes": 1527
+      },
+      {
+        "path": "/_next/static/chunks/main-app-4a818de155339ae5.js",
+        "bytes": 516,
+        "gzip_bytes": 226
+      },
+      {
+        "path": "/_next/static/chunks/polyfills-42372ed130431b0a.js",
+        "bytes": 112594,
+        "gzip_bytes": 39373
+      },
+      {
+        "path": "/_next/static/chunks/webpack-4b0fd6673bfb4238.js",
+        "bytes": 3371,
+        "gzip_bytes": 1705
+      }
+    ],
+    "bytes": 606409,
+    "gzip_bytes": 190104
+  },
+  "/app/favoritos": {
+    "scripts": [
+      {
+        "path": "/_next/static/chunks/337-ff97de79cf38b45e.js",
+        "bytes": 12662,
+        "gzip_bytes": 4640
+      },
+      {
+        "path": "/_next/static/chunks/3794-8ccaf3ad8a419c8d.js",
+        "bytes": 241745,
+        "gzip_bytes": 66989
+      },
+      {
+        "path": "/_next/static/chunks/4bd1b696-e199e788e58acf79.js",
+        "bytes": 203722,
+        "gzip_bytes": 63942
+      },
+      {
+        "path": "/_next/static/chunks/6267-4816320474eb8c84.js",
+        "bytes": 9073,
+        "gzip_bytes": 3294
+      },
+      {
+        "path": "/_next/static/chunks/7529-ed14b5794cd8c370.js",
+        "bytes": 9439,
+        "gzip_bytes": 3929
+      },
+      {
+        "path": "/_next/static/chunks/8500-107859ed31978aa3.js",
+        "bytes": 7643,
+        "gzip_bytes": 3225
+      },
+      {
+        "path": "/_next/static/chunks/app/app/favoritos/page-5ca5cc884e3932d7.js",
+        "bytes": 13463,
+        "gzip_bytes": 4697
+      },
+      {
+        "path": "/_next/static/chunks/app/app/layout-ca5758ed34efdb5f.js",
+        "bytes": 142,
+        "gzip_bytes": 135
+      },
+      {
+        "path": "/_next/static/chunks/app/error-2ce823fcbf372b2b.js",
+        "bytes": 2128,
+        "gzip_bytes": 1119
+      },
+      {
+        "path": "/_next/static/chunks/app/layout-66a103b3ca0db7fc.js",
+        "bytes": 3374,
+        "gzip_bytes": 1527
+      },
+      {
+        "path": "/_next/static/chunks/main-app-4a818de155339ae5.js",
+        "bytes": 516,
+        "gzip_bytes": 226
+      },
+      {
+        "path": "/_next/static/chunks/polyfills-42372ed130431b0a.js",
+        "bytes": 112594,
+        "gzip_bytes": 39373
+      },
+      {
+        "path": "/_next/static/chunks/webpack-4b0fd6673bfb4238.js",
+        "bytes": 3371,
+        "gzip_bytes": 1705
+      }
+    ],
+    "bytes": 619872,
+    "gzip_bytes": 194801
+  },
+  "/admin/conteudos": {
+    "scripts": [
+      {
+        "path": "/_next/static/chunks/337-ff97de79cf38b45e.js",
+        "bytes": 12662,
+        "gzip_bytes": 4640
+      },
+      {
+        "path": "/_next/static/chunks/3794-8ccaf3ad8a419c8d.js",
+        "bytes": 241745,
+        "gzip_bytes": 66989
+      },
+      {
+        "path": "/_next/static/chunks/4bd1b696-e199e788e58acf79.js",
+        "bytes": 203722,
+        "gzip_bytes": 63942
+      },
+      {
+        "path": "/_next/static/chunks/6267-4816320474eb8c84.js",
+        "bytes": 9073,
+        "gzip_bytes": 3294
+      },
+      {
+        "path": "/_next/static/chunks/7529-ed14b5794cd8c370.js",
+        "bytes": 9439,
+        "gzip_bytes": 3929
+      },
+      {
+        "path": "/_next/static/chunks/8500-107859ed31978aa3.js",
+        "bytes": 7643,
+        "gzip_bytes": 3225
+      },
+      {
+        "path": "/_next/static/chunks/app/admin/conteudos/page-eb59b70809e0a417.js",
+        "bytes": 18172,
+        "gzip_bytes": 5538
+      },
+      {
+        "path": "/_next/static/chunks/app/admin/layout-3f85bf395a7426ab.js",
+        "bytes": 142,
+        "gzip_bytes": 135
+      },
+      {
+        "path": "/_next/static/chunks/app/error-2ce823fcbf372b2b.js",
+        "bytes": 2128,
+        "gzip_bytes": 1119
+      },
+      {
+        "path": "/_next/static/chunks/app/layout-66a103b3ca0db7fc.js",
+        "bytes": 3374,
+        "gzip_bytes": 1527
+      },
+      {
+        "path": "/_next/static/chunks/main-app-4a818de155339ae5.js",
+        "bytes": 516,
+        "gzip_bytes": 226
+      },
+      {
+        "path": "/_next/static/chunks/polyfills-42372ed130431b0a.js",
+        "bytes": 112594,
+        "gzip_bytes": 39373
+      },
+      {
+        "path": "/_next/static/chunks/webpack-4b0fd6673bfb4238.js",
+        "bytes": 3371,
+        "gzip_bytes": 1705
+      }
+    ],
+    "bytes": 624581,
+    "gzip_bytes": 195642
+  },
+  "build": {
+    "chunks": 53,
+    "bytes": 1186917
+  }
+}

@@ -40,7 +40,7 @@ export default function FavoritosPage() {
   }, []);
 
   return (
-    <div className="mx-auto max-w-6xl space-y-6 animate-fade-in">
+    <div className="mx-auto max-w-6xl space-y-6">
       <section className="page-stage page-stage-favorites">
         <div className="page-stage-art" aria-hidden="true"><i /><i /><i /></div>
         <div className="relative z-10">

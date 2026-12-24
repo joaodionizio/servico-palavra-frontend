@@ -26,6 +26,8 @@ export function ContentCard({ conteudo }: { conteudo: Conteudo }) {
         <div className="content-cover relative h-44 overflow-hidden bg-[#EAF1F5] sm:h-52">
           <img
             src={thumbnailUrl}
+            loading="lazy"
+            decoding="async"
             alt={`Capa de ${conteudo.titulo}`}
             className="content-cover-image h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.035] motion-reduce:transform-none motion-reduce:transition-none"
             onError={() => setFailedThumbnailUrl(thumbnailUrl)}

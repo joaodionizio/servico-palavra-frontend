@@ -665,3 +665,10 @@ test("link antigo e limpo do historico e continua utilizavel", async ({ page, re
   await page.getByRole("button", { name: "Redefinir senha" }).click();
   await expect(page.getByRole("heading", { name: "Senha redefinida" })).toBeVisible();
 });
+
+test("login exibe o aviso apenas quando a sessão expirou", async ({ page }) => {
+  await page.goto("/login?expired=1&redirect=%2Fapp%2Ffavoritos");
+  await expect(page.getByText("Sua sessão não está mais válida. Entre novamente para continuar.")).toBeVisible();
+  await page.goto("/login");
+  await expect(page.getByText("Sua sessão não está mais válida. Entre novamente para continuar.")).toHaveCount(0);
+});

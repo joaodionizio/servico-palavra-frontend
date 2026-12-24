@@ -2,18 +2,27 @@
 
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { FormEvent, useEffect, useRef, useState } from "react";
+import { FormEvent, Suspense, useEffect, useRef, useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { passwordRecoveryEnabled } from "@/lib/passwordRecovery";
 import { offerRecoveryEmail } from "@/lib/recoveryEmail";
 import { getSafePostLoginRedirect } from "@/lib/safeRedirect";
 import { getAuthTransportErrorMessage, useAuthSubmission } from "@/hooks/useAuthSubmission";
 
+function SessionExpiredNotice() {
+  const params = useSearchParams();
+  if (params.get("expired") !== "1") return null;
+
+  return (
+    <p className="mt-5 animate-fade-in rounded-xl border border-amber-100 bg-amber-50 p-4 text-sm font-medium text-amber-700">
+      Sua sessão não está mais válida. Entre novamente para continuar.
+    </p>
+  );
+}
+
 export function LoginForm() {
   const router = useRouter();
-  const params = useSearchParams();
   const { signIn } = useAuth();
-  const sessionExpired = params.get("expired") === "1";
   const [error, setError] = useState<string | null>(null);
   const [fieldError, setFieldError] = useState<{ field: "email" | "senha"; message: string } | null>(null);
   const { loading, progress, start, finish } = useAuthSubmission();
@@ -75,7 +84,7 @@ export function LoginForm() {
       if (!formElement.isConnected) return;
       finish(true);
       openExistingBook();
-      router.push(getSafePostLoginRedirect(params.get("redirect")));
+      router.push(getSafePostLoginRedirect(new URLSearchParams(window.location.search).get("redirect")));
     } catch (err) {
       if (!formElement.isConnected) return;
       setError(getAuthTransportErrorMessage(err) ?? (err instanceof Error ? err.message : "Não foi possível entrar. Tente novamente."));
@@ -91,11 +100,7 @@ export function LoginForm() {
 
       <p className="mt-2 text-slate-500">Acesse para continuar sua formação.</p>
 
-      {sessionExpired && !error && (
-        <p className="mt-5 animate-fade-in rounded-xl border border-amber-100 bg-amber-50 p-4 text-sm font-medium text-amber-700">
-          Sua sessão não está mais válida. Entre novamente para continuar.
-        </p>
-      )}
+      {!error && <Suspense fallback={null}><SessionExpiredNotice /></Suspense>}
 
       <div className="mt-8 space-y-5">
         <div>

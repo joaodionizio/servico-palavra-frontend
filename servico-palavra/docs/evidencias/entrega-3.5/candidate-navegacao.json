@@ -1,0 +1,128 @@
+[
+  {
+    "profile": "desktop-local",
+    "repeat": 1,
+    "action": "dashboard-formacoes",
+    "ms": 96.82229099999995
+  },
+  {
+    "profile": "desktop-local",
+    "repeat": 1,
+    "action": "formacoes-detalhe",
+    "ms": 69.048
+  },
+  {
+    "profile": "desktop-local",
+    "repeat": 2,
+    "action": "dashboard-formacoes",
+    "ms": 94.1579999999999
+  },
+  {
+    "profile": "desktop-local",
+    "repeat": 2,
+    "action": "formacoes-detalhe",
+    "ms": 66.78616599999987
+  },
+  {
+    "profile": "desktop-local",
+    "repeat": 3,
+    "action": "dashboard-formacoes",
+    "ms": 92.6775419999999
+  },
+  {
+    "profile": "desktop-local",
+    "repeat": 3,
+    "action": "formacoes-detalhe",
+    "ms": 70.15499999999975
+  },
+  {
+    "profile": "desktop-limitado",
+    "repeat": 1,
+    "action": "dashboard-formacoes",
+    "ms": 443.46641700000055
+  },
+  {
+    "profile": "desktop-limitado",
+    "repeat": 1,
+    "action": "formacoes-detalhe",
+    "ms": 439.3957499999997
+  },
+  {
+    "profile": "desktop-limitado",
+    "repeat": 2,
+    "action": "dashboard-formacoes",
+    "ms": 439.27791700000125
+  },
+  {
+    "profile": "desktop-limitado",
+    "repeat": 2,
+    "action": "formacoes-detalhe",
+    "ms": 435.162875
+  },
+  {
+    "profile": "desktop-limitado",
+    "repeat": 3,
+    "action": "dashboard-formacoes",
+    "ms": 450.3309999999983
+  },
+  {
+    "profile": "desktop-limitado",
+    "repeat": 3,
+    "action": "formacoes-detalhe",
+    "ms": 439.1669579999998
+  },
+  {
+    "profile": "mobile-limitado",
+    "repeat": 1,
+    "action": "abrir-menu",
+    "ms": 28.129000000000815
+  },
+  {
+    "profile": "mobile-limitado",
+    "repeat": 1,
+    "action": "dashboard-formacoes",
+    "ms": 1061.6029580000031
+  },
+  {
+    "profile": "mobile-limitado",
+    "repeat": 1,
+    "action": "formacoes-detalhe",
+    "ms": 672.2300409999989
+  },
+  {
+    "profile": "mobile-limitado",
+    "repeat": 2,
+    "action": "abrir-menu",
+    "ms": 55.49383400000079
+  },
+  {
+    "profile": "mobile-limitado",
+    "repeat": 2,
+    "action": "dashboard-formacoes",
+    "ms": 1038.822500000002
+  },
+  {
+    "profile": "mobile-limitado",
+    "repeat": 2,
+    "action": "formacoes-detalhe",
+    "ms": 690.2611670000006
+  },
+  {
+    "profile": "mobile-limitado",
+    "repeat": 3,
+    "action": "abrir-menu",
+    "ms": 55.0869160000002
+  },
+  {
+    "profile": "mobile-limitado",
+    "repeat": 3,
+    "action": "dashboard-formacoes",
+    "ms": 1047.9963329999991
+  },
+  {
+    "profile": "mobile-limitado",
+    "repeat": 3,
+    "action": "formacoes-detalhe",
+    "ms": 679.9672910000008
+  }
+]
