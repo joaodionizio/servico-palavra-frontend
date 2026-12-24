@@ -1,5 +1,6 @@
 import { activateMaintenance } from "@/lib/maintenance";
 import { CORRELATION_HEADER, validCorrelationId } from "@/lib/authDiagnostics";
+import { reportClientEvent, routeFamily } from "@/lib/operationalDiagnostics";
 
 const configuredApiUrl = process.env.NEXT_PUBLIC_API_URL;
 
@@ -106,6 +107,25 @@ export class SessionTransitionTimeoutError extends Error {
   }
 }
 
+class ClientRequestTimeoutError extends Error {
+  constructor(write: boolean) {
+    super(write
+      ? "O tempo de espera expirou. A operação pode ter sido concluída. Atualize os dados antes de tentar novamente."
+      : "O tempo de espera expirou. Tente novamente.");
+    this.name = "ClientRequestTimeoutError";
+  }
+}
+
+// Stop observing after the outer deadline. A dispatched request remains
+// tracked until headers settle, so a late cookie cannot race a session change.
+function withClientDeadline<T>(operation: Promise<T>, write: boolean): Promise<T> {
+  let timer: ReturnType<typeof setTimeout>;
+  const timeout = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => reject(new ClientRequestTimeoutError(write)), 100_000);
+  });
+  return Promise.race([operation, timeout]).finally(() => clearTimeout(timer));
+}
+
 class CsrfPreparationTimeoutError extends Error {
   constructor() {
     super("Não foi possível estabelecer a conexão no tempo esperado. Tente novamente.");
@@ -190,6 +210,7 @@ export async function runSessionTransition<T>(
 
 function assertCurrentSession(generation: number, transition?: number) {
   if (generation !== sessionGeneration || activeTransition?.generation !== transition) {
+    reportClientEvent("stale_response", {});
     throw new SessionChangedError();
   }
 }
@@ -370,6 +391,99 @@ async function prepareAuthCsrf(generation: number, transition: number | undefine
   }
 }
 
+// Only these read-only contracts may be retried. Authentication and writes
+// retain their own coordination and are never retried here.
+const safeRead = /^\/api\/(?:dashboard\/me|categorias|conteudos(?:\/[^/?]+)?|favoritos|planos-biblicos\/(?:ativo|me\/(?:ativo|historico)|progresso\/posicao-atual|[^/?]+(?:\/dias|\/calendario\/atrasos)?))$/;
+const pendingReads = new Map<string, number>();
+let retrySlots = 0;
+let retryWindowStarted = 0;
+let retryAttempts = 0;
+
+function retryDelay(response?: Response): number | undefined {
+  const header = response?.headers.get("Retry-After");
+  if (!header) return 1000 + Math.floor(Math.random() * 250);
+  const delay = /^\d+$/.test(header) ? Number(header) * 1000 : Date.parse(header) - Date.now();
+  if (!Number.isFinite(delay) || delay > 2000) return undefined;
+  return Math.max(1000, delay);
+}
+
+function waitForRetry(delay: number, signal?: AbortSignal | null): Promise<void> {
+  return new Promise((resolve, reject) => {
+    if (signal?.aborted) { reject(new SessionChangedError()); return; }
+    const timer = setTimeout(() => { signal?.removeEventListener("abort", abort); resolve(); }, delay);
+    function abort() { clearTimeout(timer); reject(new SessionChangedError()); }
+    signal?.addEventListener("abort", abort, { once: true });
+  });
+}
+
+async function requestWithDiagnostics(path: string, url: string, options: RequestInit, generation: number,
+  onResponseHeaders?: (response?: Response) => void) {
+  const method = (options.method ?? "GET").toUpperCase();
+  const family = routeFamily(path);
+  const retryable = method === "GET" && safeRead.test(path.split("?")[0]);
+  const key = retryable ? `${generation}:${path}` : undefined;
+  const started = performance.now();
+  if (key) {
+    const count = pendingReads.get(key) ?? 0;
+    pendingReads.set(key, count + 1);
+    if (count) reportClientEvent("duplicate_request", { route: family });
+  }
+  function send() {
+    const operation = fetchWithSessionCookies(url, options, onResponseHeaders);
+    return family === "auth" || family === "other" ? operation : withClientDeadline(operation, isWriteMethod(method));
+  }
+  async function retry(response?: Response) {
+    const delay = retryDelay(response);
+    const now = performance.now();
+    if (now - retryWindowStarted >= 60_000) { retryWindowStarted = now; retryAttempts = 0; }
+    if (!retryable || delay === undefined || retrySlots >= 2 || retryAttempts >= 10 || now - started >= 10_000) return undefined;
+    retryAttempts++;
+    retrySlots++;
+    try {
+      if (response?.body) void response.body.cancel().catch(() => {});
+      await waitForRetry(delay, options.signal);
+      assertCurrentSession(generation);
+      return await send();
+    } finally { retrySlots--; }
+  }
+  try {
+    let response: Response;
+    let wasRetried = false;
+    try {
+      response = await send();
+    } catch (error) {
+      if (!(error instanceof TypeError) || options.signal?.aborted) throw error;
+      const retried = await retry();
+      if (!retried) throw error;
+      response = retried;
+      wasRetried = true;
+    }
+    if (!wasRetried && [502, 503, 504].includes(response.status) && response.headers.get("X-ServicoPalavra-Maintenance") !== "active") {
+      response = (await retry(response)) ?? response;
+    }
+    const durationMs = Math.round((performance.now() - started) * 10) / 10;
+    if (family !== "auth") reportClientEvent("api_response", {
+      route: family, status: response.status, durationMs,
+      correlationId: validCorrelationId(response.headers.get(CORRELATION_HEADER))
+    }, response.status >= 400 || durationMs >= 1000);
+    return response;
+  } catch (error) {
+    if (family !== "auth") {
+      if (error instanceof MaintenanceError) reportClientEvent("api_response", { route: family, status: 503, outcome: "maintenance" });
+      else if (error instanceof ClientRequestTimeoutError) reportClientEvent("timeout", { route: family });
+      else reportClientEvent(options.signal?.aborted || error instanceof SessionChangedError ? "cancelled" : "network_failure",
+        { route: family, durationMs: Math.round(performance.now() - started) });
+    }
+    throw error;
+  } finally {
+    if (key) {
+      const count = (pendingReads.get(key) ?? 1) - 1;
+      if (count) pendingReads.set(key, count);
+      else pendingReads.delete(key);
+    }
+  }
+}
+
 async function request<T>(path: string, options: RequestOptions = {}, generation = sessionGeneration): Promise<T> {
   const {
     responseType = "json",
@@ -396,7 +510,7 @@ async function request<T>(path: string, options: RequestOptions = {}, generation
       headers.set(CSRF_HEADER, csrf.token);
     } else {
       tokenRequest = getCsrfToken(generation, sessionTransition);
-      headers.set(CSRF_HEADER, await tokenRequest);
+      headers.set(CSRF_HEADER, await (routeFamily(path) === "other" ? tokenRequest : withClientDeadline(tokenRequest, false)));
     }
   }
   if (sessionIntent?.aborted) throw new SessionChangedError();
@@ -404,7 +518,7 @@ async function request<T>(path: string, options: RequestOptions = {}, generation
 
   // The form signal applies up to dispatch. Once sent, observe the response
   // and its cookies even if the form is no longer mounted.
-  const response = await fetchWithSessionCookies(getApiUrl(path), { ...requestOptions, headers }, onResponseHeaders);
+  const response = await requestWithDiagnostics(path, getApiUrl(path), { ...requestOptions, headers }, generation, onResponseHeaders);
   const contentType = response.headers.get("Content-Type");
   const apiUnauthorized = response.status === 401 && !contentType?.toLowerCase().includes("text/html");
   if (apiUnauthorized && acceptUnauthorized) {
@@ -416,9 +530,12 @@ async function request<T>(path: string, options: RequestOptions = {}, generation
     let message = "Nao foi possivel concluir a solicitacao. Tente novamente.";
 
     try {
-      const data = (await response.json()) as ApiEnvelope<unknown>;
+      const body = response.json() as Promise<ApiEnvelope<unknown>>;
+      const family = routeFamily(path);
+      const data = family === "auth" || family === "other" ? await body : await withClientDeadline(body, isWriteMethod(requestOptions.method));
       message = getErrorMessage(data) ?? message;
-    } catch {
+    } catch (error) {
+      if (error instanceof ClientRequestTimeoutError) throw error;
       if (response.status >= 500) {
         message = "A API esta temporariamente indisponivel.";
       }
@@ -439,9 +556,9 @@ async function request<T>(path: string, options: RequestOptions = {}, generation
     throw new ApiError(message, response.status, response.headers.get("Retry-After"), contentType);
   }
 
-  const data = response.status === 204
-    ? undefined
-    : await (responseType === "text" ? response.text() : response.json());
+  const body = response.status === 204 ? undefined : responseType === "text" ? response.text() : response.json();
+  const data = !body ? undefined :
+    await (["auth", "other"].includes(routeFamily(path)) ? body : withClientDeadline(body, isWriteMethod(requestOptions.method)));
   assertCurrentSession(generation, sessionTransition);
   return data as T;
 }

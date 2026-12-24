@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OperationalPerformance } from "@/components/OperationalPerformance";
 import { MaintenanceBoundary } from "@/components/auth/MaintenanceBoundary";
 import { AuthProvider } from "@/hooks/useAuth";
 import "./globals.css";
@@ -26,6 +27,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             __html: `try{var t=localStorage.getItem("servico-palavra-theme");var d=t==="dark"||(t!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.classList.toggle("dark",d)}catch(e){}`
           }}
         />
+        <OperationalPerformance />
         <MaintenanceBoundary><AuthProvider>{children}</AuthProvider></MaintenanceBoundary>
       </body>
     </html>

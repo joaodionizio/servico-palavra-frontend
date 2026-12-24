@@ -1,17 +1,18 @@
-import { createHmac, randomUUID } from "node:crypto";
+import { createHmac, randomBytes, randomUUID } from "node:crypto";
 import { isIP } from "node:net";
 import { NextRequest, NextResponse } from "next/server";
 import { CORRELATION_HEADER, validCorrelationId } from "@/lib/authDiagnostics";
+import { allowAuthProxyLog, reportProxy } from "@/lib/proxyDiagnostics";
 
 export const runtime = "nodejs";
 
 const BACKEND_URL_MISSING_MESSAGE = "API_BACKEND_URL não configurada.";
 const BACKEND_UNAVAILABLE_MESSAGE = "A API esta temporariamente indisponivel. Aguarde alguns instantes e tente novamente.";
 const CLIENT_IDENTITY_HEADER = "x-servicopalavra-client-identity";
-const REVALIDATION_UPSTREAM_TIMEOUT_MS = 90_000;
+const UPSTREAM_TIMEOUT_MS = 90_000;
 const clientAddressHeaders = new Set([
   "forwarded", "x-vercel-forwarded-for", "x-real-ip", "cf-connecting-ip", "true-client-ip",
-  "x-original-for", "x-original-proto", "x-original-host"
+  "x-original-for", "x-original-proto", "x-original-host", "traceparent", "tracestate", "baggage"
 ]);
 
 const hopByHopHeaders = new Set([
@@ -86,10 +87,15 @@ async function proxy(request: NextRequest, context: { params: Promise<{ path: st
   const { path } = await context.params;
   const revalidation = request.method === "GET" && path.length === 2 && path[0] === "auth" && path[1] === "me";
   const authentication = path.length === 2 && path[0] === "auth" && ["me", "csrf", "login", "register", "logout"].includes(path[1]);
-  const correlationId = authentication ? randomUUID() : undefined;
+  const correlationId = randomUUID();
+  const route = path.join("/");
   const started = performance.now();
   function logOutcome(event: string, status: number, backendCorrelationId?: string) {
-    if (!correlationId) return;
+    if (!authentication) {
+      reportProxy(event, route, request.method, status, performance.now() - started, correlationId);
+      return;
+    }
+    if (!allowAuthProxyLog()) return;
     console.info("[auth-proxy]", {
       event,
       status,
@@ -102,13 +108,12 @@ async function proxy(request: NextRequest, context: { params: Promise<{ path: st
     logOutcome(event, status);
     return NextResponse.json({ success: false, message }, {
       status,
-      ...(correlationId ? { headers: { [CORRELATION_HEADER]: correlationId } } : {})
+      headers: { [CORRELATION_HEADER]: correlationId }
     });
   }
 
   const configuredBackendUrl = process.env.API_BACKEND_URL?.trim();
   if (!configuredBackendUrl) {
-    console.error("[backend-proxy] API_BACKEND_URL is not configured.");
     return failure(500, BACKEND_URL_MISSING_MESSAGE, "backend_unavailable");
   }
 
@@ -118,20 +123,21 @@ async function proxy(request: NextRequest, context: { params: Promise<{ path: st
   target.search = request.nextUrl.search;
   const body = request.method === "GET" || request.method === "HEAD" ? undefined : await request.arrayBuffer();
   const headers = getForwardedHeaders(request);
-  if (correlationId) headers.set(CORRELATION_HEADER, correlationId);
+  headers.set(CORRELATION_HEADER, correlationId);
+  // A new trace is created at the trusted proxy boundary. Never forward caller trace context.
+  headers.set("traceparent", `00-${correlationId.replaceAll("-", "")}-${randomBytes(8).toString("hex")}-01`);
 
   try {
     const identity = signClientIdentity(request, target);
     if (identity) headers.set(CLIENT_IDENTITY_HEADER, identity);
   } catch {
-    if (!authentication) console.error("[backend-proxy] Upstream request failed.", { method: request.method });
     return failure(503, BACKEND_UNAVAILABLE_MESSAGE, "hmac_signing_failed");
   }
 
-  // Limit only revalidation reads. Mutations and their response cookies keep
-  // their existing coordination; no automatic mutation retry is introduced.
-  const deadline = revalidation ? AbortSignal.timeout(REVALIDATION_UPSTREAM_TIMEOUT_MS) : undefined;
-  const signal = deadline ? AbortSignal.any([deadline, request.signal]) : undefined;
+  // No proxy retries. A timed-out mutation may already have committed.
+  const deadline = AbortSignal.timeout(UPSTREAM_TIMEOUT_MS);
+  const read = request.method === "GET" || request.method === "HEAD";
+  const signal = read ? AbortSignal.any([deadline, request.signal]) : deadline;
   let upstream: Response;
   try {
     upstream = await fetch(target, {
@@ -143,9 +149,8 @@ async function proxy(request: NextRequest, context: { params: Promise<{ path: st
       signal
     });
   } catch {
-    if (deadline?.aborted) return failure(504, BACKEND_UNAVAILABLE_MESSAGE, "timeout");
-    if (signal?.aborted) return failure(503, BACKEND_UNAVAILABLE_MESSAGE, "cancelled");
-    if (!authentication) console.error("[backend-proxy] Upstream request failed.", { method: request.method });
+    if (deadline.aborted) return failure(504, BACKEND_UNAVAILABLE_MESSAGE, "timeout");
+    if (signal.aborted) return failure(503, BACKEND_UNAVAILABLE_MESSAGE, "cancelled");
     return failure(503, BACKEND_UNAVAILABLE_MESSAGE, "network_failure");
   }
 
@@ -161,14 +166,13 @@ async function proxy(request: NextRequest, context: { params: Promise<{ path: st
       responseHeaders.set(key, value);
     }
   });
-  if (correlationId) {
-    const backendCorrelationId = validCorrelationId(upstream.headers.get(CORRELATION_HEADER));
-    // The browser receives the proxy-generated ID even when the backend
-    // rejected the transport and generated an independent ID.
-    responseHeaders.set(CORRELATION_HEADER, correlationId);
-    if (revalidation || upstream.status >= 400) {
+  const backendCorrelationId = validCorrelationId(upstream.headers.get(CORRELATION_HEADER));
+  responseHeaders.set(CORRELATION_HEADER, correlationId);
+  if (authentication) {
+    if (revalidation || upstream.status >= 400)
       logOutcome(revalidation ? "revalidation_response" : "auth_response_failure", upstream.status, backendCorrelationId);
-    }
+  } else {
+    reportProxy("upstream_response", route, request.method, upstream.status, performance.now() - started, correlationId);
   }
 
   // Append each value separately: combining Set-Cookie headers breaks cookies with Expires.
