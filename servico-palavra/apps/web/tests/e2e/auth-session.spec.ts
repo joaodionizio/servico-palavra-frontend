@@ -454,10 +454,12 @@ test.describe("consistência de sessão @session", () => {
     await expect(session(page)).toHaveAttribute("data-status", "authenticated");
   });
 
-  test("retry de CSRF mantém opções, respeita o limite e não expira em 401 ignorado", async ({ page }) => {
+  test("CSRF inválido exige nova ação e preserva opções sem expirar em 401 ignorado", async ({ page }) => {
     const headers: (string | undefined)[] = [];
     let writes = 0;
+    let csrfReads = 0;
     const calls = await mockApi(page, {
+      "GET /auth/csrf": (route) => json(route, { data: { token: `csrf-${++csrfReads}` } }),
       "POST /write-limit": (route) => json(route, csrfError, { status: 400 }),
       "POST /write-401": (route) => {
         headers.push(route.request().headers()["x-test-option"]);
@@ -467,11 +469,15 @@ test.describe("consistência de sessão @session", () => {
     await openProbe(page);
     await start(page, "limited", "write", "write-limit");
     expect(await finish(page, "limited")).toMatchObject({ ok: false, name: "ApiError" });
-    expect(calls.filter((call) => call === "POST /write-limit")).toHaveLength(2);
+    expect(calls.filter((call) => call === "POST /write-limit")).toHaveLength(1);
 
     await start(page, "ignored", "write", "write-401");
     expect(await finish(page, "ignored")).toMatchObject({ ok: false, name: "ApiError" });
+    expect(headers).toEqual(["preserved"]);
+    await start(page, "manual", "write", "write-401");
+    expect(await finish(page, "manual")).toMatchObject({ ok: false, name: "ApiError" });
     expect(headers).toEqual(["preserved", "preserved"]);
+    expect(csrfReads).toBe(3);
     await expect(page).toHaveURL(`${probeUrl}/`);
     await expect(session(page)).toHaveText("idle");
   });

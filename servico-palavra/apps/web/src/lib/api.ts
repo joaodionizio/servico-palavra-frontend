@@ -54,7 +54,6 @@ export type ApiOptions = RequestInit & {
 
 type RequestOptions = ApiOptions & {
   responseType?: "json" | "text";
-  retryCsrf?: boolean;
 };
 
 type ApiEnvelope<T> = {
@@ -487,7 +486,6 @@ async function requestWithDiagnostics(path: string, url: string, options: Reques
 async function request<T>(path: string, options: RequestOptions = {}, generation = sessionGeneration): Promise<T> {
   const {
     responseType = "json",
-    retryCsrf = true,
     skipAuthExpiredHandler = false,
     acceptUnauthorized = false,
     sessionTransition,
@@ -546,9 +544,8 @@ async function request<T>(path: string, options: RequestOptions = {}, generation
       if (csrfTokenRequest === tokenRequest) {
         csrfTokenRequest = null;
       }
-      if (retryCsrf) {
-        return request<T>(path, { ...options, retryCsrf: false }, generation);
-      }
+      // A nova tentativa depende de outra ação do usuário.
+      message = "Não foi possível validar a solicitação. Tente novamente.";
     } else if (apiUnauthorized && !skipAuthExpiredHandler) {
       expireSession(message, validCorrelationId(response.headers.get(CORRELATION_HEADER)));
     }
