@@ -1,4 +1,15 @@
-# Roadmap Frontend V2
+# Roadmap do frontend — Serviço da Palavra
+
+## Estado das etapas
+
+| Etapa | Estado local |
+|---|---|
+| 1 — Segurança e integridade | Referência das entregas anteriores; preservar proteções. |
+| 2 — Plano bíblico adaptativo e recuperação | Plano preservado; recuperação de senha desabilitada. |
+| 3 — Desempenho, observabilidade, contratos e arquitetura | Encerrada tecnicamente após revisão da 3.8; publicação pendente. |
+| 4 — Responsividade, acessibilidade e experiência visual | Planejamento para aprovação da direção visual; implementação pendente. |
+
+A [proposta da Etapa 4](ETAPA-4-PLANEJAMENTO.md) detalha 4.1 a 4.10. A publicação das Etapas 3 e 4 será conjunta, mediante aprovação final. Ver [Entrega 3.8](ENTREGA-3.8.md) para evidências, riscos e compatibilidade.
 
 ## V2 atual
 
