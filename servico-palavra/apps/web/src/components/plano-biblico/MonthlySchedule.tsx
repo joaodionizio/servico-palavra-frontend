@@ -1,10 +1,10 @@
 "use client";
 
-import { useCallback, useMemo, useRef, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
-import { useFocusTrap } from "@/hooks/useFocusTrap";
+import { Modal } from "@/components/ui/Modal";
 import type { DiaPlanoBiblico } from "@/types/planoBiblico";
 
 type MonthlyScheduleProps = {
@@ -183,16 +183,9 @@ export function MonthlySchedule({ dias, onToggleDay, pendingDayId }: MonthlySche
   const groups = useMemo(() => groupByMonth(dias), [dias]);
   const sections = useMemo(() => groupIntoSections(groups), [groups]);
   const [selectedMonthNumber, setSelectedMonthNumber] = useState<number | null>(null);
-  const dialogRef = useRef<HTMLElement>(null);
   const closeMonth = useCallback(() => setSelectedMonthNumber(null), []);
   const selectedMonth = groups.find((group) => group.mes === selectedMonthNumber) ?? null;
 
-  useFocusTrap({
-    active: selectedMonth !== null,
-    containerRef: dialogRef,
-    onEscape: closeMonth,
-    initialFocusSelector: "[data-dialog-close='true']"
-  });
 
   if (dias.length === 0) {
     return <Card className="text-gray-500 dark:text-slate-300">Nenhuma leitura foi gerada para este plano.</Card>;
@@ -225,7 +218,7 @@ export function MonthlySchedule({ dias, onToggleDay, pendingDayId }: MonthlySche
                     <div className="flex items-start justify-between gap-4">
                       <div className="min-w-0">
                         <p className="text-lg font-black uppercase tracking-wider text-[var(--sp-brand)] sm:text-xl dark:text-sky-100">Mês {group.mes}</p>
-                        <p className="mt-2 break-words text-sm font-bold uppercase tracking-wider text-[#C99600] dark:text-[#FFCC00]">{group.fase}</p>
+                        <p className="mt-2 break-words text-sm font-bold uppercase tracking-wider text-[var(--sp-auth-text-gold)]">{group.fase}</p>
                       </div>
                       <span className="mt-1 h-3 w-3 shrink-0 rotate-45 bg-[#FFCC00]" aria-hidden />
                     </div>
@@ -247,20 +240,12 @@ export function MonthlySchedule({ dias, onToggleDay, pendingDayId }: MonthlySche
       </div>
 
       {selectedMonth && (
-        <div className="fixed inset-0 z-50 grid place-items-center bg-[#003366]/55 px-3 py-5 backdrop-blur-sm sm:px-4 sm:py-8" onClick={closeMonth}>
-          <section
-            ref={dialogRef}
-            className="max-h-[90vh] w-full max-w-4xl overflow-hidden rounded-[var(--sp-radius-card)] border border-slate-200 bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-950"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="month-schedule-title"
-            aria-describedby="month-schedule-description"
-            onClick={(event) => event.stopPropagation()}
-          >
+        <Modal labelledBy="month-schedule-title" describedBy="month-schedule-description" onClose={closeMonth} initialFocusSelector="[data-dialog-close='true']">
+          <div>
             <div className="border-b border-gray-100 p-5 sm:p-6 md:p-8 dark:border-slate-800">
               <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                 <div className="min-w-0">
-                  <p className="text-sm font-bold uppercase tracking-widest text-[#C99600] dark:text-[#FFCC00]">Mês {selectedMonth.mes}</p>
+                  <p className="text-sm font-bold uppercase tracking-widest text-[var(--sp-auth-text-gold)]">Mês {selectedMonth.mes}</p>
                   <h2 id="month-schedule-title" className="mt-2 break-words text-2xl font-black text-[var(--sp-brand)] sm:text-3xl dark:text-sky-100">
                     {selectedMonth.fase}
                   </h2>
@@ -277,12 +262,12 @@ export function MonthlySchedule({ dias, onToggleDay, pendingDayId }: MonthlySche
                 </span>
               </div>
             </div>
-            <div className="max-h-[58vh] overflow-y-auto">
+            <div>
               {selectedMonth.dias.map((dia) => (
                 <div key={dia.id} className="grid gap-3 border-b border-gray-100 p-4 sm:p-5 last:border-0 md:grid-cols-[120px_1fr_170px] md:items-center dark:border-slate-800">
                   <div>
                     <strong className="text-[var(--sp-brand)] dark:text-sky-100">Dia {dia.dia}</strong>
-                    {(dia.dataPrevista ?? dia.data) && <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-gray-400 dark:text-slate-400">{dia.dataPrevista ?? dia.data}</p>}
+                    {(dia.dataPrevista ?? dia.data) && <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-[var(--sp-text-muted)]">{dia.dataPrevista ?? dia.data}</p>}
                   </div>
                   <span className="break-words text-gray-500 dark:text-slate-300">{dia.leitura}</span>
                   <div className="flex flex-wrap items-center gap-2 md:justify-end">
@@ -303,8 +288,8 @@ export function MonthlySchedule({ dias, onToggleDay, pendingDayId }: MonthlySche
                 </div>
               ))}
             </div>
-          </section>
-        </div>
+          </div>
+        </Modal>
       )}
     </>
   );

@@ -1,0 +1,185 @@
+/* Serviço da Palavra · tokens semânticos. O controlador existente aplica .dark em <html>. */
+:root {
+  --sp-brand-navy: #003366;
+  --sp-brand-blue: #004b87;
+  --sp-accent: #ffcc00;
+  --sp-canvas: #f8f6f1;
+  --sp-surface: #fff;
+  --sp-surface-soft: #edf4f9;
+  --sp-surface-muted: #f8fafb;
+  --sp-text: #162d40;
+  --sp-text-muted: #506474;
+  --sp-border: #dfe6ea;
+  --sp-input-border: #788e9f;
+  --sp-navigation-current: #eaf2f8;
+  --sp-brand: var(--sp-brand-blue);
+  --sp-brand-strong: var(--sp-brand-navy);
+  --sp-page: var(--sp-canvas);
+  --sp-focus: #1a78be;
+  --sp-success: #2b6343;
+  --sp-success-surface: #e8f3e9;
+  --sp-danger: #9c3030;
+  --sp-danger-surface: #fceeee;
+  --sp-info: #004b87;
+  --sp-info-surface: #edf4f9;
+  --sp-warning: #765600;
+  --sp-auth-text-gold: #896700;
+  --sp-action-primary-bg: #004b87;
+  --sp-action-primary-bg-hover: #003366;
+  --sp-action-primary-fg: #fff;
+  --sp-action-secondary-bg: #edf4f9;
+  --sp-action-secondary-bg-hover: #dce9f3;
+  --sp-action-secondary-fg: #003366;
+  --sp-action-secondary-fg-hover: #003366;
+  --sp-action-ghost-bg-hover: #eaf2f8;
+  --sp-action-ghost-fg: #506474;
+  --sp-action-ghost-fg-hover: #003366;
+  --sp-action-gold-bg: #ffcc00;
+  --sp-action-gold-bg-hover: #f0bf00;
+  --sp-action-gold-fg: #003366;
+  --sp-media-placeholder: #edf4f9;
+  --sp-reading-hero: linear-gradient(135deg, #075c98 0%, #003a70 58%, #002a52 100%);
+  --sp-reading-hero-text: #fff;
+  --sp-reading-hero-muted: rgba(255,255,255,.8);
+  --sp-font-body: "SP Inter Latin", "Inter", Arial, sans-serif;
+  --sp-font-display: "SP Lora Latin", "Lora", Georgia, serif;
+  --sp-type-caption: .75rem;
+  --sp-type-small: .875rem;
+  --sp-type-body: 1rem;
+  --sp-type-lead: 1.125rem;
+  --sp-type-title: clamp(1.5rem, 2.5vw, 2rem);
+  --sp-type-display: clamp(2rem, 4vw, 3.25rem);
+  --sp-space-1: 4px;
+  --sp-space-2: 8px;
+  --sp-space-3: 12px;
+  --sp-space-4: 16px;
+  --sp-space-5: 20px;
+  --sp-space-6: 24px;
+  --sp-space-8: 32px;
+  --sp-radius-control: 10px;
+  --sp-radius-card: 16px;
+  --sp-radius-hero: 20px;
+  --sp-radius-pill: 999px;
+  --sp-touch-target: 44px;
+  --sp-field-height: 48px;
+  --sp-shadow-card: 0 1px 3px rgba(0, 51, 102, .07);
+  --sp-shadow-card-hover: 0 8px 24px rgba(0, 51, 102, .12);
+  --sp-shadow-dialog: 0 16px 48px rgba(0, 30, 60, .2);
+  --sp-motion-fast: 160ms;
+  --sp-motion-base: 240ms;
+  --sp-motion-slow: 420ms;
+  --sp-ease: cubic-bezier(.2,.7,.2,1);
+  --sp-layer-menu-backdrop: 55;
+  --sp-layer-navigation: 60;
+  --sp-layer-mobile-header: 70;
+}
+
+/* Proposta técnica para o tema escuro, sujeita a revisão visual específica. */
+.dark {
+  --sp-canvas: #101d2a;
+  --sp-surface: #172838;
+  --sp-surface-soft: #20374c;
+  --sp-surface-muted: #1c3042;
+  --sp-text: #e6edf5;
+  --sp-text-muted: #b5c7d6;
+  --sp-border: #435a6d;
+  --sp-input-border: #7893aa;
+  --sp-navigation-current: #20374c;
+  --sp-brand: #a9d4f5;
+  --sp-brand-strong: #c7e3fa;
+  --sp-focus: #8bc5f5;
+  --sp-success: #a2e2b1;
+  --sp-success-surface: #233e32;
+  --sp-danger: #ffadad;
+  --sp-danger-surface: #422a31;
+  --sp-info: #a9d4f5;
+  --sp-info-surface: #20374c;
+  --sp-warning: #ffda57;
+  --sp-auth-text-gold: #ffda57;
+  --sp-action-primary-bg: #8bc5f5;
+  --sp-action-primary-bg-hover: #b4dcfa;
+  --sp-action-primary-fg: #102030;
+  --sp-action-secondary-bg: #20374c;
+  --sp-action-secondary-bg-hover: #294760;
+  --sp-action-secondary-fg: #e6edf5;
+  --sp-action-secondary-fg-hover: #fff;
+  --sp-action-ghost-bg-hover: #20374c;
+  --sp-action-ghost-fg: #b5c7d6;
+  --sp-action-ghost-fg-hover: #fff;
+  --sp-action-gold-bg-hover: #ffe06a;
+  --sp-media-placeholder: #20374c;
+  --sp-reading-hero: linear-gradient(135deg, #20374c, #101d2a);
+  --sp-reading-hero-muted: rgba(255,255,255,.8);
+  --sp-shadow-card: 0 1px 3px rgba(0,0,0,.24);
+  --sp-shadow-card-hover: 0 8px 24px rgba(0,0,0,.32);
+  --sp-shadow-dialog: 0 16px 48px rgba(0,0,0,.42);
+}
+
+@font-face {
+  font-family: Inter;
+  src: url("/fonts/inter-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0250-02FF, U+0370-1DFF, U+1F00-1FFF, U+2800-2AFF, U+2C00-10FFFF;
+}
+@font-face {
+  font-family: Inter;
+  src: url("/fonts/inter-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0250-02FF, U+0370-1DFF, U+1F00-1FFF, U+2800-2AFF, U+2C00-10FFFF;
+}
+@font-face {
+  font-family: Lora;
+  src: url("/fonts/lora-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0250-02FF, U+0370-1DFF, U+1F00-1FFF, U+2800-2AFF, U+2C00-10FFFF;
+}
+@font-face {
+  font-family: Lora;
+  src: url("/fonts/lora-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0250-02FF, U+0370-1DFF, U+1F00-1FFF, U+2800-2AFF, U+2C00-10FFFF;
+}
+
+@font-face {
+  font-family: "SP Inter Latin";
+  src: url("/fonts/sp-inter-latin-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-024F, U+0300-036F, U+1E00-1EFF, U+2000-206F, U+20A0-20CF, U+2100-214F, U+2190-21FF, U+2200-27FF, U+2B00-2BFF, U+FB00-FB06;
+}
+
+@font-face {
+  font-family: "SP Inter Latin";
+  src: url("/fonts/sp-inter-latin-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-024F, U+0300-036F, U+1E00-1EFF, U+2000-206F, U+20A0-20CF, U+2100-214F, U+2190-21FF, U+2200-27FF, U+2B00-2BFF, U+FB00-FB06;
+}
+
+@font-face {
+  font-family: "SP Lora Latin";
+  src: url("/fonts/sp-lora-latin-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-024F, U+0300-036F, U+1E00-1EFF, U+2000-206F, U+20A0-20CF, U+2100-214F, U+2190-21FF, U+2200-27FF, U+2B00-2BFF, U+FB00-FB06;
+}
+
+@font-face {
+  font-family: "SP Lora Latin";
+  src: url("/fonts/sp-lora-latin-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-024F, U+0300-036F, U+1E00-1EFF, U+2000-206F, U+20A0-20CF, U+2100-214F, U+2190-21FF, U+2200-27FF, U+2B00-2BFF, U+FB00-FB06;
+}

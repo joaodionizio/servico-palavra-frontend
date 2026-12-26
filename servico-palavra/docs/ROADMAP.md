@@ -34,3 +34,7 @@ A [proposta da Etapa 4](ETAPA-4-PLANEJAMENTO.md) detalha 4.1 a 4.10. A publicaç
 - Migrations
 - Seed
 - Upload real de arquivos
+
+## Etapa 4.1 e fundação 4.2
+
+O proprietário aprovou o V12 e encerrou a Etapa 4.1. A comparação das 42 composições e as diferenças funcionais estão em [ETAPA-4.2-COMPARACAO-V12.md](ETAPA-4.2-COMPARACAO-V12.md). A fundação da 4.2 está documentada em [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md). A revisão técnica antecede o início da 4.3. A publicação conjunta das Etapas 3 e 4 permanece sujeita à aprovação final.

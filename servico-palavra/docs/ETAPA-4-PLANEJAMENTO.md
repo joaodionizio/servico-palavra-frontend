@@ -1,6 +1,6 @@
 # Etapa 4 — Proposta de redesign do Serviço da Palavra
 
-**Estado:** proposta para discussão com o proprietário. Direção visual e implementação ainda não aprovadas.
+**Estado atual:** V12 aprovado pelo proprietário e Etapa 4.1 encerrada. A fundação da 4.2 está em revisão técnica. As direções abaixo são o histórico do planejamento. Consulte [comparação V12](ETAPA-4.2-COMPARACAO-V12.md) e [Design System](DESIGN-SYSTEM.md).
 
 **Story de planejamento:** `etapa-4-redesign-experiencia`
 

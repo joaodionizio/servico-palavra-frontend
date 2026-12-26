@@ -1,5 +1,7 @@
 "use client";
 
+import { PageHeading } from "@/components/ui/PageHeading";
+
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { PlanSetupForm } from "@/components/plano-biblico/PlanSetupForm";
@@ -117,12 +119,12 @@ export default function ConfigurarPlanoPage() {
   const mode = state.plano ? "change" : "create";
   return (
     <div className="mx-auto grid max-w-5xl gap-6">
-      <section className="page-stage">
-        <p className="text-sm font-bold uppercase tracking-widest text-[#FFCC00]">Plano bíblico</p>
-        <h1 className="mt-3 text-5xl font-black tracking-[-.05em] text-[#004B87] md:text-6xl">{mode === "change" ? "Alterar plano bíblico" : "Criar plano bíblico"}</h1>
-        <p className="mt-2 text-gray-500">{mode === "change" ? "Ao trocar o plano, escolha como deseja tratar o progresso atual." : "Escolha a duração para iniciar seu plano personalizado."}</p>
-        {state.plano && <p className="mt-2 font-semibold text-[var(--sp-brand)] dark:text-sky-100">Plano atual de {formatPlanoDuracao(state.plano)}</p>}
-      </section>
+      <PageHeading
+        eyebrow="Plano bíblico"
+        title={mode === "change" ? "Alterar plano bíblico" : "Criar plano bíblico"}
+        description={mode === "change" ? "Ao trocar o plano, escolha como deseja tratar o progresso atual." : "Escolha a duração para iniciar seu plano personalizado."}
+        detail={state.plano ? `Plano atual de ${formatPlanoDuracao(state.plano)}` : undefined}
+      />
       {notice && <StatusNotice>{notice}</StatusNotice>}
       <PlanSetupForm mode={mode} onSubmit={handleSubmit} submitLabel={mode === "change" ? "Salvar alteração" : "Criar plano"} />
     </div>

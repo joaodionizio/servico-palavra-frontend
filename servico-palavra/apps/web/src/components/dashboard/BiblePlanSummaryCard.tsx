@@ -1,3 +1,4 @@
+import { Progress } from "@/components/ui/Progress";
 import { PlanEndDate } from "@/components/plano-biblico/PlanEndDate";
 import { LinkButton } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -52,9 +53,7 @@ export function BiblePlanSummaryCard({ plano, leituraHoje, loading = false, mess
         {completed ? "Plano concluído." : dailyReading ? `Próxima leitura: ${dailyReading.leitura}` : "Continue seu cronograma quando puder."}
       </p>
       <PlanEndDate date={plano.dataFimPrevista} className="mt-2 text-sm text-slate-600 dark:text-slate-300" />
-      <div className="mt-5 h-3 overflow-hidden rounded-full bg-blue-50 dark:bg-slate-800" role="progressbar" aria-label="Progresso do plano bíblico" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress)}>
-        <div className="h-3 rounded-full bg-gradient-to-r from-[#004B87] to-[#FFCC00] transition-[width] duration-500 motion-reduce:transition-none" style={{ width: `${progress}%` }} />
-      </div>
+      <div className="mt-5"><Progress value={progress} label="Progresso do plano bíblico" /></div>
       <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <span className="text-sm font-bold uppercase tracking-wider text-gray-500 dark:text-slate-300">{Math.round(progress)}% concluído</span>
         <LinkButton href="/app/cronograma" variant="secondary" className="w-full sm:w-auto">

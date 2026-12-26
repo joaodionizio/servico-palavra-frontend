@@ -3,6 +3,7 @@ import { OperationalPerformance } from "@/components/OperationalPerformance";
 import { MaintenanceBoundary } from "@/components/auth/MaintenanceBoundary";
 import { AuthProvider } from "@/hooks/useAuth";
 import "./globals.css";
+import "./tokens.css";
 import "./design-system.css";
 import "./responsive-hardening.css";
 import "./admin-experience.css";

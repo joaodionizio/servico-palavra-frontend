@@ -3,6 +3,8 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Button, LinkButton } from "@/components/ui/Button";
+import { Field } from "@/components/ui/Field";
+import { Input } from "@/components/ui/Input";
 import { ApiError } from "@/lib/api";
 import {
   createAdminConteudo,
@@ -370,16 +372,21 @@ export function ContentForm({ mode = "create", conteudoId }: ContentFormProps) {
 
         {materiais.map((material, index) => (
           <div key={index} className="grid gap-3 rounded-xl border border-gray-100 bg-gray-50 p-4 md:grid-cols-2">
-            <input value={material.titulo} onChange={(event) => updateMaterial(index, "titulo", event.target.value)} placeholder="Título do material" required className="rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm outline-none focus:border-[#004B87]" />
-            <select value={material.tipo} onChange={(event) => updateMaterial(index, "tipo", event.target.value)} className="rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm outline-none focus:border-[#004B87]">
-              {TIPO_MATERIAL_APOIO_OPTIONS.map((option) => (
-                <option key={option.value} value={option.value}>
-                  {option.label}
-                </option>
-              ))}
-            </select>
-            <input type="url" value={material.url} onChange={(event) => updateMaterial(index, "url", event.target.value)} placeholder="https://..." required className="rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm outline-none focus:border-[#004B87] md:col-span-2" />
-            <input value={material.descricao} onChange={(event) => updateMaterial(index, "descricao", event.target.value)} placeholder="Descrição opcional" className="rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm outline-none focus:border-[#004B87] md:col-span-2" />
+            <Input label={`Título do material ${index + 1}`} value={material.titulo}
+              onChange={(event) => updateMaterial(index, "titulo", event.target.value)} required />
+            <Field label={`Tipo do material ${index + 1}`}>
+              {(attributes) => <select {...attributes} value={material.tipo} onChange={(event) => updateMaterial(index, "tipo", event.target.value)}>
+                {TIPO_MATERIAL_APOIO_OPTIONS.map((option) => (
+                  <option key={option.value} value={option.value}>{option.label}</option>
+                ))}
+              </select>}
+            </Field>
+            <Field label={`URL do material ${index + 1}`}>
+              {(attributes) => <input {...attributes} type="url" value={material.url} onChange={(event) => updateMaterial(index, "url", event.target.value)} placeholder="https://..." required />}
+            </Field>
+            <Field label={`Descrição do material ${index + 1} (opcional)`}>
+              {(attributes) => <input {...attributes} value={material.descricao} onChange={(event) => updateMaterial(index, "descricao", event.target.value)} />}
+            </Field>
             <div className="flex flex-wrap items-center justify-between gap-3 md:col-span-2">
               <Button type="button" variant="ghost" onClick={() => removeMaterial(index)}>
                 Remover

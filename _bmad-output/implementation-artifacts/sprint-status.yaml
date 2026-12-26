@@ -1,5 +1,5 @@
 project: servico-palavra-frontend
-updated: 2026-12-23
+updated: 2026-12-25
 workflow: bmad-lite
 
 stories:
@@ -56,3 +56,8 @@ stories:
     priority: P1
     status: review
     title: "Observabilidade geral e resiliência controlada"
+
+  entrega-4.2-design-system:
+    priority: P1
+    status: done
+    title: "Fundação visual e componentes compartilhados V12"

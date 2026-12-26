@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 
 type BaseProps = {
   children: ReactNode;
-  variant?: "primary" | "secondary" | "ghost" | "gold";
+  variant?: "primary" | "secondary" | "ghost" | "gold" | "danger";
   className?: string;
 };
 
@@ -21,10 +21,11 @@ const variants = {
   primary: "ui-button-primary",
   secondary: "ui-button-secondary",
   ghost: "ui-button-ghost",
-  gold: "ui-button-gold"
+  gold: "ui-button-gold",
+  danger: "ui-button-danger"
 };
 
-const base = "ui-control inline-flex items-center justify-center rounded-full px-5 py-3 text-sm font-bold disabled:cursor-not-allowed disabled:opacity-60";
+const base = "ui-control inline-flex items-center justify-center px-5 py-3 text-sm font-bold disabled:cursor-not-allowed disabled:opacity-60";
 
 export function Button({ children, variant = "primary", className, loading = false, loadingLabel, disabled, ...props }: ButtonProps) {
   return (

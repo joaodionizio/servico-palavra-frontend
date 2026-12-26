@@ -1,6 +1,7 @@
 "use client";
 
 import { NavigationLink } from "@/components/layout/NavigationLink";
+import { IconButton } from "@/components/ui/IconButton";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useAuth } from "@/hooks/useAuth";
@@ -53,6 +54,25 @@ function getRailPreferenceSnapshot() {
   }
 }
 
+const THEME_CHANGE_EVENT = "servico-palavra-theme-change";
+
+function subscribeTheme(onChange: () => void) {
+  window.addEventListener(THEME_CHANGE_EVENT, onChange);
+  window.addEventListener("storage", onChange);
+  return () => {
+    window.removeEventListener(THEME_CHANGE_EVENT, onChange);
+    window.removeEventListener("storage", onChange);
+  };
+}
+
+function getDarkThemeSnapshot() {
+  return document.documentElement.classList.contains("dark");
+}
+
+function getServerThemeSnapshot() {
+  return false;
+}
+
 function getServerRailPreferenceSnapshot() {
   return false;
 }
@@ -62,6 +82,7 @@ export function AppShell({ children, admin = false }: { children: React.ReactNod
   const { signOut, usuario } = useAuth();
   const showAdminLink = admin || hasAdminRole(usuario?.roles);
   const [menuOpen, setMenuOpen] = useState(false);
+  const darkTheme = useSyncExternalStore(subscribeTheme, getDarkThemeSnapshot, getServerThemeSnapshot);
   const railCollapsed = useSyncExternalStore(subscribeRailPreference, getRailPreferenceSnapshot, getServerRailPreferenceSnapshot);
   const [signingOut, setSigningOut] = useState(false);
   const [logoutError, setLogoutError] = useState<string | null>(null);
@@ -139,6 +160,7 @@ export function AppShell({ children, admin = false }: { children: React.ReactNod
   function toggleTheme() {
     const nextDark = !document.documentElement.classList.contains("dark");
     document.documentElement.classList.toggle("dark", nextDark);
+    window.dispatchEvent(new Event(THEME_CHANGE_EVENT));
     try { window.localStorage.setItem("servico-palavra-theme", nextDark ? "dark" : "light"); } catch {}
   }
 
@@ -177,14 +199,14 @@ export function AppShell({ children, admin = false }: { children: React.ReactNod
           );
         })}
         {showAdminLink && (
-          <NavigationLink href="/app/admin/conteudos" className={admin || pathname.includes("/admin") ? "active" : ""} onClick={closeMenu}>
+          <NavigationLink href="/app/admin/conteudos" aria-current={pathname.includes("/admin") ? "page" : undefined} className={admin || pathname.includes("/admin") ? "active" : ""} onClick={closeMenu}>
             <span aria-hidden="true">□</span><b>Admin</b>
           </NavigationLink>
         )}
       </nav>
       <div className="app-rail-actions">
         {logoutError && <p role="alert" className="px-3 py-2 text-sm text-red-700 dark:text-red-300">{logoutError}</p>}
-        <button type="button" onClick={toggleTheme} aria-label="Alternar tema">
+        <button type="button" onClick={toggleTheme} aria-label={darkTheme ? "Modo claro" : "Modo escuro"}>
           <span aria-hidden="true" className="dark:hidden">◐</span>
           <span className="dark:hidden">Modo escuro</span>
           <span aria-hidden="true" className="hidden dark:inline">☀</span>
@@ -214,7 +236,8 @@ export function AppShell({ children, admin = false }: { children: React.ReactNod
       </header>
 
       <aside ref={drawerRef} id="app-navigation-drawer" className={`app-rail ${menuOpen ? "open" : ""}`} aria-label="Menu da aplicação">
-        <button type="button" className="app-rail-toggle" onClick={toggleRail} aria-label={railCollapsed ? "Expandir menu" : "Recolher menu"} title={railCollapsed ? "Expandir menu" : "Recolher menu"}>{railCollapsed ? "›" : "‹"}</button>
+        <IconButton className="app-rail-toggle" onClick={toggleRail}
+          label={railCollapsed ? "Expandir menu" : "Recolher menu"} icon={railCollapsed ? "›" : "‹"} />
         <NavigationLink href="/app" className="app-rail-brand" onClick={closeMenu}>
           <BrandEyebrow variant="onBlue" className="text-xl font-semibold" />
           <strong>{admin ? "Admin Serviço da Palavra" : "Serviço da Palavra"}</strong>

@@ -105,9 +105,8 @@ export function PlanSetupForm({ mode = "create", onSubmit, submitLabel }: PlanSe
               key={value}
               type="button"
               onClick={() => selectDuration(value)}
-              className={`rounded-xl border px-4 py-4 text-sm font-bold transition-all hover:-translate-y-0.5 ${
-                duracao === value ? "border-[#FFCC00] bg-yellow-50 text-[#004B87] shadow-sm" : "border-gray-100 bg-white text-gray-500 hover:bg-blue-50 hover:text-[#004B87]"
-              }`}
+              aria-pressed={duracao === value}
+              className="ui-choice text-sm"
             >
               {label}
             </button>
@@ -123,11 +122,7 @@ export function PlanSetupForm({ mode = "create", onSubmit, submitLabel }: PlanSe
                   type="button"
                   onClick={() => setUnidadePersonalizada(unidade)}
                   aria-pressed={unidadePersonalizada === unidade}
-                  className={`rounded-xl border px-5 py-3 text-sm font-bold transition-all ${
-                    unidadePersonalizada === unidade
-                      ? "border-[#FFCC00] bg-yellow-50 text-[#004B87] shadow-sm"
-                      : "border-gray-100 bg-white text-gray-500 hover:bg-blue-50 hover:text-[#004B87]"
-                  }`}
+                  className="ui-choice text-sm"
                 >
                   {unidade === "meses" ? "Meses" : "Anos"}
                 </button>
@@ -152,18 +147,16 @@ export function PlanSetupForm({ mode = "create", onSubmit, submitLabel }: PlanSe
             <button
               type="button"
               onClick={() => setManterProgresso(true)}
-              className={`rounded-xl border px-5 py-4 text-left font-bold shadow-sm ${
-                manterProgresso ? "border-[#FFCC00] bg-yellow-50 text-[#004B87]" : "border-gray-100 bg-white text-gray-500 transition-all hover:bg-blue-50 hover:text-[#004B87]"
-              }`}
+              aria-pressed={manterProgresso}
+              className="ui-choice text-left"
             >
               Continuar de onde parei
             </button>
             <button
               type="button"
               onClick={() => setManterProgresso(false)}
-              className={`rounded-xl border px-5 py-4 text-left font-bold shadow-sm ${
-                !manterProgresso ? "border-[#FFCC00] bg-yellow-50 text-[#004B87]" : "border-gray-100 bg-white text-gray-500 transition-all hover:bg-blue-50 hover:text-[#004B87]"
-              }`}
+              aria-pressed={!manterProgresso}
+              className="ui-choice text-left"
             >
               Recomeçar do início
             </button>
