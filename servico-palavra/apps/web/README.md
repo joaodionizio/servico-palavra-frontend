@@ -1,5 +1,9 @@
 # Servico da Palavra Web
 
+[RC V14 · configuração e critérios de aceitação](../../docs/RC-V14.md)
+
+Manter a recuperação desabilitada e separar builds de teste do build com proxy integrado.
+
 Frontend V2 da plataforma **Servico da Palavra — Plataforma de Formacao Biblica e Espiritual**.
 
 Este app e somente frontend. Ele nao cria backend, nao usa Supabase e nao acessa banco direto. A integracao acontece por uma API ASP.NET Core externa.

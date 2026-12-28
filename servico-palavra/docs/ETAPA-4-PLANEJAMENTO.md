@@ -1,6 +1,6 @@
 # Etapa 4 — Proposta de redesign do Serviço da Palavra
 
-**Estado atual:** V12 aprovado pelo proprietário e Etapa 4.1 encerrada. A fundação da 4.2 está em revisão técnica. As direções abaixo são o histórico do planejamento. Consulte [comparação V12](ETAPA-4.2-COMPARACAO-V12.md) e [Design System](DESIGN-SYSTEM.md).
+**Estado local:** identidade V14 preservada. As Etapas 4.5 e 4.6 têm evidências locais de plano e formações. A 4.7 cobre perfil e administração. Consulte o relatório de encerramento local para os resultados e limites. A homologação física móvel permanece pendente de autorização. As direções abaixo são o histórico do planejamento. Consulte [comparação V12](ETAPA-4.2-COMPARACAO-V12.md) e [Design System](DESIGN-SYSTEM.md).
 
 **Story de planejamento:** `etapa-4-redesign-experiencia`
 
@@ -97,7 +97,25 @@ A direção A é a primeira candidata para discussão pela prioridade dada à le
 - Validar autenticação, revogação, CSRF, 401/403/429/503, isolamento, histórico, contingência de contratos e recuperação desabilitada. Reaproveitar testes existentes e acrescentar regressões específicas.
 - **Aceite:** revisão visual do proprietário, revisão de acessibilidade, evidências locais comparáveis e gates pertinentes aprovados. Verificar espaço antes e depois de builds e ambientes conforme a política de armazenamento.
 
+### Auditoria integral pré-publicação
+
+Após concluir as implementações restantes e antes da publicação, auditar integralmente frontend e backend. Registrar a story compartilhada, o inventário e as dependências de cada remoção.
+
+- Identificar código morto ou inalcançável, componentes, funções, classes, métodos e dependências sem uso. Verificar rotas por convenção, reflexão, configuração, scripts e demais referências indiretas.
+- Revisar duplicações, recursos, imagens, fontes, estilos obsoletos, resíduos de versões e do redesign, configurações e scripts abandonados.
+- Medir requisições, renderizações, consultas e processamento antes de corrigir gargalos. Revisar arquitetura, manutenção e organização nos dois repositórios.
+- Preservar funcionalidades temporariamente desabilitadas, inclusive a recuperação de senha. Fundamentar cada remoção com análise estática, dinâmica e testes de regressão. Alterações de contrato ou schema dependem de autorização específica.
+- **Aceite:** inventário rastreável de achados e decisões, correções autorizadas verificadas, testes relevantes aprovados e pendências justificadas. Preservar compatibilidade e reversão independente.
+
+### Revisão geral pré-publicação
+
+Após o saneamento, revisar todas as etapas anteriores quanto a segurança, desempenho, arquitetura, funcionalidade, acessibilidade e qualidade visual. Reunir evidências de ambos os repositórios e a matriz de pendências. A meta é 100/100 conforme os pesos aprovados, com pontuação fundamentada em evidências e homologação. Registrar limites e critérios não atendidos.
+
+**Aceite:** revisão integrada documentada, regressões resolvidas e gates pertinentes aprovados. Homologação física móvel e avaliação independente permanecem exigências de validação futura autorizada.
+
 ### 4.10 — Publicação controlada
+
+[RC V14](RC-V14.md) em preparação local. Publicação, integração remota e mudanças de infraestrutura continuam bloqueadas.
 
 - Preparar inventário de versões, ordem de integração, plano de reversão por aplicação e critérios de interrupção. Manter compatibilidade com clientes antigos; nenhuma migration prevista.
 - A publicação das Etapas 3 e 4 será conjunta e depende de autorização final explícita. Preferir backend compatível primeiro, seguido do frontend; conferir configuração de proxy confiável e proteção de sessão antes da janela autorizada.
@@ -107,7 +125,7 @@ A direção A é a primeira candidata para discussão pela prioridade dada à le
 
 O frontend concentra a implementação visual. O backend mantém os contratos e proteções da 3.8; alterações de API ou schema exigem story compartilhada e aprovação separada. O resumo e o cronograma mantêm fallback para rota ausente, sem ocultar 401, 403, 429 ou 503. A reversão isolada do frontend deve preservar a segurança de sessão e CSRF; versões antigas que repetem escrita automaticamente exigem revisão antes de uso.
 
-Ordem: auditoria e aprovação visual → componentes → jornadas → refinamento → validação integrada → autorização de publicação conjunta. Cada entrega terá critérios e evidências próprios. Não compartilhar respostas pessoais em cache nem ampliar prefetch sem medir impacto.
+Ordem: auditoria e aprovação visual → componentes → jornadas → refinamento → validação integrada → auditoria integral pré-publicação → revisão geral → autorização de publicação conjunta. Cada entrega terá critérios e evidências próprios. Não compartilhar respostas pessoais em cache nem ampliar prefetch sem medir impacto.
 
 ## Riscos e recursos
 

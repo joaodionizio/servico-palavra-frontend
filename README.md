@@ -1,8 +1,12 @@
 # Serviço da Palavra — Frontend
 
+[Release Candidate V14 · 4.10](servico-palavra/docs/RC-V14.md) · [Roadmap](servico-palavra/docs/ROADMAP.md)
+
+Preparação local das Etapas 3 e 4. Recuperação de senha desabilitada. A publicação depende de homologação e autorização explícita.
+
 Frontend da plataforma **Serviço da Palavra**, uma aplicação web full stack voltada à formação bíblica e espiritual.
 
-A aplicação foi desenvolvida com **Next.js, React e TypeScript** e consome uma API REST própria construída em **ASP.NET Core (.NET 8)**.
+A aplicação foi desenvolvida com **Next.js, React e TypeScript** e consome uma API REST própria construída em **ASP.NET Core (.NET 10)**.
 
 ## 🚀 Tecnologias
 
@@ -34,7 +38,7 @@ Entre as funcionalidades implementadas estão:
 
 O backend da aplicação foi desenvolvido separadamente utilizando:
 
-* ASP.NET Core (.NET 8)
+* ASP.NET Core (.NET 10)
 * Entity Framework Core
 * PostgreSQL
 * ASP.NET Core Identity
