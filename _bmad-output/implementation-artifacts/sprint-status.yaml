@@ -61,3 +61,8 @@ stories:
     priority: P1
     status: done
     title: "Fundação visual e componentes compartilhados V12"
+
+  entrega-4.3-autenticacao:
+    priority: P1
+    status: review
+    title: "Autenticação com fotografia institucional V12"

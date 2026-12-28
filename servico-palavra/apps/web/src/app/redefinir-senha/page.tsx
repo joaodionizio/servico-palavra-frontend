@@ -4,6 +4,8 @@ import { RecoveryUnavailable } from "@/components/auth/RecoveryUnavailable";
 import { ResetPasswordForm } from "@/components/auth/ResetPasswordForm";
 import { passwordRecoveryEnabled } from "@/lib/passwordRecovery";
 
+export const metadata = { title: "Redefinição de senha | Serviço da Palavra" };
+
 export default function ResetPasswordPage() {
   return (
     <RecoveryAuthShell>

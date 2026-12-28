@@ -51,6 +51,10 @@ const nextConfig: NextConfig = {
         ]
       },
       {
+        source: "/auth-assets/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }]
+      },
+      {
         source: "/redefinir-senha",
         headers: [
           { key: "Referrer-Policy", value: "no-referrer" },

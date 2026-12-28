@@ -150,7 +150,7 @@ export function ResetPasswordForm() {
   }
 
   return (
-    <form ref={formElement} noValidate onSubmit={handleSubmit} className="recovery-form flex flex-col justify-center p-8 md:p-12">
+    <form ref={formElement} method="post" noValidate onSubmit={handleSubmit} className="recovery-form flex flex-col justify-center p-8 md:p-12">
       <p className="text-xs font-bold uppercase tracking-[0.28em] text-[#D3A900]">Recuperação</p>
       <h2 className="mt-3 text-3xl font-black tracking-tight text-[#003A70]">Crie uma nova senha</h2>
       <p className="mt-2 text-slate-500">Escolha uma senha forte para voltar a acessar sua conta.</p>
