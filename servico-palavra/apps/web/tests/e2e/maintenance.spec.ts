@@ -25,7 +25,7 @@ test("maintenance during CSRF preparation avoids automatic retries or writes", a
   });
   await page.goto("/login");
   await page.getByLabel("Endereço de e-mail").fill("teste@example.invalid");
-  await page.getByPlaceholder("Sua senha").fill("SenhaTeste123");
+  await page.getByLabel("Sua senha", { exact: true }).fill("SenhaTeste123");
   await page.getByRole("button", { name: "Entrar" }).click();
   await expect(page.getByRole("heading", { name: "Serviço em manutenção" })).toBeVisible();
   await expect(page).toHaveURL(/\/login$/);

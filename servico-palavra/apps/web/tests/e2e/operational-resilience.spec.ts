@@ -1,6 +1,6 @@
 import { expect, test, type Page, type Route } from "@playwright/test";
 
-const origin = "http://127.0.0.1:3103";
+const origin = `http://127.0.0.1:${process.env.TEST_SESSION_PORT ?? "3103"}`;
 
 async function setup(page: Page, handler: (route: Route, method: string) => Promise<void>) {
   await page.route(`${origin}/api/backend/**`, async route => {

@@ -151,7 +151,7 @@ async function mockApi(page: Page, authenticated = true, options: MockApiOptions
 
 async function submitLogin(page: Page) {
   await page.getByLabel("Endereço de e-mail").fill("teste@example.com");
-  await page.getByPlaceholder("Sua senha").fill("senha-teste");
+  await page.getByLabel("Sua senha", { exact: true }).fill("senha-teste");
   await page.getByRole("button", { name: "Entrar" }).click();
 }
 
@@ -165,7 +165,7 @@ async function signIn(page: Page) {
   await page.goto("/login");
   await submitLogin(page);
   await expect(page).toHaveURL(/\/app(?:$|[/?#])/, { timeout: 10_000 });
-  await expect(page.getByRole("heading", { name: "Sua jornada de formação" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /^Olá, / })).toBeVisible();
   return stats;
 }
 
@@ -263,7 +263,7 @@ test("login apresenta e-mail e senha com preenchimento automático e validação
   const stats = await mockApi(page, false);
   await page.goto("/login");
   const email = page.getByLabel("Endereço de e-mail");
-  const password = page.getByLabel("Senha", { exact: true });
+  const password = page.getByLabel("Sua senha", { exact: true });
   const submit = page.getByRole("button", { name: "Entrar" });
 
   await expect(email).toHaveAttribute("placeholder", "voce@exemplo.com");
@@ -308,7 +308,7 @@ test("logout navega apenas com sucesso e preserva sessao em falhas", async ({ pa
   const stats = await mockApi(page, true, { logoutFailures: 1 });
   await page.goto("/login");
   await page.getByLabel("Endereço de e-mail").fill("teste@example.com");
-  await page.getByPlaceholder("Sua senha").fill("senha-teste");
+  await page.getByLabel("Sua senha", { exact: true }).fill("senha-teste");
   await page.getByRole("button", { name: "Entrar" }).click();
   await expect(page).toHaveURL(/\/app(?:$|[/?#])/, { timeout: 10_000 });
 
@@ -525,7 +525,7 @@ for (const { status, message, attempts } of [
     });
     await page.goto("/app/dashboard");
     await expect(page.getByRole("status").filter({ hasText: message })).toBeVisible();
-    await expect(page.getByRole("heading", { name: "Sua jornada de formação" })).toHaveCount(0);
+    await expect(page.getByRole("heading", { name: /^Olá, / })).toHaveCount(0);
     await expect(page).toHaveURL("/app/dashboard");
     if (status === 429) await expect(page.getByRole("button", { name: "Tentar novamente" })).toBeDisabled();
     expect(calls).toBe(attempts);
