@@ -1,14 +1,6 @@
 import type { Conteudo } from "@/types/conteudo";
 import type { DiaPlanoBiblico, PlanoBiblico } from "@/types/planoBiblico";
 
-export type Dashboard = {
-  continuarAssistindo: Conteudo[];
-  ultimasFormacoes: Conteudo[];
-  favoritos: Conteudo[];
-  recomendados: Conteudo[];
-  planoBiblicoAtivo?: PlanoBiblico | null;
-};
-
 export type ConteudoComProgresso = Conteudo & {
   progresso?: number;
   ultimoAcessoEm?: string | null;

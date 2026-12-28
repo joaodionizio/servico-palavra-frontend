@@ -219,18 +219,18 @@ async function mockApi(page: Page, options: MockOptions = {}) {
 async function signIn(page: Page) {
   await page.goto("/login");
   await page.getByLabel("Endereço de e-mail").fill("teste@example.com");
-  await page.getByPlaceholder("Sua senha").fill("senha-teste");
+  await page.getByLabel("Sua senha", { exact: true }).fill("senha-teste");
   await page.getByRole("button", { name: "Entrar" }).click();
   await expect(page).toHaveURL(/\/app(?:$|[/?#])/, { timeout: 10_000 });
-  await expect(page.getByRole("heading", { name: "Sua jornada de formação" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /^Olá, / })).toBeVisible();
 }
 
 function getDayOneScheduleButton(page: Page) {
-  return page.locator(".schedule-row").filter({ hasText: "Dia 1" }).getByRole("button");
+  return page.locator('.sp-upcoming li[data-day="1"]').getByRole("button");
 }
 
 function getDayTwoRow(page: Page) {
-  return page.locator(".schedule-row").filter({ hasText: "Dia 2" });
+  return page.locator('.sp-upcoming li[data-day="2"]');
 }
 
 test("usa o resumo e cronograma aditivos e atualiza a próxima leitura", async ({ page }) => {
@@ -263,10 +263,10 @@ test("cria sem enviar data inicial e exibe a data civil retornada pela API", asy
     duracaoMeses: 0
   });
   await expect(page).toHaveURL(/\/app\/plano-biblico$/);
-  const startDate = page.locator("time[datetime='2026-10-29']");
+  const startDate = page.locator('.sp-page-heading time[datetime="2026-10-29"]');
   await expect(startDate).toHaveText("29/10/2026");
   await expect(startDate).toHaveAttribute("datetime", "2026-10-29");
-  await expect(getDayTwoRow(page).getByText("2026-10-30", { exact: true })).toBeVisible();
+  await expect(getDayTwoRow(page).locator('time[datetime="2026-10-30"]')).toBeVisible();
 });
 
 test("concluir leitura preserva datas e reconcilia progresso sem recarregar a página", async ({ page }) => {
@@ -275,7 +275,7 @@ test("concluir leitura preserva datas e reconcilia progresso sem recarregar a p�
   await page.goto("/app/plano-biblico");
 
   const dayTwoRow = getDayTwoRow(page);
-  await expect(dayTwoRow.getByText("2026-10-30", { exact: true })).toBeVisible();
+  await expect(dayTwoRow.locator('time[datetime="2026-10-30"]')).toBeVisible();
 
   const scheduleButton = getDayOneScheduleButton(page);
   await scheduleButton.click();
@@ -286,7 +286,7 @@ test("concluir leitura preserva datas e reconcilia progresso sem recarregar a p�
 
   const successNotice = page.locator('.status-notice[role="status"]');
   await expect(successNotice).toContainText("Leitura concluída.");
-  await expect(dayTwoRow.getByText("2026-10-30", { exact: true })).toBeVisible();
+  await expect(dayTwoRow.locator('time[datetime="2026-10-30"]')).toBeVisible();
   expect(api.getScheduleGets()).toBeGreaterThanOrEqual(2);
 });
 
@@ -345,6 +345,6 @@ test("falha ao concluir leitura restaura estado anterior e anuncia erro", async 
   const errorNotice = page.locator('.status-notice[role="alert"]');
   await expect(errorNotice).toContainText("Falha simulada ao concluir a leitura.");
   await expect(getDayOneScheduleButton(page)).toBeEnabled();
-  await expect(getDayOneScheduleButton(page)).toContainText("Concluir");
-  await expect(dayTwoRow.getByText("2026-10-30", { exact: true })).toBeVisible();
+  await expect(getDayOneScheduleButton(page)).toHaveAccessibleName(/Concluir leitura/);
+  await expect(dayTwoRow.locator('time[datetime="2026-10-30"]')).toBeVisible();
 });

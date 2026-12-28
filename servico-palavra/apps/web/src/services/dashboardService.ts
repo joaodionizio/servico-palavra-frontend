@@ -1,6 +1,6 @@
 import { readCalendarioAtrasos } from "@/lib/planoBiblico";
 import { api } from "@/lib/api";
-import type { CategoriaConteudo, Conteudo, OrigemConteudo, TipoConteudo } from "@/types/conteudo";
+import type { CategoriaConteudo, OrigemConteudo, TipoConteudo } from "@/types/conteudo";
 import type { ConteudoComProgresso, DashboardEstatisticas, DashboardMe } from "@/types/dashboard";
 import type { DiaPlanoBiblico, DuracaoPlano, PlanoBiblico } from "@/types/planoBiblico";
 

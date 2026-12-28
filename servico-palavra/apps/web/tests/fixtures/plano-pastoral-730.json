@@ -1,0 +1,6572 @@
+[
+  {
+    "id": "dia-1",
+    "diaNumero": 1,
+    "mesNumero": 1,
+    "leiturasTexto": "1 Jo\u00E3o 1, 1 Jo\u00E3o 2, Salmos 1",
+    "salmoNumero": 1,
+    "concluido": false,
+    "dataPrevista": "2026-01-01"
+  },
+  {
+    "id": "dia-2",
+    "diaNumero": 2,
+    "mesNumero": 1,
+    "leiturasTexto": "1 Jo\u00E3o 3, 1 Jo\u00E3o 4, Salmos 2",
+    "salmoNumero": 2,
+    "concluido": false,
+    "dataPrevista": "2026-01-02"
+  },
+  {
+    "id": "dia-3",
+    "diaNumero": 3,
+    "mesNumero": 1,
+    "leiturasTexto": "1 Jo\u00E3o 5, 1 Jo\u00E3o 1, Salmos 3",
+    "salmoNumero": 3,
+    "concluido": false,
+    "dataPrevista": "2026-01-03"
+  },
+  {
+    "id": "dia-4",
+    "diaNumero": 4,
+    "mesNumero": 1,
+    "leiturasTexto": "1 Jo\u00E3o 2, 1 Jo\u00E3o 3, Salmos 4",
+    "salmoNumero": 4,
+    "concluido": false,
+    "dataPrevista": "2026-01-04"
+  },
+  {
+    "id": "dia-5",
+    "diaNumero": 5,
+    "mesNumero": 1,
+    "leiturasTexto": "1 Jo\u00E3o 4, 1 Jo\u00E3o 5, Salmos 5",
+    "salmoNumero": 5,
+    "concluido": false,
+    "dataPrevista": "2026-01-05"
+  },
+  {
+    "id": "dia-6",
+    "diaNumero": 6,
+    "mesNumero": 1,
+    "leiturasTexto": "Jo\u00E3o 1, Salmos 6",
+    "salmoNumero": 6,
+    "concluido": false,
+    "dataPrevista": "2026-01-06"
+  },
+  {
+    "id": "dia-7",
+    "diaNumero": 7,
+    "mesNumero": 1,
+    "leiturasTexto": "Jo\u00E3o 2, Salmos 7",
+    "salmoNumero": 7,
+    "concluido": false,
+    "dataPrevista": "2026-01-07"
+  },
+  {
+    "id": "dia-8",
+    "diaNumero": 8,
+    "mesNumero": 1,
+    "leiturasTexto": "Jo\u00E3o 3, Salmos 8",
+    "salmoNumero": 8,
+    "concluido": false,
+    "dataPrevista": "2026-01-08"
+  },
+  {
+    "id": "dia-9",
+    "diaNumero": 9,
+    "mesNumero": 1,
+    "leiturasTexto": "Jo\u00E3o 4, Salmos 9",
+    "salmoNumero": 9,
+    "concluido": false,
+    "dataPrevista": "2026-01-09"
+  },
+  {
+    "id": "dia-10",
+    "diaNumero": 10,
+    "mesNumero": 1,
+    "leiturasTexto": "Jo\u00E3o 5, Salmos 10",
+    "salmoNumero": 10,
+    "concluido": false,
+    "dataPrevista": "2026-01-10"
+  },
+  {
+    "id": "dia-11",
+    "diaNumero": 11,
+    "mesNumero": 1,
+    "leiturasTexto": "Jo\u00E3o 6, Salmos 11",
+    "salmoNumero": 11,
+    "concluido": false,
+    "dataPrevista": "2026-01-11"
+  },
+  {
+    "id": "dia-12",
+    "diaNumero": 12,
+    "mesNumero": 1,
+    "leiturasTexto": "Jo\u00E3o 7, Salmos 12",
+    "salmoNumero": 12,
+    "concluido": false,
+    "dataPrevista": "2026-01-12"
+  },
+  {
+    "id": "dia-13",
+    "diaNumero": 13,
+    "mesNumero": 1,
+    "leiturasTexto": "Jo\u00E3o 8, Salmos 13",
+    "salmoNumero": 13,
+    "concluido": false,
+    "dataPrevista": "2026-01-13"
+  },
+  {
+    "id": "dia-14",
+    "diaNumero": 14,
+    "mesNumero": 1,
+    "leiturasTexto": "Jo\u00E3o 9, Salmos 14",
+    "salmoNumero": 14,
+    "concluido": false,
+    "dataPrevista": "2026-01-14"
+  },
+  {
+    "id": "dia-15",
+    "diaNumero": 15,
+    "mesNumero": 1,
+    "leiturasTexto": "Jo\u00E3o 10, Salmos 15",
+    "salmoNumero": 15,
+    "concluido": false,
+    "dataPrevista": "2026-01-15"
+  },
+  {
+    "id": "dia-16",
+    "diaNumero": 16,
+    "mesNumero": 1,
+    "leiturasTexto": "Jo\u00E3o 11, Salmos 16",
+    "salmoNumero": 16,
+    "concluido": false,
+    "dataPrevista": "2026-01-16"
+  },
+  {
+    "id": "dia-17",
+    "diaNumero": 17,
+    "mesNumero": 1,
+    "leiturasTexto": "Jo\u00E3o 12, Salmos 17",
+    "salmoNumero": 17,
+    "concluido": false,
+    "dataPrevista": "2026-01-17"
+  },
+  {
+    "id": "dia-18",
+    "diaNumero": 18,
+    "mesNumero": 1,
+    "leiturasTexto": "Jo\u00E3o 13, Salmos 18",
+    "salmoNumero": 18,
+    "concluido": false,
+    "dataPrevista": "2026-01-18"
+  },
+  {
+    "id": "dia-19",
+    "diaNumero": 19,
+    "mesNumero": 1,
+    "leiturasTexto": "Jo\u00E3o 14, Salmos 19",
+    "salmoNumero": 19,
+    "concluido": false,
+    "dataPrevista": "2026-01-19"
+  },
+  {
+    "id": "dia-20",
+    "diaNumero": 20,
+    "mesNumero": 1,
+    "leiturasTexto": "Jo\u00E3o 15, Salmos 20",
+    "salmoNumero": 20,
+    "concluido": false,
+    "dataPrevista": "2026-01-20"
+  },
+  {
+    "id": "dia-21",
+    "diaNumero": 21,
+    "mesNumero": 1,
+    "leiturasTexto": "Jo\u00E3o 16, Salmos 21",
+    "salmoNumero": 21,
+    "concluido": false,
+    "dataPrevista": "2026-01-21"
+  },
+  {
+    "id": "dia-22",
+    "diaNumero": 22,
+    "mesNumero": 1,
+    "leiturasTexto": "Jo\u00E3o 17, Salmos 22",
+    "salmoNumero": 22,
+    "concluido": false,
+    "dataPrevista": "2026-01-22"
+  },
+  {
+    "id": "dia-23",
+    "diaNumero": 23,
+    "mesNumero": 1,
+    "leiturasTexto": "Jo\u00E3o 18, Salmos 23",
+    "salmoNumero": 23,
+    "concluido": false,
+    "dataPrevista": "2026-01-23"
+  },
+  {
+    "id": "dia-24",
+    "diaNumero": 24,
+    "mesNumero": 1,
+    "leiturasTexto": "Jo\u00E3o 19, Salmos 24",
+    "salmoNumero": 24,
+    "concluido": false,
+    "dataPrevista": "2026-01-24"
+  },
+  {
+    "id": "dia-25",
+    "diaNumero": 25,
+    "mesNumero": 1,
+    "leiturasTexto": "Jo\u00E3o 20, Salmos 25",
+    "salmoNumero": 25,
+    "concluido": false,
+    "dataPrevista": "2026-01-25"
+  },
+  {
+    "id": "dia-26",
+    "diaNumero": 26,
+    "mesNumero": 1,
+    "leiturasTexto": "Jo\u00E3o 21, Salmos 26",
+    "salmoNumero": 26,
+    "concluido": false,
+    "dataPrevista": "2026-01-26"
+  },
+  {
+    "id": "dia-27",
+    "diaNumero": 27,
+    "mesNumero": 1,
+    "leiturasTexto": "Marcos 1, Salmos 27",
+    "salmoNumero": 27,
+    "concluido": false,
+    "dataPrevista": "2026-01-27"
+  },
+  {
+    "id": "dia-28",
+    "diaNumero": 28,
+    "mesNumero": 1,
+    "leiturasTexto": "Marcos 2, Salmos 28",
+    "salmoNumero": 28,
+    "concluido": false,
+    "dataPrevista": "2026-01-28"
+  },
+  {
+    "id": "dia-29",
+    "diaNumero": 29,
+    "mesNumero": 1,
+    "leiturasTexto": "Marcos 3, Salmos 29",
+    "salmoNumero": 29,
+    "concluido": false,
+    "dataPrevista": "2026-01-29"
+  },
+  {
+    "id": "dia-30",
+    "diaNumero": 30,
+    "mesNumero": 1,
+    "leiturasTexto": "Marcos 4, Salmos 30",
+    "salmoNumero": 30,
+    "concluido": false,
+    "dataPrevista": "2026-01-30"
+  },
+  {
+    "id": "dia-31",
+    "diaNumero": 31,
+    "mesNumero": 2,
+    "leiturasTexto": "Marcos 5, Salmos 31",
+    "salmoNumero": 31,
+    "concluido": false,
+    "dataPrevista": "2026-01-31"
+  },
+  {
+    "id": "dia-32",
+    "diaNumero": 32,
+    "mesNumero": 2,
+    "leiturasTexto": "Marcos 6, Salmos 32",
+    "salmoNumero": 32,
+    "concluido": false,
+    "dataPrevista": "2026-02-01"
+  },
+  {
+    "id": "dia-33",
+    "diaNumero": 33,
+    "mesNumero": 2,
+    "leiturasTexto": "Marcos 7, Salmos 33",
+    "salmoNumero": 33,
+    "concluido": false,
+    "dataPrevista": "2026-02-02"
+  },
+  {
+    "id": "dia-34",
+    "diaNumero": 34,
+    "mesNumero": 2,
+    "leiturasTexto": "Marcos 8, Salmos 34",
+    "salmoNumero": 34,
+    "concluido": false,
+    "dataPrevista": "2026-02-03"
+  },
+  {
+    "id": "dia-35",
+    "diaNumero": 35,
+    "mesNumero": 2,
+    "leiturasTexto": "Marcos 9, Salmos 35",
+    "salmoNumero": 35,
+    "concluido": false,
+    "dataPrevista": "2026-02-04"
+  },
+  {
+    "id": "dia-36",
+    "diaNumero": 36,
+    "mesNumero": 2,
+    "leiturasTexto": "Marcos 10, Salmos 36",
+    "salmoNumero": 36,
+    "concluido": false,
+    "dataPrevista": "2026-02-05"
+  },
+  {
+    "id": "dia-37",
+    "diaNumero": 37,
+    "mesNumero": 2,
+    "leiturasTexto": "Marcos 11, Salmos 37",
+    "salmoNumero": 37,
+    "concluido": false,
+    "dataPrevista": "2026-02-06"
+  },
+  {
+    "id": "dia-38",
+    "diaNumero": 38,
+    "mesNumero": 2,
+    "leiturasTexto": "Marcos 12, Salmos 38",
+    "salmoNumero": 38,
+    "concluido": false,
+    "dataPrevista": "2026-02-07"
+  },
+  {
+    "id": "dia-39",
+    "diaNumero": 39,
+    "mesNumero": 2,
+    "leiturasTexto": "Marcos 13, Salmos 39",
+    "salmoNumero": 39,
+    "concluido": false,
+    "dataPrevista": "2026-02-08"
+  },
+  {
+    "id": "dia-40",
+    "diaNumero": 40,
+    "mesNumero": 2,
+    "leiturasTexto": "Marcos 14, Salmos 40",
+    "salmoNumero": 40,
+    "concluido": false,
+    "dataPrevista": "2026-02-09"
+  },
+  {
+    "id": "dia-41",
+    "diaNumero": 41,
+    "mesNumero": 2,
+    "leiturasTexto": "Marcos 15, Salmos 41",
+    "salmoNumero": 41,
+    "concluido": false,
+    "dataPrevista": "2026-02-10"
+  },
+  {
+    "id": "dia-42",
+    "diaNumero": 42,
+    "mesNumero": 2,
+    "leiturasTexto": "Marcos 16, Salmos 42",
+    "salmoNumero": 42,
+    "concluido": false,
+    "dataPrevista": "2026-02-11"
+  },
+  {
+    "id": "dia-43",
+    "diaNumero": 43,
+    "mesNumero": 2,
+    "leiturasTexto": "G\u00E1latas 1, Salmos 43",
+    "salmoNumero": 43,
+    "concluido": false,
+    "dataPrevista": "2026-02-12"
+  },
+  {
+    "id": "dia-44",
+    "diaNumero": 44,
+    "mesNumero": 2,
+    "leiturasTexto": "G\u00E1latas 2, Salmos 44",
+    "salmoNumero": 44,
+    "concluido": false,
+    "dataPrevista": "2026-02-13"
+  },
+  {
+    "id": "dia-45",
+    "diaNumero": 45,
+    "mesNumero": 2,
+    "leiturasTexto": "G\u00E1latas 3, Salmos 45",
+    "salmoNumero": 45,
+    "concluido": false,
+    "dataPrevista": "2026-02-14"
+  },
+  {
+    "id": "dia-46",
+    "diaNumero": 46,
+    "mesNumero": 2,
+    "leiturasTexto": "G\u00E1latas 4, Salmos 46",
+    "salmoNumero": 46,
+    "concluido": false,
+    "dataPrevista": "2026-02-15"
+  },
+  {
+    "id": "dia-47",
+    "diaNumero": 47,
+    "mesNumero": 2,
+    "leiturasTexto": "G\u00E1latas 5, Salmos 47",
+    "salmoNumero": 47,
+    "concluido": false,
+    "dataPrevista": "2026-02-16"
+  },
+  {
+    "id": "dia-48",
+    "diaNumero": 48,
+    "mesNumero": 2,
+    "leiturasTexto": "G\u00E1latas 6, Salmos 48",
+    "salmoNumero": 48,
+    "concluido": false,
+    "dataPrevista": "2026-02-17"
+  },
+  {
+    "id": "dia-49",
+    "diaNumero": 49,
+    "mesNumero": 2,
+    "leiturasTexto": "Ef\u00E9sios 1, Salmos 49",
+    "salmoNumero": 49,
+    "concluido": false,
+    "dataPrevista": "2026-02-18"
+  },
+  {
+    "id": "dia-50",
+    "diaNumero": 50,
+    "mesNumero": 2,
+    "leiturasTexto": "Ef\u00E9sios 2, Salmos 50",
+    "salmoNumero": 50,
+    "concluido": false,
+    "dataPrevista": "2026-02-19"
+  },
+  {
+    "id": "dia-51",
+    "diaNumero": 51,
+    "mesNumero": 2,
+    "leiturasTexto": "Ef\u00E9sios 3, Salmos 51",
+    "salmoNumero": 51,
+    "concluido": false,
+    "dataPrevista": "2026-02-20"
+  },
+  {
+    "id": "dia-52",
+    "diaNumero": 52,
+    "mesNumero": 2,
+    "leiturasTexto": "Ef\u00E9sios 4, Salmos 52",
+    "salmoNumero": 52,
+    "concluido": false,
+    "dataPrevista": "2026-02-21"
+  },
+  {
+    "id": "dia-53",
+    "diaNumero": 53,
+    "mesNumero": 2,
+    "leiturasTexto": "Ef\u00E9sios 5, Salmos 53",
+    "salmoNumero": 53,
+    "concluido": false,
+    "dataPrevista": "2026-02-22"
+  },
+  {
+    "id": "dia-54",
+    "diaNumero": 54,
+    "mesNumero": 2,
+    "leiturasTexto": "Ef\u00E9sios 6, Salmos 54",
+    "salmoNumero": 54,
+    "concluido": false,
+    "dataPrevista": "2026-02-23"
+  },
+  {
+    "id": "dia-55",
+    "diaNumero": 55,
+    "mesNumero": 2,
+    "leiturasTexto": "Filipenses 1, Salmos 55",
+    "salmoNumero": 55,
+    "concluido": false,
+    "dataPrevista": "2026-02-24"
+  },
+  {
+    "id": "dia-56",
+    "diaNumero": 56,
+    "mesNumero": 2,
+    "leiturasTexto": "Filipenses 2, Salmos 56",
+    "salmoNumero": 56,
+    "concluido": false,
+    "dataPrevista": "2026-02-25"
+  },
+  {
+    "id": "dia-57",
+    "diaNumero": 57,
+    "mesNumero": 2,
+    "leiturasTexto": "Filipenses 3, Salmos 57",
+    "salmoNumero": 57,
+    "concluido": false,
+    "dataPrevista": "2026-02-26"
+  },
+  {
+    "id": "dia-58",
+    "diaNumero": 58,
+    "mesNumero": 2,
+    "leiturasTexto": "Filipenses 4, Salmos 58",
+    "salmoNumero": 58,
+    "concluido": false,
+    "dataPrevista": "2026-02-27"
+  },
+  {
+    "id": "dia-59",
+    "diaNumero": 59,
+    "mesNumero": 2,
+    "leiturasTexto": "Colossenses 1, Salmos 59",
+    "salmoNumero": 59,
+    "concluido": false,
+    "dataPrevista": "2026-02-28"
+  },
+  {
+    "id": "dia-60",
+    "diaNumero": 60,
+    "mesNumero": 2,
+    "leiturasTexto": "Colossenses 2, Salmos 60",
+    "salmoNumero": 60,
+    "concluido": false,
+    "dataPrevista": "2026-03-01"
+  },
+  {
+    "id": "dia-61",
+    "diaNumero": 61,
+    "mesNumero": 3,
+    "leiturasTexto": "Colossenses 3, Salmos 61",
+    "salmoNumero": 61,
+    "concluido": false,
+    "dataPrevista": "2026-03-02"
+  },
+  {
+    "id": "dia-62",
+    "diaNumero": 62,
+    "mesNumero": 3,
+    "leiturasTexto": "Colossenses 4, Salmos 62",
+    "salmoNumero": 62,
+    "concluido": false,
+    "dataPrevista": "2026-03-03"
+  },
+  {
+    "id": "dia-63",
+    "diaNumero": 63,
+    "mesNumero": 3,
+    "leiturasTexto": "1 Tessalonicenses 1, Salmos 63",
+    "salmoNumero": 63,
+    "concluido": false,
+    "dataPrevista": "2026-03-04"
+  },
+  {
+    "id": "dia-64",
+    "diaNumero": 64,
+    "mesNumero": 3,
+    "leiturasTexto": "1 Tessalonicenses 2, Salmos 64",
+    "salmoNumero": 64,
+    "concluido": false,
+    "dataPrevista": "2026-03-05"
+  },
+  {
+    "id": "dia-65",
+    "diaNumero": 65,
+    "mesNumero": 3,
+    "leiturasTexto": "1 Tessalonicenses 3, Salmos 65",
+    "salmoNumero": 65,
+    "concluido": false,
+    "dataPrevista": "2026-03-06"
+  },
+  {
+    "id": "dia-66",
+    "diaNumero": 66,
+    "mesNumero": 3,
+    "leiturasTexto": "1 Tessalonicenses 4, Salmos 66",
+    "salmoNumero": 66,
+    "concluido": false,
+    "dataPrevista": "2026-03-07"
+  },
+  {
+    "id": "dia-67",
+    "diaNumero": 67,
+    "mesNumero": 3,
+    "leiturasTexto": "1 Tessalonicenses 5, Salmos 67",
+    "salmoNumero": 67,
+    "concluido": false,
+    "dataPrevista": "2026-03-08"
+  },
+  {
+    "id": "dia-68",
+    "diaNumero": 68,
+    "mesNumero": 3,
+    "leiturasTexto": "2 Tessalonicenses 1, Salmos 68",
+    "salmoNumero": 68,
+    "concluido": false,
+    "dataPrevista": "2026-03-09"
+  },
+  {
+    "id": "dia-69",
+    "diaNumero": 69,
+    "mesNumero": 3,
+    "leiturasTexto": "2 Tessalonicenses 2, Salmos 69",
+    "salmoNumero": 69,
+    "concluido": false,
+    "dataPrevista": "2026-03-10"
+  },
+  {
+    "id": "dia-70",
+    "diaNumero": 70,
+    "mesNumero": 3,
+    "leiturasTexto": "2 Tessalonicenses 3, 1 Tim\u00F3teo 1, Salmos 70",
+    "salmoNumero": 70,
+    "concluido": false,
+    "dataPrevista": "2026-03-11"
+  },
+  {
+    "id": "dia-71",
+    "diaNumero": 71,
+    "mesNumero": 3,
+    "leiturasTexto": "1 Tim\u00F3teo 2, 1 Tim\u00F3teo 3, Salmos 71",
+    "salmoNumero": 71,
+    "concluido": false,
+    "dataPrevista": "2026-03-12"
+  },
+  {
+    "id": "dia-72",
+    "diaNumero": 72,
+    "mesNumero": 3,
+    "leiturasTexto": "1 Tim\u00F3teo 4, Salmos 72",
+    "salmoNumero": 72,
+    "concluido": false,
+    "dataPrevista": "2026-03-13"
+  },
+  {
+    "id": "dia-73",
+    "diaNumero": 73,
+    "mesNumero": 3,
+    "leiturasTexto": "1 Tim\u00F3teo 5, Salmos 73",
+    "salmoNumero": 73,
+    "concluido": false,
+    "dataPrevista": "2026-03-14"
+  },
+  {
+    "id": "dia-74",
+    "diaNumero": 74,
+    "mesNumero": 3,
+    "leiturasTexto": "1 Tim\u00F3teo 6, 2 Tim\u00F3teo 1, Salmos 74",
+    "salmoNumero": 74,
+    "concluido": false,
+    "dataPrevista": "2026-03-15"
+  },
+  {
+    "id": "dia-75",
+    "diaNumero": 75,
+    "mesNumero": 3,
+    "leiturasTexto": "2 Tim\u00F3teo 2, Salmos 75",
+    "salmoNumero": 75,
+    "concluido": false,
+    "dataPrevista": "2026-03-16"
+  },
+  {
+    "id": "dia-76",
+    "diaNumero": 76,
+    "mesNumero": 3,
+    "leiturasTexto": "2 Tim\u00F3teo 3, 2 Tim\u00F3teo 4, Salmos 76",
+    "salmoNumero": 76,
+    "concluido": false,
+    "dataPrevista": "2026-03-17"
+  },
+  {
+    "id": "dia-77",
+    "diaNumero": 77,
+    "mesNumero": 3,
+    "leiturasTexto": "Tito 1, Tito 2, Salmos 77",
+    "salmoNumero": 77,
+    "concluido": false,
+    "dataPrevista": "2026-03-18"
+  },
+  {
+    "id": "dia-78",
+    "diaNumero": 78,
+    "mesNumero": 3,
+    "leiturasTexto": "Tito 3, Salmos 78",
+    "salmoNumero": 78,
+    "concluido": false,
+    "dataPrevista": "2026-03-19"
+  },
+  {
+    "id": "dia-79",
+    "diaNumero": 79,
+    "mesNumero": 3,
+    "leiturasTexto": "Fil\u00EAmon 1, Salmos 79",
+    "salmoNumero": 79,
+    "concluido": false,
+    "dataPrevista": "2026-03-20"
+  },
+  {
+    "id": "dia-80",
+    "diaNumero": 80,
+    "mesNumero": 3,
+    "leiturasTexto": "Lucas 1, Salmos 80",
+    "salmoNumero": 80,
+    "concluido": false,
+    "dataPrevista": "2026-03-21"
+  },
+  {
+    "id": "dia-81",
+    "diaNumero": 81,
+    "mesNumero": 3,
+    "leiturasTexto": "Lucas 2, Salmos 81",
+    "salmoNumero": 81,
+    "concluido": false,
+    "dataPrevista": "2026-03-22"
+  },
+  {
+    "id": "dia-82",
+    "diaNumero": 82,
+    "mesNumero": 3,
+    "leiturasTexto": "Lucas 3, Salmos 82",
+    "salmoNumero": 82,
+    "concluido": false,
+    "dataPrevista": "2026-03-23"
+  },
+  {
+    "id": "dia-83",
+    "diaNumero": 83,
+    "mesNumero": 3,
+    "leiturasTexto": "Lucas 4, Salmos 83",
+    "salmoNumero": 83,
+    "concluido": false,
+    "dataPrevista": "2026-03-24"
+  },
+  {
+    "id": "dia-84",
+    "diaNumero": 84,
+    "mesNumero": 3,
+    "leiturasTexto": "Lucas 5, Salmos 84",
+    "salmoNumero": 84,
+    "concluido": false,
+    "dataPrevista": "2026-03-25"
+  },
+  {
+    "id": "dia-85",
+    "diaNumero": 85,
+    "mesNumero": 3,
+    "leiturasTexto": "Lucas 6, Salmos 85",
+    "salmoNumero": 85,
+    "concluido": false,
+    "dataPrevista": "2026-03-26"
+  },
+  {
+    "id": "dia-86",
+    "diaNumero": 86,
+    "mesNumero": 3,
+    "leiturasTexto": "Lucas 7, Salmos 86",
+    "salmoNumero": 86,
+    "concluido": false,
+    "dataPrevista": "2026-03-27"
+  },
+  {
+    "id": "dia-87",
+    "diaNumero": 87,
+    "mesNumero": 3,
+    "leiturasTexto": "Lucas 8, Salmos 87",
+    "salmoNumero": 87,
+    "concluido": false,
+    "dataPrevista": "2026-03-28"
+  },
+  {
+    "id": "dia-88",
+    "diaNumero": 88,
+    "mesNumero": 3,
+    "leiturasTexto": "Lucas 9, Salmos 88",
+    "salmoNumero": 88,
+    "concluido": false,
+    "dataPrevista": "2026-03-29"
+  },
+  {
+    "id": "dia-89",
+    "diaNumero": 89,
+    "mesNumero": 3,
+    "leiturasTexto": "Lucas 10, Salmos 89",
+    "salmoNumero": 89,
+    "concluido": false,
+    "dataPrevista": "2026-03-30"
+  },
+  {
+    "id": "dia-90",
+    "diaNumero": 90,
+    "mesNumero": 3,
+    "leiturasTexto": "Lucas 11, Salmos 90",
+    "salmoNumero": 90,
+    "concluido": false,
+    "dataPrevista": "2026-03-31"
+  },
+  {
+    "id": "dia-91",
+    "diaNumero": 91,
+    "mesNumero": 4,
+    "leiturasTexto": "Lucas 12, Salmos 91",
+    "salmoNumero": 91,
+    "concluido": false,
+    "dataPrevista": "2026-04-01"
+  },
+  {
+    "id": "dia-92",
+    "diaNumero": 92,
+    "mesNumero": 4,
+    "leiturasTexto": "Lucas 13, Salmos 92",
+    "salmoNumero": 92,
+    "concluido": false,
+    "dataPrevista": "2026-04-02"
+  },
+  {
+    "id": "dia-93",
+    "diaNumero": 93,
+    "mesNumero": 4,
+    "leiturasTexto": "Lucas 14, Salmos 93",
+    "salmoNumero": 93,
+    "concluido": false,
+    "dataPrevista": "2026-04-03"
+  },
+  {
+    "id": "dia-94",
+    "diaNumero": 94,
+    "mesNumero": 4,
+    "leiturasTexto": "Lucas 15, Salmos 94",
+    "salmoNumero": 94,
+    "concluido": false,
+    "dataPrevista": "2026-04-04"
+  },
+  {
+    "id": "dia-95",
+    "diaNumero": 95,
+    "mesNumero": 4,
+    "leiturasTexto": "Lucas 16, Salmos 95",
+    "salmoNumero": 95,
+    "concluido": false,
+    "dataPrevista": "2026-04-05"
+  },
+  {
+    "id": "dia-96",
+    "diaNumero": 96,
+    "mesNumero": 4,
+    "leiturasTexto": "Lucas 17, Salmos 96",
+    "salmoNumero": 96,
+    "concluido": false,
+    "dataPrevista": "2026-04-06"
+  },
+  {
+    "id": "dia-97",
+    "diaNumero": 97,
+    "mesNumero": 4,
+    "leiturasTexto": "Lucas 18, Salmos 97",
+    "salmoNumero": 97,
+    "concluido": false,
+    "dataPrevista": "2026-04-07"
+  },
+  {
+    "id": "dia-98",
+    "diaNumero": 98,
+    "mesNumero": 4,
+    "leiturasTexto": "Lucas 19, Salmos 98",
+    "salmoNumero": 98,
+    "concluido": false,
+    "dataPrevista": "2026-04-08"
+  },
+  {
+    "id": "dia-99",
+    "diaNumero": 99,
+    "mesNumero": 4,
+    "leiturasTexto": "Lucas 20, Salmos 99",
+    "salmoNumero": 99,
+    "concluido": false,
+    "dataPrevista": "2026-04-09"
+  },
+  {
+    "id": "dia-100",
+    "diaNumero": 100,
+    "mesNumero": 4,
+    "leiturasTexto": "Lucas 21, Salmos 100",
+    "salmoNumero": 100,
+    "concluido": false,
+    "dataPrevista": "2026-04-10"
+  },
+  {
+    "id": "dia-101",
+    "diaNumero": 101,
+    "mesNumero": 4,
+    "leiturasTexto": "Lucas 22, Salmos 101",
+    "salmoNumero": 101,
+    "concluido": false,
+    "dataPrevista": "2026-04-11"
+  },
+  {
+    "id": "dia-102",
+    "diaNumero": 102,
+    "mesNumero": 4,
+    "leiturasTexto": "Lucas 23, Salmos 102",
+    "salmoNumero": 102,
+    "concluido": false,
+    "dataPrevista": "2026-04-12"
+  },
+  {
+    "id": "dia-103",
+    "diaNumero": 103,
+    "mesNumero": 4,
+    "leiturasTexto": "Lucas 24, Salmos 103",
+    "salmoNumero": 103,
+    "concluido": false,
+    "dataPrevista": "2026-04-13"
+  },
+  {
+    "id": "dia-104",
+    "diaNumero": 104,
+    "mesNumero": 4,
+    "leiturasTexto": "Atos 1, Salmos 104",
+    "salmoNumero": 104,
+    "concluido": false,
+    "dataPrevista": "2026-04-14"
+  },
+  {
+    "id": "dia-105",
+    "diaNumero": 105,
+    "mesNumero": 4,
+    "leiturasTexto": "Atos 2, Salmos 105",
+    "salmoNumero": 105,
+    "concluido": false,
+    "dataPrevista": "2026-04-15"
+  },
+  {
+    "id": "dia-106",
+    "diaNumero": 106,
+    "mesNumero": 4,
+    "leiturasTexto": "Atos 3, Salmos 106",
+    "salmoNumero": 106,
+    "concluido": false,
+    "dataPrevista": "2026-04-16"
+  },
+  {
+    "id": "dia-107",
+    "diaNumero": 107,
+    "mesNumero": 4,
+    "leiturasTexto": "Atos 4, Salmos 107",
+    "salmoNumero": 107,
+    "concluido": false,
+    "dataPrevista": "2026-04-17"
+  },
+  {
+    "id": "dia-108",
+    "diaNumero": 108,
+    "mesNumero": 4,
+    "leiturasTexto": "Atos 5, Salmos 108",
+    "salmoNumero": 108,
+    "concluido": false,
+    "dataPrevista": "2026-04-18"
+  },
+  {
+    "id": "dia-109",
+    "diaNumero": 109,
+    "mesNumero": 4,
+    "leiturasTexto": "Atos 6, Salmos 109",
+    "salmoNumero": 109,
+    "concluido": false,
+    "dataPrevista": "2026-04-19"
+  },
+  {
+    "id": "dia-110",
+    "diaNumero": 110,
+    "mesNumero": 4,
+    "leiturasTexto": "Atos 7, Salmos 110",
+    "salmoNumero": 110,
+    "concluido": false,
+    "dataPrevista": "2026-04-20"
+  },
+  {
+    "id": "dia-111",
+    "diaNumero": 111,
+    "mesNumero": 4,
+    "leiturasTexto": "Atos 8, Salmos 111",
+    "salmoNumero": 111,
+    "concluido": false,
+    "dataPrevista": "2026-04-21"
+  },
+  {
+    "id": "dia-112",
+    "diaNumero": 112,
+    "mesNumero": 4,
+    "leiturasTexto": "Atos 9, Salmos 112",
+    "salmoNumero": 112,
+    "concluido": false,
+    "dataPrevista": "2026-04-22"
+  },
+  {
+    "id": "dia-113",
+    "diaNumero": 113,
+    "mesNumero": 4,
+    "leiturasTexto": "Atos 10, Salmos 113",
+    "salmoNumero": 113,
+    "concluido": false,
+    "dataPrevista": "2026-04-23"
+  },
+  {
+    "id": "dia-114",
+    "diaNumero": 114,
+    "mesNumero": 4,
+    "leiturasTexto": "Atos 11, Salmos 114",
+    "salmoNumero": 114,
+    "concluido": false,
+    "dataPrevista": "2026-04-24"
+  },
+  {
+    "id": "dia-115",
+    "diaNumero": 115,
+    "mesNumero": 4,
+    "leiturasTexto": "Atos 12, Salmos 115",
+    "salmoNumero": 115,
+    "concluido": false,
+    "dataPrevista": "2026-04-25"
+  },
+  {
+    "id": "dia-116",
+    "diaNumero": 116,
+    "mesNumero": 4,
+    "leiturasTexto": "Atos 13, Salmos 116",
+    "salmoNumero": 116,
+    "concluido": false,
+    "dataPrevista": "2026-04-26"
+  },
+  {
+    "id": "dia-117",
+    "diaNumero": 117,
+    "mesNumero": 4,
+    "leiturasTexto": "Atos 14, Salmos 117",
+    "salmoNumero": 117,
+    "concluido": false,
+    "dataPrevista": "2026-04-27"
+  },
+  {
+    "id": "dia-118",
+    "diaNumero": 118,
+    "mesNumero": 4,
+    "leiturasTexto": "Atos 15, Salmos 118",
+    "salmoNumero": 118,
+    "concluido": false,
+    "dataPrevista": "2026-04-28"
+  },
+  {
+    "id": "dia-119",
+    "diaNumero": 119,
+    "mesNumero": 4,
+    "leiturasTexto": "Atos 16, Salmos 119",
+    "salmoNumero": 119,
+    "concluido": false,
+    "dataPrevista": "2026-04-29"
+  },
+  {
+    "id": "dia-120",
+    "diaNumero": 120,
+    "mesNumero": 4,
+    "leiturasTexto": "Atos 17, Salmos 120",
+    "salmoNumero": 120,
+    "concluido": false,
+    "dataPrevista": "2026-04-30"
+  },
+  {
+    "id": "dia-121",
+    "diaNumero": 121,
+    "mesNumero": 5,
+    "leiturasTexto": "Atos 18, Salmos 121",
+    "salmoNumero": 121,
+    "concluido": false,
+    "dataPrevista": "2026-05-01"
+  },
+  {
+    "id": "dia-122",
+    "diaNumero": 122,
+    "mesNumero": 5,
+    "leiturasTexto": "Atos 19, Salmos 122",
+    "salmoNumero": 122,
+    "concluido": false,
+    "dataPrevista": "2026-05-02"
+  },
+  {
+    "id": "dia-123",
+    "diaNumero": 123,
+    "mesNumero": 5,
+    "leiturasTexto": "Atos 20, Salmos 123",
+    "salmoNumero": 123,
+    "concluido": false,
+    "dataPrevista": "2026-05-03"
+  },
+  {
+    "id": "dia-124",
+    "diaNumero": 124,
+    "mesNumero": 5,
+    "leiturasTexto": "Atos 21, Salmos 124",
+    "salmoNumero": 124,
+    "concluido": false,
+    "dataPrevista": "2026-05-04"
+  },
+  {
+    "id": "dia-125",
+    "diaNumero": 125,
+    "mesNumero": 5,
+    "leiturasTexto": "Atos 22, Salmos 125",
+    "salmoNumero": 125,
+    "concluido": false,
+    "dataPrevista": "2026-05-05"
+  },
+  {
+    "id": "dia-126",
+    "diaNumero": 126,
+    "mesNumero": 5,
+    "leiturasTexto": "Atos 23, Salmos 126",
+    "salmoNumero": 126,
+    "concluido": false,
+    "dataPrevista": "2026-05-06"
+  },
+  {
+    "id": "dia-127",
+    "diaNumero": 127,
+    "mesNumero": 5,
+    "leiturasTexto": "Atos 24, Salmos 127",
+    "salmoNumero": 127,
+    "concluido": false,
+    "dataPrevista": "2026-05-07"
+  },
+  {
+    "id": "dia-128",
+    "diaNumero": 128,
+    "mesNumero": 5,
+    "leiturasTexto": "Atos 25, Salmos 128",
+    "salmoNumero": 128,
+    "concluido": false,
+    "dataPrevista": "2026-05-08"
+  },
+  {
+    "id": "dia-129",
+    "diaNumero": 129,
+    "mesNumero": 5,
+    "leiturasTexto": "Atos 26, Salmos 129",
+    "salmoNumero": 129,
+    "concluido": false,
+    "dataPrevista": "2026-05-09"
+  },
+  {
+    "id": "dia-130",
+    "diaNumero": 130,
+    "mesNumero": 5,
+    "leiturasTexto": "Atos 27, Salmos 130",
+    "salmoNumero": 130,
+    "concluido": false,
+    "dataPrevista": "2026-05-10"
+  },
+  {
+    "id": "dia-131",
+    "diaNumero": 131,
+    "mesNumero": 5,
+    "leiturasTexto": "Atos 28, Salmos 131",
+    "salmoNumero": 131,
+    "concluido": false,
+    "dataPrevista": "2026-05-11"
+  },
+  {
+    "id": "dia-132",
+    "diaNumero": 132,
+    "mesNumero": 5,
+    "leiturasTexto": "Romanos 1, Salmos 132",
+    "salmoNumero": 132,
+    "concluido": false,
+    "dataPrevista": "2026-05-12"
+  },
+  {
+    "id": "dia-133",
+    "diaNumero": 133,
+    "mesNumero": 5,
+    "leiturasTexto": "Romanos 2, Salmos 133",
+    "salmoNumero": 133,
+    "concluido": false,
+    "dataPrevista": "2026-05-13"
+  },
+  {
+    "id": "dia-134",
+    "diaNumero": 134,
+    "mesNumero": 5,
+    "leiturasTexto": "Romanos 3, Salmos 134",
+    "salmoNumero": 134,
+    "concluido": false,
+    "dataPrevista": "2026-05-14"
+  },
+  {
+    "id": "dia-135",
+    "diaNumero": 135,
+    "mesNumero": 5,
+    "leiturasTexto": "Romanos 4, Salmos 135",
+    "salmoNumero": 135,
+    "concluido": false,
+    "dataPrevista": "2026-05-15"
+  },
+  {
+    "id": "dia-136",
+    "diaNumero": 136,
+    "mesNumero": 5,
+    "leiturasTexto": "Romanos 5, Salmos 136",
+    "salmoNumero": 136,
+    "concluido": false,
+    "dataPrevista": "2026-05-16"
+  },
+  {
+    "id": "dia-137",
+    "diaNumero": 137,
+    "mesNumero": 5,
+    "leiturasTexto": "Romanos 6, Salmos 137",
+    "salmoNumero": 137,
+    "concluido": false,
+    "dataPrevista": "2026-05-17"
+  },
+  {
+    "id": "dia-138",
+    "diaNumero": 138,
+    "mesNumero": 5,
+    "leiturasTexto": "Romanos 7, Salmos 138",
+    "salmoNumero": 138,
+    "concluido": false,
+    "dataPrevista": "2026-05-18"
+  },
+  {
+    "id": "dia-139",
+    "diaNumero": 139,
+    "mesNumero": 5,
+    "leiturasTexto": "Romanos 8, Salmos 139",
+    "salmoNumero": 139,
+    "concluido": false,
+    "dataPrevista": "2026-05-19"
+  },
+  {
+    "id": "dia-140",
+    "diaNumero": 140,
+    "mesNumero": 5,
+    "leiturasTexto": "Romanos 9, Salmos 140",
+    "salmoNumero": 140,
+    "concluido": false,
+    "dataPrevista": "2026-05-20"
+  },
+  {
+    "id": "dia-141",
+    "diaNumero": 141,
+    "mesNumero": 5,
+    "leiturasTexto": "Romanos 10, Salmos 141",
+    "salmoNumero": 141,
+    "concluido": false,
+    "dataPrevista": "2026-05-21"
+  },
+  {
+    "id": "dia-142",
+    "diaNumero": 142,
+    "mesNumero": 5,
+    "leiturasTexto": "Romanos 11, Salmos 142",
+    "salmoNumero": 142,
+    "concluido": false,
+    "dataPrevista": "2026-05-22"
+  },
+  {
+    "id": "dia-143",
+    "diaNumero": 143,
+    "mesNumero": 5,
+    "leiturasTexto": "Romanos 12, Salmos 143",
+    "salmoNumero": 143,
+    "concluido": false,
+    "dataPrevista": "2026-05-23"
+  },
+  {
+    "id": "dia-144",
+    "diaNumero": 144,
+    "mesNumero": 5,
+    "leiturasTexto": "Romanos 13, Salmos 144",
+    "salmoNumero": 144,
+    "concluido": false,
+    "dataPrevista": "2026-05-24"
+  },
+  {
+    "id": "dia-145",
+    "diaNumero": 145,
+    "mesNumero": 5,
+    "leiturasTexto": "Romanos 14, Salmos 145",
+    "salmoNumero": 145,
+    "concluido": false,
+    "dataPrevista": "2026-05-25"
+  },
+  {
+    "id": "dia-146",
+    "diaNumero": 146,
+    "mesNumero": 5,
+    "leiturasTexto": "Romanos 15, Salmos 146",
+    "salmoNumero": 146,
+    "concluido": false,
+    "dataPrevista": "2026-05-26"
+  },
+  {
+    "id": "dia-147",
+    "diaNumero": 147,
+    "mesNumero": 5,
+    "leiturasTexto": "Romanos 16, Salmos 147",
+    "salmoNumero": 147,
+    "concluido": false,
+    "dataPrevista": "2026-05-27"
+  },
+  {
+    "id": "dia-148",
+    "diaNumero": 148,
+    "mesNumero": 5,
+    "leiturasTexto": "Mateus 1, Salmos 148",
+    "salmoNumero": 148,
+    "concluido": false,
+    "dataPrevista": "2026-05-28"
+  },
+  {
+    "id": "dia-149",
+    "diaNumero": 149,
+    "mesNumero": 5,
+    "leiturasTexto": "Mateus 2, Salmos 149",
+    "salmoNumero": 149,
+    "concluido": false,
+    "dataPrevista": "2026-05-29"
+  },
+  {
+    "id": "dia-150",
+    "diaNumero": 150,
+    "mesNumero": 5,
+    "leiturasTexto": "Mateus 3, Salmos 150",
+    "salmoNumero": 150,
+    "concluido": false,
+    "dataPrevista": "2026-05-30"
+  },
+  {
+    "id": "dia-151",
+    "diaNumero": 151,
+    "mesNumero": 6,
+    "leiturasTexto": "Mateus 4",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-05-31"
+  },
+  {
+    "id": "dia-152",
+    "diaNumero": 152,
+    "mesNumero": 6,
+    "leiturasTexto": "Mateus 5",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-06-01"
+  },
+  {
+    "id": "dia-153",
+    "diaNumero": 153,
+    "mesNumero": 6,
+    "leiturasTexto": "Mateus 6",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-06-02"
+  },
+  {
+    "id": "dia-154",
+    "diaNumero": 154,
+    "mesNumero": 6,
+    "leiturasTexto": "Mateus 7",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-06-03"
+  },
+  {
+    "id": "dia-155",
+    "diaNumero": 155,
+    "mesNumero": 6,
+    "leiturasTexto": "Mateus 8",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-06-04"
+  },
+  {
+    "id": "dia-156",
+    "diaNumero": 156,
+    "mesNumero": 6,
+    "leiturasTexto": "Mateus 9",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-06-05"
+  },
+  {
+    "id": "dia-157",
+    "diaNumero": 157,
+    "mesNumero": 6,
+    "leiturasTexto": "Mateus 10",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-06-06"
+  },
+  {
+    "id": "dia-158",
+    "diaNumero": 158,
+    "mesNumero": 6,
+    "leiturasTexto": "Mateus 11",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-06-07"
+  },
+  {
+    "id": "dia-159",
+    "diaNumero": 159,
+    "mesNumero": 6,
+    "leiturasTexto": "Mateus 12",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-06-08"
+  },
+  {
+    "id": "dia-160",
+    "diaNumero": 160,
+    "mesNumero": 6,
+    "leiturasTexto": "Mateus 13",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-06-09"
+  },
+  {
+    "id": "dia-161",
+    "diaNumero": 161,
+    "mesNumero": 6,
+    "leiturasTexto": "Mateus 14",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-06-10"
+  },
+  {
+    "id": "dia-162",
+    "diaNumero": 162,
+    "mesNumero": 6,
+    "leiturasTexto": "Mateus 15",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-06-11"
+  },
+  {
+    "id": "dia-163",
+    "diaNumero": 163,
+    "mesNumero": 6,
+    "leiturasTexto": "Mateus 16",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-06-12"
+  },
+  {
+    "id": "dia-164",
+    "diaNumero": 164,
+    "mesNumero": 6,
+    "leiturasTexto": "Mateus 17",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-06-13"
+  },
+  {
+    "id": "dia-165",
+    "diaNumero": 165,
+    "mesNumero": 6,
+    "leiturasTexto": "Mateus 18",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-06-14"
+  },
+  {
+    "id": "dia-166",
+    "diaNumero": 166,
+    "mesNumero": 6,
+    "leiturasTexto": "Mateus 19",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-06-15"
+  },
+  {
+    "id": "dia-167",
+    "diaNumero": 167,
+    "mesNumero": 6,
+    "leiturasTexto": "Mateus 20",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-06-16"
+  },
+  {
+    "id": "dia-168",
+    "diaNumero": 168,
+    "mesNumero": 6,
+    "leiturasTexto": "Mateus 21",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-06-17"
+  },
+  {
+    "id": "dia-169",
+    "diaNumero": 169,
+    "mesNumero": 6,
+    "leiturasTexto": "Mateus 22",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-06-18"
+  },
+  {
+    "id": "dia-170",
+    "diaNumero": 170,
+    "mesNumero": 6,
+    "leiturasTexto": "Mateus 23",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-06-19"
+  },
+  {
+    "id": "dia-171",
+    "diaNumero": 171,
+    "mesNumero": 6,
+    "leiturasTexto": "Mateus 24",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-06-20"
+  },
+  {
+    "id": "dia-172",
+    "diaNumero": 172,
+    "mesNumero": 6,
+    "leiturasTexto": "Mateus 25",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-06-21"
+  },
+  {
+    "id": "dia-173",
+    "diaNumero": 173,
+    "mesNumero": 6,
+    "leiturasTexto": "Mateus 26",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-06-22"
+  },
+  {
+    "id": "dia-174",
+    "diaNumero": 174,
+    "mesNumero": 6,
+    "leiturasTexto": "Mateus 27",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-06-23"
+  },
+  {
+    "id": "dia-175",
+    "diaNumero": 175,
+    "mesNumero": 6,
+    "leiturasTexto": "Mateus 28",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-06-24"
+  },
+  {
+    "id": "dia-176",
+    "diaNumero": 176,
+    "mesNumero": 6,
+    "leiturasTexto": "1 Cor\u00EDntios 1",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-06-25"
+  },
+  {
+    "id": "dia-177",
+    "diaNumero": 177,
+    "mesNumero": 6,
+    "leiturasTexto": "1 Cor\u00EDntios 2",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-06-26"
+  },
+  {
+    "id": "dia-178",
+    "diaNumero": 178,
+    "mesNumero": 6,
+    "leiturasTexto": "1 Cor\u00EDntios 3",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-06-27"
+  },
+  {
+    "id": "dia-179",
+    "diaNumero": 179,
+    "mesNumero": 6,
+    "leiturasTexto": "1 Cor\u00EDntios 4, 1 Cor\u00EDntios 5, 1 Cor\u00EDntios 6",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-06-28"
+  },
+  {
+    "id": "dia-180",
+    "diaNumero": 180,
+    "mesNumero": 6,
+    "leiturasTexto": "1 Cor\u00EDntios 7",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-06-29"
+  },
+  {
+    "id": "dia-181",
+    "diaNumero": 181,
+    "mesNumero": 7,
+    "leiturasTexto": "1 Cor\u00EDntios 8, 1 Cor\u00EDntios 9",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-06-30"
+  },
+  {
+    "id": "dia-182",
+    "diaNumero": 182,
+    "mesNumero": 7,
+    "leiturasTexto": "1 Cor\u00EDntios 10, 1 Cor\u00EDntios 11",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-07-01"
+  },
+  {
+    "id": "dia-183",
+    "diaNumero": 183,
+    "mesNumero": 7,
+    "leiturasTexto": "1 Cor\u00EDntios 12, 1 Cor\u00EDntios 13",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-07-02"
+  },
+  {
+    "id": "dia-184",
+    "diaNumero": 184,
+    "mesNumero": 7,
+    "leiturasTexto": "1 Cor\u00EDntios 14",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-07-03"
+  },
+  {
+    "id": "dia-185",
+    "diaNumero": 185,
+    "mesNumero": 7,
+    "leiturasTexto": "1 Cor\u00EDntios 15",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-07-04"
+  },
+  {
+    "id": "dia-186",
+    "diaNumero": 186,
+    "mesNumero": 7,
+    "leiturasTexto": "1 Cor\u00EDntios 16, 2 Cor\u00EDntios 1, 2 Cor\u00EDntios 2",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-07-05"
+  },
+  {
+    "id": "dia-187",
+    "diaNumero": 187,
+    "mesNumero": 7,
+    "leiturasTexto": "2 Cor\u00EDntios 3, 2 Cor\u00EDntios 4",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-07-06"
+  },
+  {
+    "id": "dia-188",
+    "diaNumero": 188,
+    "mesNumero": 7,
+    "leiturasTexto": "2 Cor\u00EDntios 5, 2 Cor\u00EDntios 6, 2 Cor\u00EDntios 7",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-07-07"
+  },
+  {
+    "id": "dia-189",
+    "diaNumero": 189,
+    "mesNumero": 7,
+    "leiturasTexto": "2 Cor\u00EDntios 8, 2 Cor\u00EDntios 9, 2 Cor\u00EDntios 10",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-07-08"
+  },
+  {
+    "id": "dia-190",
+    "diaNumero": 190,
+    "mesNumero": 7,
+    "leiturasTexto": "2 Cor\u00EDntios 11, 2 Cor\u00EDntios 12",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-07-09"
+  },
+  {
+    "id": "dia-191",
+    "diaNumero": 191,
+    "mesNumero": 7,
+    "leiturasTexto": "2 Cor\u00EDntios 13, Hebreus 1, Hebreus 2",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-07-10"
+  },
+  {
+    "id": "dia-192",
+    "diaNumero": 192,
+    "mesNumero": 7,
+    "leiturasTexto": "Hebreus 3, Hebreus 4, Hebreus 5",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-07-11"
+  },
+  {
+    "id": "dia-193",
+    "diaNumero": 193,
+    "mesNumero": 7,
+    "leiturasTexto": "Hebreus 6, Hebreus 7",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-07-12"
+  },
+  {
+    "id": "dia-194",
+    "diaNumero": 194,
+    "mesNumero": 7,
+    "leiturasTexto": "Hebreus 8, Hebreus 9",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-07-13"
+  },
+  {
+    "id": "dia-195",
+    "diaNumero": 195,
+    "mesNumero": 7,
+    "leiturasTexto": "Hebreus 10",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-07-14"
+  },
+  {
+    "id": "dia-196",
+    "diaNumero": 196,
+    "mesNumero": 7,
+    "leiturasTexto": "Hebreus 11, Hebreus 12",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-07-15"
+  },
+  {
+    "id": "dia-197",
+    "diaNumero": 197,
+    "mesNumero": 7,
+    "leiturasTexto": "Hebreus 13, Tiago 1",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-07-16"
+  },
+  {
+    "id": "dia-198",
+    "diaNumero": 198,
+    "mesNumero": 7,
+    "leiturasTexto": "Tiago 2, Tiago 3",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-07-17"
+  },
+  {
+    "id": "dia-199",
+    "diaNumero": 199,
+    "mesNumero": 7,
+    "leiturasTexto": "Tiago 4, Tiago 5, 1 Pedro 1",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-07-18"
+  },
+  {
+    "id": "dia-200",
+    "diaNumero": 200,
+    "mesNumero": 7,
+    "leiturasTexto": "1 Pedro 2, 1 Pedro 3",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-07-19"
+  },
+  {
+    "id": "dia-201",
+    "diaNumero": 201,
+    "mesNumero": 7,
+    "leiturasTexto": "1 Pedro 4, 1 Pedro 5, 2 Pedro 1",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-07-20"
+  },
+  {
+    "id": "dia-202",
+    "diaNumero": 202,
+    "mesNumero": 7,
+    "leiturasTexto": "2 Pedro 2, 2 Pedro 3",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-07-21"
+  },
+  {
+    "id": "dia-203",
+    "diaNumero": 203,
+    "mesNumero": 7,
+    "leiturasTexto": "2 Jo\u00E3o 1, 3 Jo\u00E3o 1, Judas 1",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-07-22"
+  },
+  {
+    "id": "dia-204",
+    "diaNumero": 204,
+    "mesNumero": 7,
+    "leiturasTexto": "Apocalipse 1, Apocalipse 2",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-07-23"
+  },
+  {
+    "id": "dia-205",
+    "diaNumero": 205,
+    "mesNumero": 7,
+    "leiturasTexto": "Apocalipse 3, Apocalipse 4, Apocalipse 5",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-07-24"
+  },
+  {
+    "id": "dia-206",
+    "diaNumero": 206,
+    "mesNumero": 7,
+    "leiturasTexto": "Apocalipse 6, Apocalipse 7, Apocalipse 8",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-07-25"
+  },
+  {
+    "id": "dia-207",
+    "diaNumero": 207,
+    "mesNumero": 7,
+    "leiturasTexto": "Apocalipse 9, Apocalipse 10, Apocalipse 11",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-07-26"
+  },
+  {
+    "id": "dia-208",
+    "diaNumero": 208,
+    "mesNumero": 7,
+    "leiturasTexto": "Apocalipse 12, Apocalipse 13, Apocalipse 14",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-07-27"
+  },
+  {
+    "id": "dia-209",
+    "diaNumero": 209,
+    "mesNumero": 7,
+    "leiturasTexto": "Apocalipse 15, Apocalipse 16, Apocalipse 17",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-07-28"
+  },
+  {
+    "id": "dia-210",
+    "diaNumero": 210,
+    "mesNumero": 7,
+    "leiturasTexto": "Apocalipse 18, Apocalipse 19, Apocalipse 20",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-07-29"
+  },
+  {
+    "id": "dia-211",
+    "diaNumero": 211,
+    "mesNumero": 8,
+    "leiturasTexto": "Apocalipse 21, Apocalipse 22",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-07-30"
+  },
+  {
+    "id": "dia-212",
+    "diaNumero": 212,
+    "mesNumero": 8,
+    "leiturasTexto": "1 Jo\u00E3o 1, 1 Jo\u00E3o 2",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-07-31"
+  },
+  {
+    "id": "dia-213",
+    "diaNumero": 213,
+    "mesNumero": 8,
+    "leiturasTexto": "1 Jo\u00E3o 3, 1 Jo\u00E3o 4, 1 Jo\u00E3o 5",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-08-01"
+  },
+  {
+    "id": "dia-214",
+    "diaNumero": 214,
+    "mesNumero": 8,
+    "leiturasTexto": "Jo\u00E3o 1",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-08-02"
+  },
+  {
+    "id": "dia-215",
+    "diaNumero": 215,
+    "mesNumero": 8,
+    "leiturasTexto": "Jo\u00E3o 2",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-08-03"
+  },
+  {
+    "id": "dia-216",
+    "diaNumero": 216,
+    "mesNumero": 8,
+    "leiturasTexto": "Jo\u00E3o 3, Jo\u00E3o 4",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-08-04"
+  },
+  {
+    "id": "dia-217",
+    "diaNumero": 217,
+    "mesNumero": 8,
+    "leiturasTexto": "Jo\u00E3o 5",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-08-05"
+  },
+  {
+    "id": "dia-218",
+    "diaNumero": 218,
+    "mesNumero": 8,
+    "leiturasTexto": "Jo\u00E3o 6",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-08-06"
+  },
+  {
+    "id": "dia-219",
+    "diaNumero": 219,
+    "mesNumero": 8,
+    "leiturasTexto": "Jo\u00E3o 7",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-08-07"
+  },
+  {
+    "id": "dia-220",
+    "diaNumero": 220,
+    "mesNumero": 8,
+    "leiturasTexto": "Jo\u00E3o 8",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-08-08"
+  },
+  {
+    "id": "dia-221",
+    "diaNumero": 221,
+    "mesNumero": 8,
+    "leiturasTexto": "Jo\u00E3o 9",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-08-09"
+  },
+  {
+    "id": "dia-222",
+    "diaNumero": 222,
+    "mesNumero": 8,
+    "leiturasTexto": "Jo\u00E3o 10",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-08-10"
+  },
+  {
+    "id": "dia-223",
+    "diaNumero": 223,
+    "mesNumero": 8,
+    "leiturasTexto": "Jo\u00E3o 11",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-08-11"
+  },
+  {
+    "id": "dia-224",
+    "diaNumero": 224,
+    "mesNumero": 8,
+    "leiturasTexto": "Jo\u00E3o 12",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-08-12"
+  },
+  {
+    "id": "dia-225",
+    "diaNumero": 225,
+    "mesNumero": 8,
+    "leiturasTexto": "Jo\u00E3o 13",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-08-13"
+  },
+  {
+    "id": "dia-226",
+    "diaNumero": 226,
+    "mesNumero": 8,
+    "leiturasTexto": "Jo\u00E3o 14",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-08-14"
+  },
+  {
+    "id": "dia-227",
+    "diaNumero": 227,
+    "mesNumero": 8,
+    "leiturasTexto": "Jo\u00E3o 15",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-08-15"
+  },
+  {
+    "id": "dia-228",
+    "diaNumero": 228,
+    "mesNumero": 8,
+    "leiturasTexto": "Jo\u00E3o 16, Jo\u00E3o 17",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-08-16"
+  },
+  {
+    "id": "dia-229",
+    "diaNumero": 229,
+    "mesNumero": 8,
+    "leiturasTexto": "Jo\u00E3o 18",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-08-17"
+  },
+  {
+    "id": "dia-230",
+    "diaNumero": 230,
+    "mesNumero": 8,
+    "leiturasTexto": "Jo\u00E3o 19, Jo\u00E3o 20",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-08-18"
+  },
+  {
+    "id": "dia-231",
+    "diaNumero": 231,
+    "mesNumero": 8,
+    "leiturasTexto": "Jo\u00E3o 21, Sabedoria 1",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-08-19"
+  },
+  {
+    "id": "dia-232",
+    "diaNumero": 232,
+    "mesNumero": 8,
+    "leiturasTexto": "Sabedoria 2, Sabedoria 3",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-08-20"
+  },
+  {
+    "id": "dia-233",
+    "diaNumero": 233,
+    "mesNumero": 8,
+    "leiturasTexto": "Sabedoria 4, Sabedoria 5, Sabedoria 6",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-08-21"
+  },
+  {
+    "id": "dia-234",
+    "diaNumero": 234,
+    "mesNumero": 8,
+    "leiturasTexto": "Sabedoria 7",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-08-22"
+  },
+  {
+    "id": "dia-235",
+    "diaNumero": 235,
+    "mesNumero": 8,
+    "leiturasTexto": "Sabedoria 8, Sabedoria 9, Sabedoria 10",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-08-23"
+  },
+  {
+    "id": "dia-236",
+    "diaNumero": 236,
+    "mesNumero": 8,
+    "leiturasTexto": "Sabedoria 11, Sabedoria 12",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-08-24"
+  },
+  {
+    "id": "dia-237",
+    "diaNumero": 237,
+    "mesNumero": 8,
+    "leiturasTexto": "Sabedoria 13, Sabedoria 14",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-08-25"
+  },
+  {
+    "id": "dia-238",
+    "diaNumero": 238,
+    "mesNumero": 8,
+    "leiturasTexto": "Sabedoria 15, Sabedoria 16",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-08-26"
+  },
+  {
+    "id": "dia-239",
+    "diaNumero": 239,
+    "mesNumero": 8,
+    "leiturasTexto": "Sabedoria 17, Sabedoria 18",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-08-27"
+  },
+  {
+    "id": "dia-240",
+    "diaNumero": 240,
+    "mesNumero": 8,
+    "leiturasTexto": "Sabedoria 19, Eclesi\u00E1stico 1",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-08-28"
+  },
+  {
+    "id": "dia-241",
+    "diaNumero": 241,
+    "mesNumero": 9,
+    "leiturasTexto": "Eclesi\u00E1stico 2, Eclesi\u00E1stico 3",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-08-29"
+  },
+  {
+    "id": "dia-242",
+    "diaNumero": 242,
+    "mesNumero": 9,
+    "leiturasTexto": "Eclesi\u00E1stico 4, Eclesi\u00E1stico 5",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-08-30"
+  },
+  {
+    "id": "dia-243",
+    "diaNumero": 243,
+    "mesNumero": 9,
+    "leiturasTexto": "Eclesi\u00E1stico 6, Eclesi\u00E1stico 7",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-08-31"
+  },
+  {
+    "id": "dia-244",
+    "diaNumero": 244,
+    "mesNumero": 9,
+    "leiturasTexto": "Eclesi\u00E1stico 8, Eclesi\u00E1stico 9",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-09-01"
+  },
+  {
+    "id": "dia-245",
+    "diaNumero": 245,
+    "mesNumero": 9,
+    "leiturasTexto": "Eclesi\u00E1stico 10",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-09-02"
+  },
+  {
+    "id": "dia-246",
+    "diaNumero": 246,
+    "mesNumero": 9,
+    "leiturasTexto": "Eclesi\u00E1stico 11, Eclesi\u00E1stico 12, Eclesi\u00E1stico 13",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-09-03"
+  },
+  {
+    "id": "dia-247",
+    "diaNumero": 247,
+    "mesNumero": 9,
+    "leiturasTexto": "Eclesi\u00E1stico 14, Eclesi\u00E1stico 15",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-09-04"
+  },
+  {
+    "id": "dia-248",
+    "diaNumero": 248,
+    "mesNumero": 9,
+    "leiturasTexto": "Eclesi\u00E1stico 16, Eclesi\u00E1stico 17",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-09-05"
+  },
+  {
+    "id": "dia-249",
+    "diaNumero": 249,
+    "mesNumero": 9,
+    "leiturasTexto": "Eclesi\u00E1stico 18",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-09-06"
+  },
+  {
+    "id": "dia-250",
+    "diaNumero": 250,
+    "mesNumero": 9,
+    "leiturasTexto": "Eclesi\u00E1stico 19, Eclesi\u00E1stico 20",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-09-07"
+  },
+  {
+    "id": "dia-251",
+    "diaNumero": 251,
+    "mesNumero": 9,
+    "leiturasTexto": "Eclesi\u00E1stico 21, Eclesi\u00E1stico 22",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-09-08"
+  },
+  {
+    "id": "dia-252",
+    "diaNumero": 252,
+    "mesNumero": 9,
+    "leiturasTexto": "Eclesi\u00E1stico 23, Eclesi\u00E1stico 24",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-09-09"
+  },
+  {
+    "id": "dia-253",
+    "diaNumero": 253,
+    "mesNumero": 9,
+    "leiturasTexto": "Eclesi\u00E1stico 25, Eclesi\u00E1stico 26",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-09-10"
+  },
+  {
+    "id": "dia-254",
+    "diaNumero": 254,
+    "mesNumero": 9,
+    "leiturasTexto": "Eclesi\u00E1stico 27",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-09-11"
+  },
+  {
+    "id": "dia-255",
+    "diaNumero": 255,
+    "mesNumero": 9,
+    "leiturasTexto": "Eclesi\u00E1stico 28, Eclesi\u00E1stico 29",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-09-12"
+  },
+  {
+    "id": "dia-256",
+    "diaNumero": 256,
+    "mesNumero": 9,
+    "leiturasTexto": "Eclesi\u00E1stico 30, Eclesi\u00E1stico 31",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-09-13"
+  },
+  {
+    "id": "dia-257",
+    "diaNumero": 257,
+    "mesNumero": 9,
+    "leiturasTexto": "Eclesi\u00E1stico 32, Eclesi\u00E1stico 33",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-09-14"
+  },
+  {
+    "id": "dia-258",
+    "diaNumero": 258,
+    "mesNumero": 9,
+    "leiturasTexto": "Eclesi\u00E1stico 34, Eclesi\u00E1stico 35",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-09-15"
+  },
+  {
+    "id": "dia-259",
+    "diaNumero": 259,
+    "mesNumero": 9,
+    "leiturasTexto": "Eclesi\u00E1stico 36, Eclesi\u00E1stico 37",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-09-16"
+  },
+  {
+    "id": "dia-260",
+    "diaNumero": 260,
+    "mesNumero": 9,
+    "leiturasTexto": "Eclesi\u00E1stico 38",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-09-17"
+  },
+  {
+    "id": "dia-261",
+    "diaNumero": 261,
+    "mesNumero": 9,
+    "leiturasTexto": "Eclesi\u00E1stico 39, Eclesi\u00E1stico 40",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-09-18"
+  },
+  {
+    "id": "dia-262",
+    "diaNumero": 262,
+    "mesNumero": 9,
+    "leiturasTexto": "Eclesi\u00E1stico 41, Eclesi\u00E1stico 42",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-09-19"
+  },
+  {
+    "id": "dia-263",
+    "diaNumero": 263,
+    "mesNumero": 9,
+    "leiturasTexto": "Eclesi\u00E1stico 43",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-09-20"
+  },
+  {
+    "id": "dia-264",
+    "diaNumero": 264,
+    "mesNumero": 9,
+    "leiturasTexto": "Eclesi\u00E1stico 44, Eclesi\u00E1stico 45",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-09-21"
+  },
+  {
+    "id": "dia-265",
+    "diaNumero": 265,
+    "mesNumero": 9,
+    "leiturasTexto": "Eclesi\u00E1stico 46, Eclesi\u00E1stico 47",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-09-22"
+  },
+  {
+    "id": "dia-266",
+    "diaNumero": 266,
+    "mesNumero": 9,
+    "leiturasTexto": "Eclesi\u00E1stico 48, Eclesi\u00E1stico 49, Eclesi\u00E1stico 50",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-09-23"
+  },
+  {
+    "id": "dia-267",
+    "diaNumero": 267,
+    "mesNumero": 9,
+    "leiturasTexto": "Eclesi\u00E1stico 51",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-09-24"
+  },
+  {
+    "id": "dia-268",
+    "diaNumero": 268,
+    "mesNumero": 9,
+    "leiturasTexto": "Prov\u00E9rbios 1, Prov\u00E9rbios 2",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-09-25"
+  },
+  {
+    "id": "dia-269",
+    "diaNumero": 269,
+    "mesNumero": 9,
+    "leiturasTexto": "Prov\u00E9rbios 3, Prov\u00E9rbios 4",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-09-26"
+  },
+  {
+    "id": "dia-270",
+    "diaNumero": 270,
+    "mesNumero": 9,
+    "leiturasTexto": "Prov\u00E9rbios 5, Prov\u00E9rbios 6",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-09-27"
+  },
+  {
+    "id": "dia-271",
+    "diaNumero": 271,
+    "mesNumero": 10,
+    "leiturasTexto": "Prov\u00E9rbios 7",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-09-28"
+  },
+  {
+    "id": "dia-272",
+    "diaNumero": 272,
+    "mesNumero": 10,
+    "leiturasTexto": "Prov\u00E9rbios 8, Prov\u00E9rbios 9",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-09-29"
+  },
+  {
+    "id": "dia-273",
+    "diaNumero": 273,
+    "mesNumero": 10,
+    "leiturasTexto": "Prov\u00E9rbios 10, Prov\u00E9rbios 11",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-09-30"
+  },
+  {
+    "id": "dia-274",
+    "diaNumero": 274,
+    "mesNumero": 10,
+    "leiturasTexto": "Prov\u00E9rbios 12, Prov\u00E9rbios 13",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-10-01"
+  },
+  {
+    "id": "dia-275",
+    "diaNumero": 275,
+    "mesNumero": 10,
+    "leiturasTexto": "Prov\u00E9rbios 14",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-10-02"
+  },
+  {
+    "id": "dia-276",
+    "diaNumero": 276,
+    "mesNumero": 10,
+    "leiturasTexto": "Prov\u00E9rbios 15, Prov\u00E9rbios 16",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-10-03"
+  },
+  {
+    "id": "dia-277",
+    "diaNumero": 277,
+    "mesNumero": 10,
+    "leiturasTexto": "Prov\u00E9rbios 17, Prov\u00E9rbios 18",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-10-04"
+  },
+  {
+    "id": "dia-278",
+    "diaNumero": 278,
+    "mesNumero": 10,
+    "leiturasTexto": "Prov\u00E9rbios 19",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-10-05"
+  },
+  {
+    "id": "dia-279",
+    "diaNumero": 279,
+    "mesNumero": 10,
+    "leiturasTexto": "Prov\u00E9rbios 20, Prov\u00E9rbios 21",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-10-06"
+  },
+  {
+    "id": "dia-280",
+    "diaNumero": 280,
+    "mesNumero": 10,
+    "leiturasTexto": "Prov\u00E9rbios 22, Prov\u00E9rbios 23",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-10-07"
+  },
+  {
+    "id": "dia-281",
+    "diaNumero": 281,
+    "mesNumero": 10,
+    "leiturasTexto": "Prov\u00E9rbios 24",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-10-08"
+  },
+  {
+    "id": "dia-282",
+    "diaNumero": 282,
+    "mesNumero": 10,
+    "leiturasTexto": "Prov\u00E9rbios 25, Prov\u00E9rbios 26",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-10-09"
+  },
+  {
+    "id": "dia-283",
+    "diaNumero": 283,
+    "mesNumero": 10,
+    "leiturasTexto": "Prov\u00E9rbios 27, Prov\u00E9rbios 28",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-10-10"
+  },
+  {
+    "id": "dia-284",
+    "diaNumero": 284,
+    "mesNumero": 10,
+    "leiturasTexto": "Prov\u00E9rbios 29",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-10-11"
+  },
+  {
+    "id": "dia-285",
+    "diaNumero": 285,
+    "mesNumero": 10,
+    "leiturasTexto": "Prov\u00E9rbios 30, Prov\u00E9rbios 31",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-10-12"
+  },
+  {
+    "id": "dia-286",
+    "diaNumero": 286,
+    "mesNumero": 10,
+    "leiturasTexto": "G\u00EAnesis 1, G\u00EAnesis 2",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-10-13"
+  },
+  {
+    "id": "dia-287",
+    "diaNumero": 287,
+    "mesNumero": 10,
+    "leiturasTexto": "G\u00EAnesis 3, G\u00EAnesis 4",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-10-14"
+  },
+  {
+    "id": "dia-288",
+    "diaNumero": 288,
+    "mesNumero": 10,
+    "leiturasTexto": "G\u00EAnesis 5, G\u00EAnesis 6",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-10-15"
+  },
+  {
+    "id": "dia-289",
+    "diaNumero": 289,
+    "mesNumero": 10,
+    "leiturasTexto": "G\u00EAnesis 7, G\u00EAnesis 8",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-10-16"
+  },
+  {
+    "id": "dia-290",
+    "diaNumero": 290,
+    "mesNumero": 10,
+    "leiturasTexto": "G\u00EAnesis 9, G\u00EAnesis 10",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-10-17"
+  },
+  {
+    "id": "dia-291",
+    "diaNumero": 291,
+    "mesNumero": 10,
+    "leiturasTexto": "G\u00EAnesis 11",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-10-18"
+  },
+  {
+    "id": "dia-292",
+    "diaNumero": 292,
+    "mesNumero": 10,
+    "leiturasTexto": "G\u00EAnesis 12, G\u00EAnesis 13, G\u00EAnesis 14",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-10-19"
+  },
+  {
+    "id": "dia-293",
+    "diaNumero": 293,
+    "mesNumero": 10,
+    "leiturasTexto": "G\u00EAnesis 15, G\u00EAnesis 16",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-10-20"
+  },
+  {
+    "id": "dia-294",
+    "diaNumero": 294,
+    "mesNumero": 10,
+    "leiturasTexto": "G\u00EAnesis 17, G\u00EAnesis 18",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-10-21"
+  },
+  {
+    "id": "dia-295",
+    "diaNumero": 295,
+    "mesNumero": 10,
+    "leiturasTexto": "G\u00EAnesis 19",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-10-22"
+  },
+  {
+    "id": "dia-296",
+    "diaNumero": 296,
+    "mesNumero": 10,
+    "leiturasTexto": "G\u00EAnesis 20, G\u00EAnesis 21",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-10-23"
+  },
+  {
+    "id": "dia-297",
+    "diaNumero": 297,
+    "mesNumero": 10,
+    "leiturasTexto": "G\u00EAnesis 22, G\u00EAnesis 23",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-10-24"
+  },
+  {
+    "id": "dia-298",
+    "diaNumero": 298,
+    "mesNumero": 10,
+    "leiturasTexto": "G\u00EAnesis 24",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-10-25"
+  },
+  {
+    "id": "dia-299",
+    "diaNumero": 299,
+    "mesNumero": 10,
+    "leiturasTexto": "G\u00EAnesis 25",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-10-26"
+  },
+  {
+    "id": "dia-300",
+    "diaNumero": 300,
+    "mesNumero": 10,
+    "leiturasTexto": "G\u00EAnesis 26, G\u00EAnesis 27",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-10-27"
+  },
+  {
+    "id": "dia-301",
+    "diaNumero": 301,
+    "mesNumero": 11,
+    "leiturasTexto": "G\u00EAnesis 28",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-10-28"
+  },
+  {
+    "id": "dia-302",
+    "diaNumero": 302,
+    "mesNumero": 11,
+    "leiturasTexto": "G\u00EAnesis 29, G\u00EAnesis 30",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-10-29"
+  },
+  {
+    "id": "dia-303",
+    "diaNumero": 303,
+    "mesNumero": 11,
+    "leiturasTexto": "G\u00EAnesis 31",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-10-30"
+  },
+  {
+    "id": "dia-304",
+    "diaNumero": 304,
+    "mesNumero": 11,
+    "leiturasTexto": "G\u00EAnesis 32",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-10-31"
+  },
+  {
+    "id": "dia-305",
+    "diaNumero": 305,
+    "mesNumero": 11,
+    "leiturasTexto": "G\u00EAnesis 33, G\u00EAnesis 34",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-11-01"
+  },
+  {
+    "id": "dia-306",
+    "diaNumero": 306,
+    "mesNumero": 11,
+    "leiturasTexto": "G\u00EAnesis 35",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-11-02"
+  },
+  {
+    "id": "dia-307",
+    "diaNumero": 307,
+    "mesNumero": 11,
+    "leiturasTexto": "G\u00EAnesis 36, G\u00EAnesis 37",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-11-03"
+  },
+  {
+    "id": "dia-308",
+    "diaNumero": 308,
+    "mesNumero": 11,
+    "leiturasTexto": "G\u00EAnesis 38",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-11-04"
+  },
+  {
+    "id": "dia-309",
+    "diaNumero": 309,
+    "mesNumero": 11,
+    "leiturasTexto": "G\u00EAnesis 39, G\u00EAnesis 40",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-11-05"
+  },
+  {
+    "id": "dia-310",
+    "diaNumero": 310,
+    "mesNumero": 11,
+    "leiturasTexto": "G\u00EAnesis 41",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-11-06"
+  },
+  {
+    "id": "dia-311",
+    "diaNumero": 311,
+    "mesNumero": 11,
+    "leiturasTexto": "G\u00EAnesis 42",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-11-07"
+  },
+  {
+    "id": "dia-312",
+    "diaNumero": 312,
+    "mesNumero": 11,
+    "leiturasTexto": "G\u00EAnesis 43, G\u00EAnesis 44",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-11-08"
+  },
+  {
+    "id": "dia-313",
+    "diaNumero": 313,
+    "mesNumero": 11,
+    "leiturasTexto": "G\u00EAnesis 45, G\u00EAnesis 46",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-11-09"
+  },
+  {
+    "id": "dia-314",
+    "diaNumero": 314,
+    "mesNumero": 11,
+    "leiturasTexto": "G\u00EAnesis 47",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-11-10"
+  },
+  {
+    "id": "dia-315",
+    "diaNumero": 315,
+    "mesNumero": 11,
+    "leiturasTexto": "G\u00EAnesis 48, G\u00EAnesis 49",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-11-11"
+  },
+  {
+    "id": "dia-316",
+    "diaNumero": 316,
+    "mesNumero": 11,
+    "leiturasTexto": "G\u00EAnesis 50, \u00CAxodo 1",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-11-12"
+  },
+  {
+    "id": "dia-317",
+    "diaNumero": 317,
+    "mesNumero": 11,
+    "leiturasTexto": "\u00CAxodo 2, \u00CAxodo 3",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-11-13"
+  },
+  {
+    "id": "dia-318",
+    "diaNumero": 318,
+    "mesNumero": 11,
+    "leiturasTexto": "\u00CAxodo 4, \u00CAxodo 5",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-11-14"
+  },
+  {
+    "id": "dia-319",
+    "diaNumero": 319,
+    "mesNumero": 11,
+    "leiturasTexto": "\u00CAxodo 6, \u00CAxodo 7",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-11-15"
+  },
+  {
+    "id": "dia-320",
+    "diaNumero": 320,
+    "mesNumero": 11,
+    "leiturasTexto": "\u00CAxodo 8",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-11-16"
+  },
+  {
+    "id": "dia-321",
+    "diaNumero": 321,
+    "mesNumero": 11,
+    "leiturasTexto": "\u00CAxodo 9, \u00CAxodo 10",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-11-17"
+  },
+  {
+    "id": "dia-322",
+    "diaNumero": 322,
+    "mesNumero": 11,
+    "leiturasTexto": "\u00CAxodo 11, \u00CAxodo 12",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-11-18"
+  },
+  {
+    "id": "dia-323",
+    "diaNumero": 323,
+    "mesNumero": 11,
+    "leiturasTexto": "\u00CAxodo 13, \u00CAxodo 14",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-11-19"
+  },
+  {
+    "id": "dia-324",
+    "diaNumero": 324,
+    "mesNumero": 11,
+    "leiturasTexto": "\u00CAxodo 15",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-11-20"
+  },
+  {
+    "id": "dia-325",
+    "diaNumero": 325,
+    "mesNumero": 11,
+    "leiturasTexto": "\u00CAxodo 16, \u00CAxodo 17",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-11-21"
+  },
+  {
+    "id": "dia-326",
+    "diaNumero": 326,
+    "mesNumero": 11,
+    "leiturasTexto": "\u00CAxodo 18, \u00CAxodo 19",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-11-22"
+  },
+  {
+    "id": "dia-327",
+    "diaNumero": 327,
+    "mesNumero": 11,
+    "leiturasTexto": "\u00CAxodo 20, \u00CAxodo 21",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-11-23"
+  },
+  {
+    "id": "dia-328",
+    "diaNumero": 328,
+    "mesNumero": 11,
+    "leiturasTexto": "\u00CAxodo 22",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-11-24"
+  },
+  {
+    "id": "dia-329",
+    "diaNumero": 329,
+    "mesNumero": 11,
+    "leiturasTexto": "\u00CAxodo 23, \u00CAxodo 24",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-11-25"
+  },
+  {
+    "id": "dia-330",
+    "diaNumero": 330,
+    "mesNumero": 11,
+    "leiturasTexto": "\u00CAxodo 25, \u00CAxodo 26",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-11-26"
+  },
+  {
+    "id": "dia-331",
+    "diaNumero": 331,
+    "mesNumero": 12,
+    "leiturasTexto": "\u00CAxodo 27",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-11-27"
+  },
+  {
+    "id": "dia-332",
+    "diaNumero": 332,
+    "mesNumero": 12,
+    "leiturasTexto": "\u00CAxodo 28",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-11-28"
+  },
+  {
+    "id": "dia-333",
+    "diaNumero": 333,
+    "mesNumero": 12,
+    "leiturasTexto": "\u00CAxodo 29, \u00CAxodo 30",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-11-29"
+  },
+  {
+    "id": "dia-334",
+    "diaNumero": 334,
+    "mesNumero": 12,
+    "leiturasTexto": "\u00CAxodo 31, \u00CAxodo 32",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-11-30"
+  },
+  {
+    "id": "dia-335",
+    "diaNumero": 335,
+    "mesNumero": 12,
+    "leiturasTexto": "\u00CAxodo 33",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-12-01"
+  },
+  {
+    "id": "dia-336",
+    "diaNumero": 336,
+    "mesNumero": 12,
+    "leiturasTexto": "\u00CAxodo 34, \u00CAxodo 35",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-12-02"
+  },
+  {
+    "id": "dia-337",
+    "diaNumero": 337,
+    "mesNumero": 12,
+    "leiturasTexto": "\u00CAxodo 36",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-12-03"
+  },
+  {
+    "id": "dia-338",
+    "diaNumero": 338,
+    "mesNumero": 12,
+    "leiturasTexto": "\u00CAxodo 37, \u00CAxodo 38",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-12-04"
+  },
+  {
+    "id": "dia-339",
+    "diaNumero": 339,
+    "mesNumero": 12,
+    "leiturasTexto": "\u00CAxodo 39",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-12-05"
+  },
+  {
+    "id": "dia-340",
+    "diaNumero": 340,
+    "mesNumero": 12,
+    "leiturasTexto": "\u00CAxodo 40",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-12-06"
+  },
+  {
+    "id": "dia-341",
+    "diaNumero": 341,
+    "mesNumero": 12,
+    "leiturasTexto": "N\u00FAmeros 1",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-12-07"
+  },
+  {
+    "id": "dia-342",
+    "diaNumero": 342,
+    "mesNumero": 12,
+    "leiturasTexto": "N\u00FAmeros 2",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-12-08"
+  },
+  {
+    "id": "dia-343",
+    "diaNumero": 343,
+    "mesNumero": 12,
+    "leiturasTexto": "N\u00FAmeros 3, N\u00FAmeros 4",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-12-09"
+  },
+  {
+    "id": "dia-344",
+    "diaNumero": 344,
+    "mesNumero": 12,
+    "leiturasTexto": "N\u00FAmeros 5",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-12-10"
+  },
+  {
+    "id": "dia-345",
+    "diaNumero": 345,
+    "mesNumero": 12,
+    "leiturasTexto": "N\u00FAmeros 6",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-12-11"
+  },
+  {
+    "id": "dia-346",
+    "diaNumero": 346,
+    "mesNumero": 12,
+    "leiturasTexto": "N\u00FAmeros 7",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-12-12"
+  },
+  {
+    "id": "dia-347",
+    "diaNumero": 347,
+    "mesNumero": 12,
+    "leiturasTexto": "N\u00FAmeros 8",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-12-13"
+  },
+  {
+    "id": "dia-348",
+    "diaNumero": 348,
+    "mesNumero": 12,
+    "leiturasTexto": "N\u00FAmeros 9, N\u00FAmeros 10",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-12-14"
+  },
+  {
+    "id": "dia-349",
+    "diaNumero": 349,
+    "mesNumero": 12,
+    "leiturasTexto": "N\u00FAmeros 11, N\u00FAmeros 12",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-12-15"
+  },
+  {
+    "id": "dia-350",
+    "diaNumero": 350,
+    "mesNumero": 12,
+    "leiturasTexto": "N\u00FAmeros 13",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-12-16"
+  },
+  {
+    "id": "dia-351",
+    "diaNumero": 351,
+    "mesNumero": 12,
+    "leiturasTexto": "N\u00FAmeros 14",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-12-17"
+  },
+  {
+    "id": "dia-352",
+    "diaNumero": 352,
+    "mesNumero": 12,
+    "leiturasTexto": "N\u00FAmeros 15, N\u00FAmeros 16",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-12-18"
+  },
+  {
+    "id": "dia-353",
+    "diaNumero": 353,
+    "mesNumero": 12,
+    "leiturasTexto": "N\u00FAmeros 17",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-12-19"
+  },
+  {
+    "id": "dia-354",
+    "diaNumero": 354,
+    "mesNumero": 12,
+    "leiturasTexto": "N\u00FAmeros 18, N\u00FAmeros 19",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-12-20"
+  },
+  {
+    "id": "dia-355",
+    "diaNumero": 355,
+    "mesNumero": 12,
+    "leiturasTexto": "N\u00FAmeros 20, N\u00FAmeros 21",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-12-21"
+  },
+  {
+    "id": "dia-356",
+    "diaNumero": 356,
+    "mesNumero": 12,
+    "leiturasTexto": "N\u00FAmeros 22",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-12-22"
+  },
+  {
+    "id": "dia-357",
+    "diaNumero": 357,
+    "mesNumero": 12,
+    "leiturasTexto": "N\u00FAmeros 23, N\u00FAmeros 24",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-12-23"
+  },
+  {
+    "id": "dia-358",
+    "diaNumero": 358,
+    "mesNumero": 12,
+    "leiturasTexto": "N\u00FAmeros 25",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-12-24"
+  },
+  {
+    "id": "dia-359",
+    "diaNumero": 359,
+    "mesNumero": 12,
+    "leiturasTexto": "N\u00FAmeros 26, N\u00FAmeros 27",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-12-25"
+  },
+  {
+    "id": "dia-360",
+    "diaNumero": 360,
+    "mesNumero": 12,
+    "leiturasTexto": "N\u00FAmeros 28",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-12-26"
+  },
+  {
+    "id": "dia-361",
+    "diaNumero": 361,
+    "mesNumero": 13,
+    "leiturasTexto": "N\u00FAmeros 29, N\u00FAmeros 30",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-12-27"
+  },
+  {
+    "id": "dia-362",
+    "diaNumero": 362,
+    "mesNumero": 13,
+    "leiturasTexto": "N\u00FAmeros 31",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-12-28"
+  },
+  {
+    "id": "dia-363",
+    "diaNumero": 363,
+    "mesNumero": 13,
+    "leiturasTexto": "N\u00FAmeros 32",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-12-29"
+  },
+  {
+    "id": "dia-364",
+    "diaNumero": 364,
+    "mesNumero": 13,
+    "leiturasTexto": "N\u00FAmeros 33",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-12-30"
+  },
+  {
+    "id": "dia-365",
+    "diaNumero": 365,
+    "mesNumero": 13,
+    "leiturasTexto": "N\u00FAmeros 34, N\u00FAmeros 35",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2026-12-31"
+  },
+  {
+    "id": "dia-366",
+    "diaNumero": 366,
+    "mesNumero": 13,
+    "leiturasTexto": "N\u00FAmeros 36, Josu\u00E9 1",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-01-01"
+  },
+  {
+    "id": "dia-367",
+    "diaNumero": 367,
+    "mesNumero": 13,
+    "leiturasTexto": "Josu\u00E9 2, Josu\u00E9 3, Josu\u00E9 4",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-01-02"
+  },
+  {
+    "id": "dia-368",
+    "diaNumero": 368,
+    "mesNumero": 13,
+    "leiturasTexto": "Josu\u00E9 5, Josu\u00E9 6",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-01-03"
+  },
+  {
+    "id": "dia-369",
+    "diaNumero": 369,
+    "mesNumero": 13,
+    "leiturasTexto": "Josu\u00E9 7, Josu\u00E9 8",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-01-04"
+  },
+  {
+    "id": "dia-370",
+    "diaNumero": 370,
+    "mesNumero": 13,
+    "leiturasTexto": "Josu\u00E9 9",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-01-05"
+  },
+  {
+    "id": "dia-371",
+    "diaNumero": 371,
+    "mesNumero": 13,
+    "leiturasTexto": "Josu\u00E9 10, Josu\u00E9 11",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-01-06"
+  },
+  {
+    "id": "dia-372",
+    "diaNumero": 372,
+    "mesNumero": 13,
+    "leiturasTexto": "Josu\u00E9 12, Josu\u00E9 13",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-01-07"
+  },
+  {
+    "id": "dia-373",
+    "diaNumero": 373,
+    "mesNumero": 13,
+    "leiturasTexto": "Josu\u00E9 14",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-01-08"
+  },
+  {
+    "id": "dia-374",
+    "diaNumero": 374,
+    "mesNumero": 13,
+    "leiturasTexto": "Josu\u00E9 15, Josu\u00E9 16",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-01-09"
+  },
+  {
+    "id": "dia-375",
+    "diaNumero": 375,
+    "mesNumero": 13,
+    "leiturasTexto": "Josu\u00E9 17, Josu\u00E9 18",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-01-10"
+  },
+  {
+    "id": "dia-376",
+    "diaNumero": 376,
+    "mesNumero": 13,
+    "leiturasTexto": "Josu\u00E9 19, Josu\u00E9 20",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-01-11"
+  },
+  {
+    "id": "dia-377",
+    "diaNumero": 377,
+    "mesNumero": 13,
+    "leiturasTexto": "Josu\u00E9 21",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-01-12"
+  },
+  {
+    "id": "dia-378",
+    "diaNumero": 378,
+    "mesNumero": 13,
+    "leiturasTexto": "Josu\u00E9 22, Josu\u00E9 23",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-01-13"
+  },
+  {
+    "id": "dia-379",
+    "diaNumero": 379,
+    "mesNumero": 13,
+    "leiturasTexto": "Josu\u00E9 24, Ju\u00EDzes 1",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-01-14"
+  },
+  {
+    "id": "dia-380",
+    "diaNumero": 380,
+    "mesNumero": 13,
+    "leiturasTexto": "Ju\u00EDzes 2",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-01-15"
+  },
+  {
+    "id": "dia-381",
+    "diaNumero": 381,
+    "mesNumero": 13,
+    "leiturasTexto": "Ju\u00EDzes 3, Ju\u00EDzes 4",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-01-16"
+  },
+  {
+    "id": "dia-382",
+    "diaNumero": 382,
+    "mesNumero": 13,
+    "leiturasTexto": "Ju\u00EDzes 5, Ju\u00EDzes 6",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-01-17"
+  },
+  {
+    "id": "dia-383",
+    "diaNumero": 383,
+    "mesNumero": 13,
+    "leiturasTexto": "Ju\u00EDzes 7",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-01-18"
+  },
+  {
+    "id": "dia-384",
+    "diaNumero": 384,
+    "mesNumero": 13,
+    "leiturasTexto": "Ju\u00EDzes 8",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-01-19"
+  },
+  {
+    "id": "dia-385",
+    "diaNumero": 385,
+    "mesNumero": 13,
+    "leiturasTexto": "Ju\u00EDzes 9, Ju\u00EDzes 10",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-01-20"
+  },
+  {
+    "id": "dia-386",
+    "diaNumero": 386,
+    "mesNumero": 13,
+    "leiturasTexto": "Ju\u00EDzes 11, Ju\u00EDzes 12",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-01-21"
+  },
+  {
+    "id": "dia-387",
+    "diaNumero": 387,
+    "mesNumero": 13,
+    "leiturasTexto": "Ju\u00EDzes 13, Ju\u00EDzes 14",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-01-22"
+  },
+  {
+    "id": "dia-388",
+    "diaNumero": 388,
+    "mesNumero": 13,
+    "leiturasTexto": "Ju\u00EDzes 15, Ju\u00EDzes 16",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-01-23"
+  },
+  {
+    "id": "dia-389",
+    "diaNumero": 389,
+    "mesNumero": 13,
+    "leiturasTexto": "Ju\u00EDzes 17, Ju\u00EDzes 18",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-01-24"
+  },
+  {
+    "id": "dia-390",
+    "diaNumero": 390,
+    "mesNumero": 13,
+    "leiturasTexto": "Ju\u00EDzes 19, Ju\u00EDzes 20",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-01-25"
+  },
+  {
+    "id": "dia-391",
+    "diaNumero": 391,
+    "mesNumero": 14,
+    "leiturasTexto": "Ju\u00EDzes 21",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-01-26"
+  },
+  {
+    "id": "dia-392",
+    "diaNumero": 392,
+    "mesNumero": 14,
+    "leiturasTexto": "1 Samuel 1, 1 Samuel 2",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-01-27"
+  },
+  {
+    "id": "dia-393",
+    "diaNumero": 393,
+    "mesNumero": 14,
+    "leiturasTexto": "1 Samuel 3, 1 Samuel 4",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-01-28"
+  },
+  {
+    "id": "dia-394",
+    "diaNumero": 394,
+    "mesNumero": 14,
+    "leiturasTexto": "1 Samuel 5, 1 Samuel 6, 1 Samuel 7",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-01-29"
+  },
+  {
+    "id": "dia-395",
+    "diaNumero": 395,
+    "mesNumero": 14,
+    "leiturasTexto": "1 Samuel 8, 1 Samuel 9",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-01-30"
+  },
+  {
+    "id": "dia-396",
+    "diaNumero": 396,
+    "mesNumero": 14,
+    "leiturasTexto": "1 Samuel 10, 1 Samuel 11",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-01-31"
+  },
+  {
+    "id": "dia-397",
+    "diaNumero": 397,
+    "mesNumero": 14,
+    "leiturasTexto": "1 Samuel 12, 1 Samuel 13",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-02-01"
+  },
+  {
+    "id": "dia-398",
+    "diaNumero": 398,
+    "mesNumero": 14,
+    "leiturasTexto": "1 Samuel 14",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-02-02"
+  },
+  {
+    "id": "dia-399",
+    "diaNumero": 399,
+    "mesNumero": 14,
+    "leiturasTexto": "1 Samuel 15, 1 Samuel 16",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-02-03"
+  },
+  {
+    "id": "dia-400",
+    "diaNumero": 400,
+    "mesNumero": 14,
+    "leiturasTexto": "1 Samuel 17",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-02-04"
+  },
+  {
+    "id": "dia-401",
+    "diaNumero": 401,
+    "mesNumero": 14,
+    "leiturasTexto": "1 Samuel 18, 1 Samuel 19",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-02-05"
+  },
+  {
+    "id": "dia-402",
+    "diaNumero": 402,
+    "mesNumero": 14,
+    "leiturasTexto": "1 Samuel 20",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-02-06"
+  },
+  {
+    "id": "dia-403",
+    "diaNumero": 403,
+    "mesNumero": 14,
+    "leiturasTexto": "1 Samuel 21, 1 Samuel 22",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-02-07"
+  },
+  {
+    "id": "dia-404",
+    "diaNumero": 404,
+    "mesNumero": 14,
+    "leiturasTexto": "1 Samuel 23, 1 Samuel 24",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-02-08"
+  },
+  {
+    "id": "dia-405",
+    "diaNumero": 405,
+    "mesNumero": 14,
+    "leiturasTexto": "1 Samuel 25, 1 Samuel 26",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-02-09"
+  },
+  {
+    "id": "dia-406",
+    "diaNumero": 406,
+    "mesNumero": 14,
+    "leiturasTexto": "1 Samuel 27, 1 Samuel 28",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-02-10"
+  },
+  {
+    "id": "dia-407",
+    "diaNumero": 407,
+    "mesNumero": 14,
+    "leiturasTexto": "1 Samuel 29, 1 Samuel 30, 1 Samuel 31",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-02-11"
+  },
+  {
+    "id": "dia-408",
+    "diaNumero": 408,
+    "mesNumero": 14,
+    "leiturasTexto": "2 Samuel 1, 2 Samuel 2",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-02-12"
+  },
+  {
+    "id": "dia-409",
+    "diaNumero": 409,
+    "mesNumero": 14,
+    "leiturasTexto": "2 Samuel 3",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-02-13"
+  },
+  {
+    "id": "dia-410",
+    "diaNumero": 410,
+    "mesNumero": 14,
+    "leiturasTexto": "2 Samuel 4, 2 Samuel 5, 2 Samuel 6",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-02-14"
+  },
+  {
+    "id": "dia-411",
+    "diaNumero": 411,
+    "mesNumero": 14,
+    "leiturasTexto": "2 Samuel 7, 2 Samuel 8",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-02-15"
+  },
+  {
+    "id": "dia-412",
+    "diaNumero": 412,
+    "mesNumero": 14,
+    "leiturasTexto": "2 Samuel 9, 2 Samuel 10",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-02-16"
+  },
+  {
+    "id": "dia-413",
+    "diaNumero": 413,
+    "mesNumero": 14,
+    "leiturasTexto": "2 Samuel 11, 2 Samuel 12",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-02-17"
+  },
+  {
+    "id": "dia-414",
+    "diaNumero": 414,
+    "mesNumero": 14,
+    "leiturasTexto": "2 Samuel 13",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-02-18"
+  },
+  {
+    "id": "dia-415",
+    "diaNumero": 415,
+    "mesNumero": 14,
+    "leiturasTexto": "2 Samuel 14, 2 Samuel 15",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-02-19"
+  },
+  {
+    "id": "dia-416",
+    "diaNumero": 416,
+    "mesNumero": 14,
+    "leiturasTexto": "2 Samuel 16, 2 Samuel 17",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-02-20"
+  },
+  {
+    "id": "dia-417",
+    "diaNumero": 417,
+    "mesNumero": 14,
+    "leiturasTexto": "2 Samuel 18",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-02-21"
+  },
+  {
+    "id": "dia-418",
+    "diaNumero": 418,
+    "mesNumero": 14,
+    "leiturasTexto": "2 Samuel 19, 2 Samuel 20",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-02-22"
+  },
+  {
+    "id": "dia-419",
+    "diaNumero": 419,
+    "mesNumero": 14,
+    "leiturasTexto": "2 Samuel 21",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-02-23"
+  },
+  {
+    "id": "dia-420",
+    "diaNumero": 420,
+    "mesNumero": 14,
+    "leiturasTexto": "2 Samuel 22, 2 Samuel 23",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-02-24"
+  },
+  {
+    "id": "dia-421",
+    "diaNumero": 421,
+    "mesNumero": 15,
+    "leiturasTexto": "2 Samuel 24",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-02-25"
+  },
+  {
+    "id": "dia-422",
+    "diaNumero": 422,
+    "mesNumero": 15,
+    "leiturasTexto": "1 Reis 1",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-02-26"
+  },
+  {
+    "id": "dia-423",
+    "diaNumero": 423,
+    "mesNumero": 15,
+    "leiturasTexto": "1 Reis 2",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-02-27"
+  },
+  {
+    "id": "dia-424",
+    "diaNumero": 424,
+    "mesNumero": 15,
+    "leiturasTexto": "1 Reis 3, 1 Reis 4",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-02-28"
+  },
+  {
+    "id": "dia-425",
+    "diaNumero": 425,
+    "mesNumero": 15,
+    "leiturasTexto": "1 Reis 5, 1 Reis 6",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-03-01"
+  },
+  {
+    "id": "dia-426",
+    "diaNumero": 426,
+    "mesNumero": 15,
+    "leiturasTexto": "1 Reis 7",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-03-02"
+  },
+  {
+    "id": "dia-427",
+    "diaNumero": 427,
+    "mesNumero": 15,
+    "leiturasTexto": "1 Reis 8",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-03-03"
+  },
+  {
+    "id": "dia-428",
+    "diaNumero": 428,
+    "mesNumero": 15,
+    "leiturasTexto": "1 Reis 9",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-03-04"
+  },
+  {
+    "id": "dia-429",
+    "diaNumero": 429,
+    "mesNumero": 15,
+    "leiturasTexto": "1 Reis 10",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-03-05"
+  },
+  {
+    "id": "dia-430",
+    "diaNumero": 430,
+    "mesNumero": 15,
+    "leiturasTexto": "1 Reis 11, 1 Reis 12",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-03-06"
+  },
+  {
+    "id": "dia-431",
+    "diaNumero": 431,
+    "mesNumero": 15,
+    "leiturasTexto": "1 Reis 13",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-03-07"
+  },
+  {
+    "id": "dia-432",
+    "diaNumero": 432,
+    "mesNumero": 15,
+    "leiturasTexto": "1 Reis 14, 1 Reis 15",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-03-08"
+  },
+  {
+    "id": "dia-433",
+    "diaNumero": 433,
+    "mesNumero": 15,
+    "leiturasTexto": "1 Reis 16",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-03-09"
+  },
+  {
+    "id": "dia-434",
+    "diaNumero": 434,
+    "mesNumero": 15,
+    "leiturasTexto": "1 Reis 17, 1 Reis 18",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-03-10"
+  },
+  {
+    "id": "dia-435",
+    "diaNumero": 435,
+    "mesNumero": 15,
+    "leiturasTexto": "1 Reis 19",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-03-11"
+  },
+  {
+    "id": "dia-436",
+    "diaNumero": 436,
+    "mesNumero": 15,
+    "leiturasTexto": "1 Reis 20, 1 Reis 21",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-03-12"
+  },
+  {
+    "id": "dia-437",
+    "diaNumero": 437,
+    "mesNumero": 15,
+    "leiturasTexto": "1 Reis 22",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-03-13"
+  },
+  {
+    "id": "dia-438",
+    "diaNumero": 438,
+    "mesNumero": 15,
+    "leiturasTexto": "2 Reis 1, 2 Reis 2",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-03-14"
+  },
+  {
+    "id": "dia-439",
+    "diaNumero": 439,
+    "mesNumero": 15,
+    "leiturasTexto": "2 Reis 3",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-03-15"
+  },
+  {
+    "id": "dia-440",
+    "diaNumero": 440,
+    "mesNumero": 15,
+    "leiturasTexto": "2 Reis 4, 2 Reis 5",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-03-16"
+  },
+  {
+    "id": "dia-441",
+    "diaNumero": 441,
+    "mesNumero": 15,
+    "leiturasTexto": "2 Reis 6, 2 Reis 7",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-03-17"
+  },
+  {
+    "id": "dia-442",
+    "diaNumero": 442,
+    "mesNumero": 15,
+    "leiturasTexto": "2 Reis 8, 2 Reis 9",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-03-18"
+  },
+  {
+    "id": "dia-443",
+    "diaNumero": 443,
+    "mesNumero": 15,
+    "leiturasTexto": "2 Reis 10",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-03-19"
+  },
+  {
+    "id": "dia-444",
+    "diaNumero": 444,
+    "mesNumero": 15,
+    "leiturasTexto": "2 Reis 11, 2 Reis 12",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-03-20"
+  },
+  {
+    "id": "dia-445",
+    "diaNumero": 445,
+    "mesNumero": 15,
+    "leiturasTexto": "2 Reis 13, 2 Reis 14",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-03-21"
+  },
+  {
+    "id": "dia-446",
+    "diaNumero": 446,
+    "mesNumero": 15,
+    "leiturasTexto": "2 Reis 15, 2 Reis 16",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-03-22"
+  },
+  {
+    "id": "dia-447",
+    "diaNumero": 447,
+    "mesNumero": 15,
+    "leiturasTexto": "2 Reis 17",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-03-23"
+  },
+  {
+    "id": "dia-448",
+    "diaNumero": 448,
+    "mesNumero": 15,
+    "leiturasTexto": "2 Reis 18",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-03-24"
+  },
+  {
+    "id": "dia-449",
+    "diaNumero": 449,
+    "mesNumero": 15,
+    "leiturasTexto": "2 Reis 19, 2 Reis 20",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-03-25"
+  },
+  {
+    "id": "dia-450",
+    "diaNumero": 450,
+    "mesNumero": 15,
+    "leiturasTexto": "2 Reis 21, 2 Reis 22",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-03-26"
+  },
+  {
+    "id": "dia-451",
+    "diaNumero": 451,
+    "mesNumero": 16,
+    "leiturasTexto": "2 Reis 23, 2 Reis 24",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-03-27"
+  },
+  {
+    "id": "dia-452",
+    "diaNumero": 452,
+    "mesNumero": 16,
+    "leiturasTexto": "2 Reis 25, Am\u00F3s 1, Am\u00F3s 2",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-03-28"
+  },
+  {
+    "id": "dia-453",
+    "diaNumero": 453,
+    "mesNumero": 16,
+    "leiturasTexto": "Am\u00F3s 3, Am\u00F3s 4, Am\u00F3s 5",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-03-29"
+  },
+  {
+    "id": "dia-454",
+    "diaNumero": 454,
+    "mesNumero": 16,
+    "leiturasTexto": "Am\u00F3s 6, Am\u00F3s 7, Am\u00F3s 8",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-03-30"
+  },
+  {
+    "id": "dia-455",
+    "diaNumero": 455,
+    "mesNumero": 16,
+    "leiturasTexto": "Am\u00F3s 9, Oseias 1, Oseias 2",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-03-31"
+  },
+  {
+    "id": "dia-456",
+    "diaNumero": 456,
+    "mesNumero": 16,
+    "leiturasTexto": "Oseias 3, Oseias 4, Oseias 5, Oseias 6",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-04-01"
+  },
+  {
+    "id": "dia-457",
+    "diaNumero": 457,
+    "mesNumero": 16,
+    "leiturasTexto": "Oseias 7, Oseias 8, Oseias 9",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-04-02"
+  },
+  {
+    "id": "dia-458",
+    "diaNumero": 458,
+    "mesNumero": 16,
+    "leiturasTexto": "Oseias 10, Oseias 11, Oseias 12, Oseias 13",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-04-03"
+  },
+  {
+    "id": "dia-459",
+    "diaNumero": 459,
+    "mesNumero": 16,
+    "leiturasTexto": "Oseias 14, Isa\u00EDas 1",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-04-04"
+  },
+  {
+    "id": "dia-460",
+    "diaNumero": 460,
+    "mesNumero": 16,
+    "leiturasTexto": "Isa\u00EDas 2, Isa\u00EDas 3, Isa\u00EDas 4",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-04-05"
+  },
+  {
+    "id": "dia-461",
+    "diaNumero": 461,
+    "mesNumero": 16,
+    "leiturasTexto": "Isa\u00EDas 5, Isa\u00EDas 6",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-04-06"
+  },
+  {
+    "id": "dia-462",
+    "diaNumero": 462,
+    "mesNumero": 16,
+    "leiturasTexto": "Isa\u00EDas 7, Isa\u00EDas 8",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-04-07"
+  },
+  {
+    "id": "dia-463",
+    "diaNumero": 463,
+    "mesNumero": 16,
+    "leiturasTexto": "Isa\u00EDas 9, Isa\u00EDas 10",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-04-08"
+  },
+  {
+    "id": "dia-464",
+    "diaNumero": 464,
+    "mesNumero": 16,
+    "leiturasTexto": "Isa\u00EDas 11, Isa\u00EDas 12, Isa\u00EDas 13",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-04-09"
+  },
+  {
+    "id": "dia-465",
+    "diaNumero": 465,
+    "mesNumero": 16,
+    "leiturasTexto": "Isa\u00EDas 14, Isa\u00EDas 15, Isa\u00EDas 16",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-04-10"
+  },
+  {
+    "id": "dia-466",
+    "diaNumero": 466,
+    "mesNumero": 16,
+    "leiturasTexto": "Isa\u00EDas 17, Isa\u00EDas 18, Isa\u00EDas 19, Isa\u00EDas 20",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-04-11"
+  },
+  {
+    "id": "dia-467",
+    "diaNumero": 467,
+    "mesNumero": 16,
+    "leiturasTexto": "Isa\u00EDas 21, Isa\u00EDas 22, Isa\u00EDas 23",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-04-12"
+  },
+  {
+    "id": "dia-468",
+    "diaNumero": 468,
+    "mesNumero": 16,
+    "leiturasTexto": "Isa\u00EDas 24, Isa\u00EDas 25",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-04-13"
+  },
+  {
+    "id": "dia-469",
+    "diaNumero": 469,
+    "mesNumero": 16,
+    "leiturasTexto": "Isa\u00EDas 26, Isa\u00EDas 27, Isa\u00EDas 28",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-04-14"
+  },
+  {
+    "id": "dia-470",
+    "diaNumero": 470,
+    "mesNumero": 16,
+    "leiturasTexto": "Isa\u00EDas 29, Isa\u00EDas 30",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-04-15"
+  },
+  {
+    "id": "dia-471",
+    "diaNumero": 471,
+    "mesNumero": 16,
+    "leiturasTexto": "Isa\u00EDas 31, Isa\u00EDas 32",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-04-16"
+  },
+  {
+    "id": "dia-472",
+    "diaNumero": 472,
+    "mesNumero": 16,
+    "leiturasTexto": "Isa\u00EDas 33, Isa\u00EDas 34, Isa\u00EDas 35",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-04-17"
+  },
+  {
+    "id": "dia-473",
+    "diaNumero": 473,
+    "mesNumero": 16,
+    "leiturasTexto": "Isa\u00EDas 36, Isa\u00EDas 37",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-04-18"
+  },
+  {
+    "id": "dia-474",
+    "diaNumero": 474,
+    "mesNumero": 16,
+    "leiturasTexto": "Isa\u00EDas 38, Isa\u00EDas 39, Miqueias 1",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-04-19"
+  },
+  {
+    "id": "dia-475",
+    "diaNumero": 475,
+    "mesNumero": 16,
+    "leiturasTexto": "Miqueias 2, Miqueias 3, Miqueias 4, Miqueias 5",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-04-20"
+  },
+  {
+    "id": "dia-476",
+    "diaNumero": 476,
+    "mesNumero": 16,
+    "leiturasTexto": "Miqueias 6, Miqueias 7, Naum 1",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-04-21"
+  },
+  {
+    "id": "dia-477",
+    "diaNumero": 477,
+    "mesNumero": 16,
+    "leiturasTexto": "Naum 2, Naum 3, Sofonias 1",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-04-22"
+  },
+  {
+    "id": "dia-478",
+    "diaNumero": 478,
+    "mesNumero": 16,
+    "leiturasTexto": "Sofonias 2, Sofonias 3, Habacuc 1",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-04-23"
+  },
+  {
+    "id": "dia-479",
+    "diaNumero": 479,
+    "mesNumero": 16,
+    "leiturasTexto": "Habacuc 2, Habacuc 3",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-04-24"
+  },
+  {
+    "id": "dia-480",
+    "diaNumero": 480,
+    "mesNumero": 16,
+    "leiturasTexto": "Jeremias 1, Jeremias 2",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-04-25"
+  },
+  {
+    "id": "dia-481",
+    "diaNumero": 481,
+    "mesNumero": 17,
+    "leiturasTexto": "Jeremias 3, Jeremias 4",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-04-26"
+  },
+  {
+    "id": "dia-482",
+    "diaNumero": 482,
+    "mesNumero": 17,
+    "leiturasTexto": "Jeremias 5, Jeremias 6",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-04-27"
+  },
+  {
+    "id": "dia-483",
+    "diaNumero": 483,
+    "mesNumero": 17,
+    "leiturasTexto": "Jeremias 7",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-04-28"
+  },
+  {
+    "id": "dia-484",
+    "diaNumero": 484,
+    "mesNumero": 17,
+    "leiturasTexto": "Jeremias 8, Jeremias 9",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-04-29"
+  },
+  {
+    "id": "dia-485",
+    "diaNumero": 485,
+    "mesNumero": 17,
+    "leiturasTexto": "Jeremias 10, Jeremias 11",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-04-30"
+  },
+  {
+    "id": "dia-486",
+    "diaNumero": 486,
+    "mesNumero": 17,
+    "leiturasTexto": "Jeremias 12, Jeremias 13, Jeremias 14",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-05-01"
+  },
+  {
+    "id": "dia-487",
+    "diaNumero": 487,
+    "mesNumero": 17,
+    "leiturasTexto": "Jeremias 15, Jeremias 16",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-05-02"
+  },
+  {
+    "id": "dia-488",
+    "diaNumero": 488,
+    "mesNumero": 17,
+    "leiturasTexto": "Jeremias 17, Jeremias 18",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-05-03"
+  },
+  {
+    "id": "dia-489",
+    "diaNumero": 489,
+    "mesNumero": 17,
+    "leiturasTexto": "Jeremias 19, Jeremias 20, Jeremias 21",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-05-04"
+  },
+  {
+    "id": "dia-490",
+    "diaNumero": 490,
+    "mesNumero": 17,
+    "leiturasTexto": "Jeremias 22, Jeremias 23",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-05-05"
+  },
+  {
+    "id": "dia-491",
+    "diaNumero": 491,
+    "mesNumero": 17,
+    "leiturasTexto": "Jeremias 24, Jeremias 25",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-05-06"
+  },
+  {
+    "id": "dia-492",
+    "diaNumero": 492,
+    "mesNumero": 17,
+    "leiturasTexto": "Jeremias 26, Jeremias 27",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-05-07"
+  },
+  {
+    "id": "dia-493",
+    "diaNumero": 493,
+    "mesNumero": 17,
+    "leiturasTexto": "Jeremias 28, Jeremias 29",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-05-08"
+  },
+  {
+    "id": "dia-494",
+    "diaNumero": 494,
+    "mesNumero": 17,
+    "leiturasTexto": "Jeremias 30",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-05-09"
+  },
+  {
+    "id": "dia-495",
+    "diaNumero": 495,
+    "mesNumero": 17,
+    "leiturasTexto": "Jeremias 31, Jeremias 32",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-05-10"
+  },
+  {
+    "id": "dia-496",
+    "diaNumero": 496,
+    "mesNumero": 17,
+    "leiturasTexto": "Jeremias 33",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-05-11"
+  },
+  {
+    "id": "dia-497",
+    "diaNumero": 497,
+    "mesNumero": 17,
+    "leiturasTexto": "Jeremias 34, Jeremias 35",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-05-12"
+  },
+  {
+    "id": "dia-498",
+    "diaNumero": 498,
+    "mesNumero": 17,
+    "leiturasTexto": "Jeremias 36, Jeremias 37",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-05-13"
+  },
+  {
+    "id": "dia-499",
+    "diaNumero": 499,
+    "mesNumero": 17,
+    "leiturasTexto": "Jeremias 38, Jeremias 39, Jeremias 40",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-05-14"
+  },
+  {
+    "id": "dia-500",
+    "diaNumero": 500,
+    "mesNumero": 17,
+    "leiturasTexto": "Jeremias 41, Jeremias 42, Jeremias 43",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-05-15"
+  },
+  {
+    "id": "dia-501",
+    "diaNumero": 501,
+    "mesNumero": 17,
+    "leiturasTexto": "Jeremias 44, Jeremias 45",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-05-16"
+  },
+  {
+    "id": "dia-502",
+    "diaNumero": 502,
+    "mesNumero": 17,
+    "leiturasTexto": "Jeremias 46, Jeremias 47, Jeremias 48",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-05-17"
+  },
+  {
+    "id": "dia-503",
+    "diaNumero": 503,
+    "mesNumero": 17,
+    "leiturasTexto": "Jeremias 49",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-05-18"
+  },
+  {
+    "id": "dia-504",
+    "diaNumero": 504,
+    "mesNumero": 17,
+    "leiturasTexto": "Jeremias 50",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-05-19"
+  },
+  {
+    "id": "dia-505",
+    "diaNumero": 505,
+    "mesNumero": 17,
+    "leiturasTexto": "Jeremias 51",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-05-20"
+  },
+  {
+    "id": "dia-506",
+    "diaNumero": 506,
+    "mesNumero": 17,
+    "leiturasTexto": "Jeremias 52",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-05-21"
+  },
+  {
+    "id": "dia-507",
+    "diaNumero": 507,
+    "mesNumero": 17,
+    "leiturasTexto": "Lamenta\u00E7\u00F5es 1, Lamenta\u00E7\u00F5es 2",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-05-22"
+  },
+  {
+    "id": "dia-508",
+    "diaNumero": 508,
+    "mesNumero": 17,
+    "leiturasTexto": "Lamenta\u00E7\u00F5es 3",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-05-23"
+  },
+  {
+    "id": "dia-509",
+    "diaNumero": 509,
+    "mesNumero": 17,
+    "leiturasTexto": "Lamenta\u00E7\u00F5es 4, Lamenta\u00E7\u00F5es 5",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-05-24"
+  },
+  {
+    "id": "dia-510",
+    "diaNumero": 510,
+    "mesNumero": 17,
+    "leiturasTexto": "Ezequiel 1, Ezequiel 2",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-05-25"
+  },
+  {
+    "id": "dia-511",
+    "diaNumero": 511,
+    "mesNumero": 18,
+    "leiturasTexto": "Ezequiel 3, Ezequiel 4, Ezequiel 5",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-05-26"
+  },
+  {
+    "id": "dia-512",
+    "diaNumero": 512,
+    "mesNumero": 18,
+    "leiturasTexto": "Ezequiel 6, Ezequiel 7",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-05-27"
+  },
+  {
+    "id": "dia-513",
+    "diaNumero": 513,
+    "mesNumero": 18,
+    "leiturasTexto": "Ezequiel 8, Ezequiel 9, Ezequiel 10",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-05-28"
+  },
+  {
+    "id": "dia-514",
+    "diaNumero": 514,
+    "mesNumero": 18,
+    "leiturasTexto": "Ezequiel 11, Ezequiel 12",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-05-29"
+  },
+  {
+    "id": "dia-515",
+    "diaNumero": 515,
+    "mesNumero": 18,
+    "leiturasTexto": "Ezequiel 13, Ezequiel 14, Ezequiel 15",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-05-30"
+  },
+  {
+    "id": "dia-516",
+    "diaNumero": 516,
+    "mesNumero": 18,
+    "leiturasTexto": "Ezequiel 16",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-05-31"
+  },
+  {
+    "id": "dia-517",
+    "diaNumero": 517,
+    "mesNumero": 18,
+    "leiturasTexto": "Ezequiel 17",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-06-01"
+  },
+  {
+    "id": "dia-518",
+    "diaNumero": 518,
+    "mesNumero": 18,
+    "leiturasTexto": "Ezequiel 18, Ezequiel 19",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-06-02"
+  },
+  {
+    "id": "dia-519",
+    "diaNumero": 519,
+    "mesNumero": 18,
+    "leiturasTexto": "Ezequiel 20, Ezequiel 21",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-06-03"
+  },
+  {
+    "id": "dia-520",
+    "diaNumero": 520,
+    "mesNumero": 18,
+    "leiturasTexto": "Ezequiel 22",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-06-04"
+  },
+  {
+    "id": "dia-521",
+    "diaNumero": 521,
+    "mesNumero": 18,
+    "leiturasTexto": "Ezequiel 23",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-06-05"
+  },
+  {
+    "id": "dia-522",
+    "diaNumero": 522,
+    "mesNumero": 18,
+    "leiturasTexto": "Ezequiel 24, Ezequiel 25, Ezequiel 26",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-06-06"
+  },
+  {
+    "id": "dia-523",
+    "diaNumero": 523,
+    "mesNumero": 18,
+    "leiturasTexto": "Ezequiel 27",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-06-07"
+  },
+  {
+    "id": "dia-524",
+    "diaNumero": 524,
+    "mesNumero": 18,
+    "leiturasTexto": "Ezequiel 28, Ezequiel 29",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-06-08"
+  },
+  {
+    "id": "dia-525",
+    "diaNumero": 525,
+    "mesNumero": 18,
+    "leiturasTexto": "Ezequiel 30, Ezequiel 31",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-06-09"
+  },
+  {
+    "id": "dia-526",
+    "diaNumero": 526,
+    "mesNumero": 18,
+    "leiturasTexto": "Ezequiel 32, Ezequiel 33",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-06-10"
+  },
+  {
+    "id": "dia-527",
+    "diaNumero": 527,
+    "mesNumero": 18,
+    "leiturasTexto": "Ezequiel 34, Ezequiel 35",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-06-11"
+  },
+  {
+    "id": "dia-528",
+    "diaNumero": 528,
+    "mesNumero": 18,
+    "leiturasTexto": "Ezequiel 36, Ezequiel 37",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-06-12"
+  },
+  {
+    "id": "dia-529",
+    "diaNumero": 529,
+    "mesNumero": 18,
+    "leiturasTexto": "Ezequiel 38, Ezequiel 39",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-06-13"
+  },
+  {
+    "id": "dia-530",
+    "diaNumero": 530,
+    "mesNumero": 18,
+    "leiturasTexto": "Ezequiel 40",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-06-14"
+  },
+  {
+    "id": "dia-531",
+    "diaNumero": 531,
+    "mesNumero": 18,
+    "leiturasTexto": "Ezequiel 41, Ezequiel 42",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-06-15"
+  },
+  {
+    "id": "dia-532",
+    "diaNumero": 532,
+    "mesNumero": 18,
+    "leiturasTexto": "Ezequiel 43",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-06-16"
+  },
+  {
+    "id": "dia-533",
+    "diaNumero": 533,
+    "mesNumero": 18,
+    "leiturasTexto": "Ezequiel 44, Ezequiel 45",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-06-17"
+  },
+  {
+    "id": "dia-534",
+    "diaNumero": 534,
+    "mesNumero": 18,
+    "leiturasTexto": "Ezequiel 46, Ezequiel 47",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-06-18"
+  },
+  {
+    "id": "dia-535",
+    "diaNumero": 535,
+    "mesNumero": 18,
+    "leiturasTexto": "Ezequiel 48, Abdias 1",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-06-19"
+  },
+  {
+    "id": "dia-536",
+    "diaNumero": 536,
+    "mesNumero": 18,
+    "leiturasTexto": "Isa\u00EDas 40, Isa\u00EDas 41",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-06-20"
+  },
+  {
+    "id": "dia-537",
+    "diaNumero": 537,
+    "mesNumero": 18,
+    "leiturasTexto": "Isa\u00EDas 42, Isa\u00EDas 43",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-06-21"
+  },
+  {
+    "id": "dia-538",
+    "diaNumero": 538,
+    "mesNumero": 18,
+    "leiturasTexto": "Isa\u00EDas 44, Isa\u00EDas 45",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-06-22"
+  },
+  {
+    "id": "dia-539",
+    "diaNumero": 539,
+    "mesNumero": 18,
+    "leiturasTexto": "Isa\u00EDas 46, Isa\u00EDas 47, Isa\u00EDas 48",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-06-23"
+  },
+  {
+    "id": "dia-540",
+    "diaNumero": 540,
+    "mesNumero": 18,
+    "leiturasTexto": "Isa\u00EDas 49, Isa\u00EDas 50",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-06-24"
+  },
+  {
+    "id": "dia-541",
+    "diaNumero": 541,
+    "mesNumero": 19,
+    "leiturasTexto": "Isa\u00EDas 51, Isa\u00EDas 52, Isa\u00EDas 53",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-06-25"
+  },
+  {
+    "id": "dia-542",
+    "diaNumero": 542,
+    "mesNumero": 19,
+    "leiturasTexto": "Isa\u00EDas 54, Isa\u00EDas 55",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-06-26"
+  },
+  {
+    "id": "dia-543",
+    "diaNumero": 543,
+    "mesNumero": 19,
+    "leiturasTexto": "1 Cr\u00F4nicas 1",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-06-27"
+  },
+  {
+    "id": "dia-544",
+    "diaNumero": 544,
+    "mesNumero": 19,
+    "leiturasTexto": "1 Cr\u00F4nicas 2, 1 Cr\u00F4nicas 3",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-06-28"
+  },
+  {
+    "id": "dia-545",
+    "diaNumero": 545,
+    "mesNumero": 19,
+    "leiturasTexto": "1 Cr\u00F4nicas 4",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-06-29"
+  },
+  {
+    "id": "dia-546",
+    "diaNumero": 546,
+    "mesNumero": 19,
+    "leiturasTexto": "1 Cr\u00F4nicas 5",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-06-30"
+  },
+  {
+    "id": "dia-547",
+    "diaNumero": 547,
+    "mesNumero": 19,
+    "leiturasTexto": "1 Cr\u00F4nicas 6",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-07-01"
+  },
+  {
+    "id": "dia-548",
+    "diaNumero": 548,
+    "mesNumero": 19,
+    "leiturasTexto": "1 Cr\u00F4nicas 7",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-07-02"
+  },
+  {
+    "id": "dia-549",
+    "diaNumero": 549,
+    "mesNumero": 19,
+    "leiturasTexto": "1 Cr\u00F4nicas 8",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-07-03"
+  },
+  {
+    "id": "dia-550",
+    "diaNumero": 550,
+    "mesNumero": 19,
+    "leiturasTexto": "1 Cr\u00F4nicas 9, 1 Cr\u00F4nicas 10",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-07-04"
+  },
+  {
+    "id": "dia-551",
+    "diaNumero": 551,
+    "mesNumero": 19,
+    "leiturasTexto": "1 Cr\u00F4nicas 11",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-07-05"
+  },
+  {
+    "id": "dia-552",
+    "diaNumero": 552,
+    "mesNumero": 19,
+    "leiturasTexto": "1 Cr\u00F4nicas 12, 1 Cr\u00F4nicas 13",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-07-06"
+  },
+  {
+    "id": "dia-553",
+    "diaNumero": 553,
+    "mesNumero": 19,
+    "leiturasTexto": "1 Cr\u00F4nicas 14, 1 Cr\u00F4nicas 15",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-07-07"
+  },
+  {
+    "id": "dia-554",
+    "diaNumero": 554,
+    "mesNumero": 19,
+    "leiturasTexto": "1 Cr\u00F4nicas 16, 1 Cr\u00F4nicas 17",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-07-08"
+  },
+  {
+    "id": "dia-555",
+    "diaNumero": 555,
+    "mesNumero": 19,
+    "leiturasTexto": "1 Cr\u00F4nicas 18, 1 Cr\u00F4nicas 19",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-07-09"
+  },
+  {
+    "id": "dia-556",
+    "diaNumero": 556,
+    "mesNumero": 19,
+    "leiturasTexto": "1 Cr\u00F4nicas 20, 1 Cr\u00F4nicas 21, 1 Cr\u00F4nicas 22",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-07-10"
+  },
+  {
+    "id": "dia-557",
+    "diaNumero": 557,
+    "mesNumero": 19,
+    "leiturasTexto": "1 Cr\u00F4nicas 23",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-07-11"
+  },
+  {
+    "id": "dia-558",
+    "diaNumero": 558,
+    "mesNumero": 19,
+    "leiturasTexto": "1 Cr\u00F4nicas 24, 1 Cr\u00F4nicas 25",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-07-12"
+  },
+  {
+    "id": "dia-559",
+    "diaNumero": 559,
+    "mesNumero": 19,
+    "leiturasTexto": "1 Cr\u00F4nicas 26, 1 Cr\u00F4nicas 27",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-07-13"
+  },
+  {
+    "id": "dia-560",
+    "diaNumero": 560,
+    "mesNumero": 19,
+    "leiturasTexto": "1 Cr\u00F4nicas 28",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-07-14"
+  },
+  {
+    "id": "dia-561",
+    "diaNumero": 561,
+    "mesNumero": 19,
+    "leiturasTexto": "1 Cr\u00F4nicas 29, 2 Cr\u00F4nicas 1, 2 Cr\u00F4nicas 2",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-07-15"
+  },
+  {
+    "id": "dia-562",
+    "diaNumero": 562,
+    "mesNumero": 19,
+    "leiturasTexto": "2 Cr\u00F4nicas 3, 2 Cr\u00F4nicas 4, 2 Cr\u00F4nicas 5",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-07-16"
+  },
+  {
+    "id": "dia-563",
+    "diaNumero": 563,
+    "mesNumero": 19,
+    "leiturasTexto": "2 Cr\u00F4nicas 6",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-07-17"
+  },
+  {
+    "id": "dia-564",
+    "diaNumero": 564,
+    "mesNumero": 19,
+    "leiturasTexto": "2 Cr\u00F4nicas 7, 2 Cr\u00F4nicas 8",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-07-18"
+  },
+  {
+    "id": "dia-565",
+    "diaNumero": 565,
+    "mesNumero": 19,
+    "leiturasTexto": "2 Cr\u00F4nicas 9, 2 Cr\u00F4nicas 10, 2 Cr\u00F4nicas 11",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-07-19"
+  },
+  {
+    "id": "dia-566",
+    "diaNumero": 566,
+    "mesNumero": 19,
+    "leiturasTexto": "2 Cr\u00F4nicas 12, 2 Cr\u00F4nicas 13",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-07-20"
+  },
+  {
+    "id": "dia-567",
+    "diaNumero": 567,
+    "mesNumero": 19,
+    "leiturasTexto": "2 Cr\u00F4nicas 14, 2 Cr\u00F4nicas 15, 2 Cr\u00F4nicas 16",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-07-21"
+  },
+  {
+    "id": "dia-568",
+    "diaNumero": 568,
+    "mesNumero": 19,
+    "leiturasTexto": "2 Cr\u00F4nicas 17, 2 Cr\u00F4nicas 18",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-07-22"
+  },
+  {
+    "id": "dia-569",
+    "diaNumero": 569,
+    "mesNumero": 19,
+    "leiturasTexto": "2 Cr\u00F4nicas 19, 2 Cr\u00F4nicas 20",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-07-23"
+  },
+  {
+    "id": "dia-570",
+    "diaNumero": 570,
+    "mesNumero": 19,
+    "leiturasTexto": "2 Cr\u00F4nicas 21, 2 Cr\u00F4nicas 22, 2 Cr\u00F4nicas 23",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-07-24"
+  },
+  {
+    "id": "dia-571",
+    "diaNumero": 571,
+    "mesNumero": 20,
+    "leiturasTexto": "2 Cr\u00F4nicas 24, 2 Cr\u00F4nicas 25",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-07-25"
+  },
+  {
+    "id": "dia-572",
+    "diaNumero": 572,
+    "mesNumero": 20,
+    "leiturasTexto": "2 Cr\u00F4nicas 26, 2 Cr\u00F4nicas 27, 2 Cr\u00F4nicas 28",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-07-26"
+  },
+  {
+    "id": "dia-573",
+    "diaNumero": 573,
+    "mesNumero": 20,
+    "leiturasTexto": "2 Cr\u00F4nicas 29",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-07-27"
+  },
+  {
+    "id": "dia-574",
+    "diaNumero": 574,
+    "mesNumero": 20,
+    "leiturasTexto": "2 Cr\u00F4nicas 30, 2 Cr\u00F4nicas 31",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-07-28"
+  },
+  {
+    "id": "dia-575",
+    "diaNumero": 575,
+    "mesNumero": 20,
+    "leiturasTexto": "2 Cr\u00F4nicas 32, 2 Cr\u00F4nicas 33",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-07-29"
+  },
+  {
+    "id": "dia-576",
+    "diaNumero": 576,
+    "mesNumero": 20,
+    "leiturasTexto": "2 Cr\u00F4nicas 34, 2 Cr\u00F4nicas 35",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-07-30"
+  },
+  {
+    "id": "dia-577",
+    "diaNumero": 577,
+    "mesNumero": 20,
+    "leiturasTexto": "2 Cr\u00F4nicas 36, Esdras 1",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-07-31"
+  },
+  {
+    "id": "dia-578",
+    "diaNumero": 578,
+    "mesNumero": 20,
+    "leiturasTexto": "Esdras 2",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-08-01"
+  },
+  {
+    "id": "dia-579",
+    "diaNumero": 579,
+    "mesNumero": 20,
+    "leiturasTexto": "Esdras 3, Esdras 4",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-08-02"
+  },
+  {
+    "id": "dia-580",
+    "diaNumero": 580,
+    "mesNumero": 20,
+    "leiturasTexto": "Esdras 5, Esdras 6",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-08-03"
+  },
+  {
+    "id": "dia-581",
+    "diaNumero": 581,
+    "mesNumero": 20,
+    "leiturasTexto": "Esdras 7, Esdras 8",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-08-04"
+  },
+  {
+    "id": "dia-582",
+    "diaNumero": 582,
+    "mesNumero": 20,
+    "leiturasTexto": "Esdras 9, Esdras 10",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-08-05"
+  },
+  {
+    "id": "dia-583",
+    "diaNumero": 583,
+    "mesNumero": 20,
+    "leiturasTexto": "Neemias 1, Neemias 2",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-08-06"
+  },
+  {
+    "id": "dia-584",
+    "diaNumero": 584,
+    "mesNumero": 20,
+    "leiturasTexto": "Neemias 3, Neemias 4",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-08-07"
+  },
+  {
+    "id": "dia-585",
+    "diaNumero": 585,
+    "mesNumero": 20,
+    "leiturasTexto": "Neemias 5, Neemias 6",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-08-08"
+  },
+  {
+    "id": "dia-586",
+    "diaNumero": 586,
+    "mesNumero": 20,
+    "leiturasTexto": "Neemias 7",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-08-09"
+  },
+  {
+    "id": "dia-587",
+    "diaNumero": 587,
+    "mesNumero": 20,
+    "leiturasTexto": "Neemias 8, Neemias 9",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-08-10"
+  },
+  {
+    "id": "dia-588",
+    "diaNumero": 588,
+    "mesNumero": 20,
+    "leiturasTexto": "Neemias 10",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-08-11"
+  },
+  {
+    "id": "dia-589",
+    "diaNumero": 589,
+    "mesNumero": 20,
+    "leiturasTexto": "Neemias 11",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-08-12"
+  },
+  {
+    "id": "dia-590",
+    "diaNumero": 590,
+    "mesNumero": 20,
+    "leiturasTexto": "Neemias 12",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-08-13"
+  },
+  {
+    "id": "dia-591",
+    "diaNumero": 591,
+    "mesNumero": 20,
+    "leiturasTexto": "Neemias 13, Ageu 1, Ageu 2",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-08-14"
+  },
+  {
+    "id": "dia-592",
+    "diaNumero": 592,
+    "mesNumero": 20,
+    "leiturasTexto": "Zacarias 1, Zacarias 2, Zacarias 3",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-08-15"
+  },
+  {
+    "id": "dia-593",
+    "diaNumero": 593,
+    "mesNumero": 20,
+    "leiturasTexto": "Zacarias 4, Zacarias 5, Zacarias 6, Zacarias 7",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-08-16"
+  },
+  {
+    "id": "dia-594",
+    "diaNumero": 594,
+    "mesNumero": 20,
+    "leiturasTexto": "Zacarias 8, Zacarias 9, Zacarias 10",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-08-17"
+  },
+  {
+    "id": "dia-595",
+    "diaNumero": 595,
+    "mesNumero": 20,
+    "leiturasTexto": "Zacarias 11, Zacarias 12, Zacarias 13",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-08-18"
+  },
+  {
+    "id": "dia-596",
+    "diaNumero": 596,
+    "mesNumero": 20,
+    "leiturasTexto": "Zacarias 14, Isa\u00EDas 56, Isa\u00EDas 57",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-08-19"
+  },
+  {
+    "id": "dia-597",
+    "diaNumero": 597,
+    "mesNumero": 20,
+    "leiturasTexto": "Isa\u00EDas 58, Isa\u00EDas 59, Isa\u00EDas 60",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-08-20"
+  },
+  {
+    "id": "dia-598",
+    "diaNumero": 598,
+    "mesNumero": 20,
+    "leiturasTexto": "Isa\u00EDas 61, Isa\u00EDas 62, Isa\u00EDas 63",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-08-21"
+  },
+  {
+    "id": "dia-599",
+    "diaNumero": 599,
+    "mesNumero": 20,
+    "leiturasTexto": "Isa\u00EDas 64, Isa\u00EDas 65, Isa\u00EDas 66",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-08-22"
+  },
+  {
+    "id": "dia-600",
+    "diaNumero": 600,
+    "mesNumero": 20,
+    "leiturasTexto": "Malaquias 1, Malaquias 2, Malaquias 3",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-08-23"
+  },
+  {
+    "id": "dia-601",
+    "diaNumero": 601,
+    "mesNumero": 21,
+    "leiturasTexto": "Joel 1, Joel 2",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-08-24"
+  },
+  {
+    "id": "dia-602",
+    "diaNumero": 602,
+    "mesNumero": 21,
+    "leiturasTexto": "Joel 3, Joel 4, Jonas 1",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-08-25"
+  },
+  {
+    "id": "dia-603",
+    "diaNumero": 603,
+    "mesNumero": 21,
+    "leiturasTexto": "Jonas 2, Jonas 3, Jonas 4, Rute 1",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-08-26"
+  },
+  {
+    "id": "dia-604",
+    "diaNumero": 604,
+    "mesNumero": 21,
+    "leiturasTexto": "Rute 2, Rute 3",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-08-27"
+  },
+  {
+    "id": "dia-605",
+    "diaNumero": 605,
+    "mesNumero": 21,
+    "leiturasTexto": "Rute 4, Tobias 1, Tobias 2",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-08-28"
+  },
+  {
+    "id": "dia-606",
+    "diaNumero": 606,
+    "mesNumero": 21,
+    "leiturasTexto": "Tobias 3, Tobias 4",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-08-29"
+  },
+  {
+    "id": "dia-607",
+    "diaNumero": 607,
+    "mesNumero": 21,
+    "leiturasTexto": "Tobias 5, Tobias 6, Tobias 7",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-08-30"
+  },
+  {
+    "id": "dia-608",
+    "diaNumero": 608,
+    "mesNumero": 21,
+    "leiturasTexto": "Tobias 8, Tobias 9, Tobias 10, Tobias 11",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-08-31"
+  },
+  {
+    "id": "dia-609",
+    "diaNumero": 609,
+    "mesNumero": 21,
+    "leiturasTexto": "Tobias 12, Tobias 13",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-09-01"
+  },
+  {
+    "id": "dia-610",
+    "diaNumero": 610,
+    "mesNumero": 21,
+    "leiturasTexto": "Tobias 14, Judite 1, Judite 2",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-09-02"
+  },
+  {
+    "id": "dia-611",
+    "diaNumero": 611,
+    "mesNumero": 21,
+    "leiturasTexto": "Judite 3, Judite 4, Judite 5",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-09-03"
+  },
+  {
+    "id": "dia-612",
+    "diaNumero": 612,
+    "mesNumero": 21,
+    "leiturasTexto": "Judite 6, Judite 7",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-09-04"
+  },
+  {
+    "id": "dia-613",
+    "diaNumero": 613,
+    "mesNumero": 21,
+    "leiturasTexto": "Judite 8, Judite 9",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-09-05"
+  },
+  {
+    "id": "dia-614",
+    "diaNumero": 614,
+    "mesNumero": 21,
+    "leiturasTexto": "Judite 10, Judite 11",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-09-06"
+  },
+  {
+    "id": "dia-615",
+    "diaNumero": 615,
+    "mesNumero": 21,
+    "leiturasTexto": "Judite 12, Judite 13",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-09-07"
+  },
+  {
+    "id": "dia-616",
+    "diaNumero": 616,
+    "mesNumero": 21,
+    "leiturasTexto": "Judite 14, Judite 15, Judite 16",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-09-08"
+  },
+  {
+    "id": "dia-617",
+    "diaNumero": 617,
+    "mesNumero": 21,
+    "leiturasTexto": "Ester 1, Ester 2",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-09-09"
+  },
+  {
+    "id": "dia-618",
+    "diaNumero": 618,
+    "mesNumero": 21,
+    "leiturasTexto": "Ester 3, Ester 4, Ester 5, Ester 6",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-09-10"
+  },
+  {
+    "id": "dia-619",
+    "diaNumero": 619,
+    "mesNumero": 21,
+    "leiturasTexto": "Ester 7, Ester 8, Ester 9",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-09-11"
+  },
+  {
+    "id": "dia-620",
+    "diaNumero": 620,
+    "mesNumero": 21,
+    "leiturasTexto": "Ester 10, Ester 11, Ester 12",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-09-12"
+  },
+  {
+    "id": "dia-621",
+    "diaNumero": 621,
+    "mesNumero": 21,
+    "leiturasTexto": "Ester 13, Ester 14, Ester 15",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-09-13"
+  },
+  {
+    "id": "dia-622",
+    "diaNumero": 622,
+    "mesNumero": 21,
+    "leiturasTexto": "Ester 16, C\u00E2ntico dos C\u00E2nticos 1, C\u00E2ntico dos C\u00E2nticos 2",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-09-14"
+  },
+  {
+    "id": "dia-623",
+    "diaNumero": 623,
+    "mesNumero": 21,
+    "leiturasTexto": "C\u00E2ntico dos C\u00E2nticos 3, C\u00E2ntico dos C\u00E2nticos 4, C\u00E2ntico dos C\u00E2nticos 5",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-09-15"
+  },
+  {
+    "id": "dia-624",
+    "diaNumero": 624,
+    "mesNumero": 21,
+    "leiturasTexto": "C\u00E2ntico dos C\u00E2nticos 6, C\u00E2ntico dos C\u00E2nticos 7, C\u00E2ntico dos C\u00E2nticos 8, J\u00F3 1",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-09-16"
+  },
+  {
+    "id": "dia-625",
+    "diaNumero": 625,
+    "mesNumero": 21,
+    "leiturasTexto": "J\u00F3 2, J\u00F3 3",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-09-17"
+  },
+  {
+    "id": "dia-626",
+    "diaNumero": 626,
+    "mesNumero": 21,
+    "leiturasTexto": "J\u00F3 4, J\u00F3 5",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-09-18"
+  },
+  {
+    "id": "dia-627",
+    "diaNumero": 627,
+    "mesNumero": 21,
+    "leiturasTexto": "J\u00F3 6, J\u00F3 7",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-09-19"
+  },
+  {
+    "id": "dia-628",
+    "diaNumero": 628,
+    "mesNumero": 21,
+    "leiturasTexto": "J\u00F3 8, J\u00F3 9",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-09-20"
+  },
+  {
+    "id": "dia-629",
+    "diaNumero": 629,
+    "mesNumero": 21,
+    "leiturasTexto": "J\u00F3 10, J\u00F3 11",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-09-21"
+  },
+  {
+    "id": "dia-630",
+    "diaNumero": 630,
+    "mesNumero": 21,
+    "leiturasTexto": "J\u00F3 12, J\u00F3 13",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-09-22"
+  },
+  {
+    "id": "dia-631",
+    "diaNumero": 631,
+    "mesNumero": 22,
+    "leiturasTexto": "J\u00F3 14, J\u00F3 15",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-09-23"
+  },
+  {
+    "id": "dia-632",
+    "diaNumero": 632,
+    "mesNumero": 22,
+    "leiturasTexto": "J\u00F3 16, J\u00F3 17",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-09-24"
+  },
+  {
+    "id": "dia-633",
+    "diaNumero": 633,
+    "mesNumero": 22,
+    "leiturasTexto": "J\u00F3 18, J\u00F3 19",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-09-25"
+  },
+  {
+    "id": "dia-634",
+    "diaNumero": 634,
+    "mesNumero": 22,
+    "leiturasTexto": "J\u00F3 20, J\u00F3 21",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-09-26"
+  },
+  {
+    "id": "dia-635",
+    "diaNumero": 635,
+    "mesNumero": 22,
+    "leiturasTexto": "J\u00F3 22, J\u00F3 23",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-09-27"
+  },
+  {
+    "id": "dia-636",
+    "diaNumero": 636,
+    "mesNumero": 22,
+    "leiturasTexto": "J\u00F3 24, J\u00F3 25, J\u00F3 26",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-09-28"
+  },
+  {
+    "id": "dia-637",
+    "diaNumero": 637,
+    "mesNumero": 22,
+    "leiturasTexto": "J\u00F3 27, J\u00F3 28",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-09-29"
+  },
+  {
+    "id": "dia-638",
+    "diaNumero": 638,
+    "mesNumero": 22,
+    "leiturasTexto": "J\u00F3 29, J\u00F3 30",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-09-30"
+  },
+  {
+    "id": "dia-639",
+    "diaNumero": 639,
+    "mesNumero": 22,
+    "leiturasTexto": "J\u00F3 31",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-10-01"
+  },
+  {
+    "id": "dia-640",
+    "diaNumero": 640,
+    "mesNumero": 22,
+    "leiturasTexto": "J\u00F3 32, J\u00F3 33",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-10-02"
+  },
+  {
+    "id": "dia-641",
+    "diaNumero": 641,
+    "mesNumero": 22,
+    "leiturasTexto": "J\u00F3 34, J\u00F3 35",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-10-03"
+  },
+  {
+    "id": "dia-642",
+    "diaNumero": 642,
+    "mesNumero": 22,
+    "leiturasTexto": "J\u00F3 36, J\u00F3 37",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-10-04"
+  },
+  {
+    "id": "dia-643",
+    "diaNumero": 643,
+    "mesNumero": 22,
+    "leiturasTexto": "J\u00F3 38",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-10-05"
+  },
+  {
+    "id": "dia-644",
+    "diaNumero": 644,
+    "mesNumero": 22,
+    "leiturasTexto": "J\u00F3 39, J\u00F3 40",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-10-06"
+  },
+  {
+    "id": "dia-645",
+    "diaNumero": 645,
+    "mesNumero": 22,
+    "leiturasTexto": "J\u00F3 41, J\u00F3 42",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-10-07"
+  },
+  {
+    "id": "dia-646",
+    "diaNumero": 646,
+    "mesNumero": 22,
+    "leiturasTexto": "Eclesiastes 1, Eclesiastes 2",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-10-08"
+  },
+  {
+    "id": "dia-647",
+    "diaNumero": 647,
+    "mesNumero": 22,
+    "leiturasTexto": "Eclesiastes 3, Eclesiastes 4, Eclesiastes 5",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-10-09"
+  },
+  {
+    "id": "dia-648",
+    "diaNumero": 648,
+    "mesNumero": 22,
+    "leiturasTexto": "Eclesiastes 6, Eclesiastes 7",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-10-10"
+  },
+  {
+    "id": "dia-649",
+    "diaNumero": 649,
+    "mesNumero": 22,
+    "leiturasTexto": "Eclesiastes 8, Eclesiastes 9, Eclesiastes 10",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-10-11"
+  },
+  {
+    "id": "dia-650",
+    "diaNumero": 650,
+    "mesNumero": 22,
+    "leiturasTexto": "Eclesiastes 11, Eclesiastes 12",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-10-12"
+  },
+  {
+    "id": "dia-651",
+    "diaNumero": 651,
+    "mesNumero": 22,
+    "leiturasTexto": "1 Macabeus 1",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-10-13"
+  },
+  {
+    "id": "dia-652",
+    "diaNumero": 652,
+    "mesNumero": 22,
+    "leiturasTexto": "1 Macabeus 2",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-10-14"
+  },
+  {
+    "id": "dia-653",
+    "diaNumero": 653,
+    "mesNumero": 22,
+    "leiturasTexto": "1 Macabeus 3",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-10-15"
+  },
+  {
+    "id": "dia-654",
+    "diaNumero": 654,
+    "mesNumero": 22,
+    "leiturasTexto": "1 Macabeus 4",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-10-16"
+  },
+  {
+    "id": "dia-655",
+    "diaNumero": 655,
+    "mesNumero": 22,
+    "leiturasTexto": "1 Macabeus 5",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-10-17"
+  },
+  {
+    "id": "dia-656",
+    "diaNumero": 656,
+    "mesNumero": 22,
+    "leiturasTexto": "1 Macabeus 6",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-10-18"
+  },
+  {
+    "id": "dia-657",
+    "diaNumero": 657,
+    "mesNumero": 22,
+    "leiturasTexto": "1 Macabeus 7",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-10-19"
+  },
+  {
+    "id": "dia-658",
+    "diaNumero": 658,
+    "mesNumero": 22,
+    "leiturasTexto": "1 Macabeus 8",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-10-20"
+  },
+  {
+    "id": "dia-659",
+    "diaNumero": 659,
+    "mesNumero": 22,
+    "leiturasTexto": "1 Macabeus 9",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-10-21"
+  },
+  {
+    "id": "dia-660",
+    "diaNumero": 660,
+    "mesNumero": 22,
+    "leiturasTexto": "1 Macabeus 10",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-10-22"
+  },
+  {
+    "id": "dia-661",
+    "diaNumero": 661,
+    "mesNumero": 23,
+    "leiturasTexto": "1 Macabeus 11",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-10-23"
+  },
+  {
+    "id": "dia-662",
+    "diaNumero": 662,
+    "mesNumero": 23,
+    "leiturasTexto": "1 Macabeus 12",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-10-24"
+  },
+  {
+    "id": "dia-663",
+    "diaNumero": 663,
+    "mesNumero": 23,
+    "leiturasTexto": "1 Macabeus 13",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-10-25"
+  },
+  {
+    "id": "dia-664",
+    "diaNumero": 664,
+    "mesNumero": 23,
+    "leiturasTexto": "1 Macabeus 14",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-10-26"
+  },
+  {
+    "id": "dia-665",
+    "diaNumero": 665,
+    "mesNumero": 23,
+    "leiturasTexto": "1 Macabeus 15",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-10-27"
+  },
+  {
+    "id": "dia-666",
+    "diaNumero": 666,
+    "mesNumero": 23,
+    "leiturasTexto": "1 Macabeus 16",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-10-28"
+  },
+  {
+    "id": "dia-667",
+    "diaNumero": 667,
+    "mesNumero": 23,
+    "leiturasTexto": "2 Macabeus 1",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-10-29"
+  },
+  {
+    "id": "dia-668",
+    "diaNumero": 668,
+    "mesNumero": 23,
+    "leiturasTexto": "2 Macabeus 2",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-10-30"
+  },
+  {
+    "id": "dia-669",
+    "diaNumero": 669,
+    "mesNumero": 23,
+    "leiturasTexto": "2 Macabeus 3",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-10-31"
+  },
+  {
+    "id": "dia-670",
+    "diaNumero": 670,
+    "mesNumero": 23,
+    "leiturasTexto": "2 Macabeus 4",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-11-01"
+  },
+  {
+    "id": "dia-671",
+    "diaNumero": 671,
+    "mesNumero": 23,
+    "leiturasTexto": "2 Macabeus 5",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-11-02"
+  },
+  {
+    "id": "dia-672",
+    "diaNumero": 672,
+    "mesNumero": 23,
+    "leiturasTexto": "2 Macabeus 6",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-11-03"
+  },
+  {
+    "id": "dia-673",
+    "diaNumero": 673,
+    "mesNumero": 23,
+    "leiturasTexto": "2 Macabeus 7",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-11-04"
+  },
+  {
+    "id": "dia-674",
+    "diaNumero": 674,
+    "mesNumero": 23,
+    "leiturasTexto": "2 Macabeus 8",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-11-05"
+  },
+  {
+    "id": "dia-675",
+    "diaNumero": 675,
+    "mesNumero": 23,
+    "leiturasTexto": "2 Macabeus 9, 2 Macabeus 10",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-11-06"
+  },
+  {
+    "id": "dia-676",
+    "diaNumero": 676,
+    "mesNumero": 23,
+    "leiturasTexto": "2 Macabeus 11",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-11-07"
+  },
+  {
+    "id": "dia-677",
+    "diaNumero": 677,
+    "mesNumero": 23,
+    "leiturasTexto": "2 Macabeus 12, 2 Macabeus 13",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-11-08"
+  },
+  {
+    "id": "dia-678",
+    "diaNumero": 678,
+    "mesNumero": 23,
+    "leiturasTexto": "2 Macabeus 14",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-11-09"
+  },
+  {
+    "id": "dia-679",
+    "diaNumero": 679,
+    "mesNumero": 23,
+    "leiturasTexto": "2 Macabeus 15",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-11-10"
+  },
+  {
+    "id": "dia-680",
+    "diaNumero": 680,
+    "mesNumero": 23,
+    "leiturasTexto": "Baruc 1, Baruc 2",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-11-11"
+  },
+  {
+    "id": "dia-681",
+    "diaNumero": 681,
+    "mesNumero": 23,
+    "leiturasTexto": "Baruc 3",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-11-12"
+  },
+  {
+    "id": "dia-682",
+    "diaNumero": 682,
+    "mesNumero": 23,
+    "leiturasTexto": "Baruc 4, Baruc 5",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-11-13"
+  },
+  {
+    "id": "dia-683",
+    "diaNumero": 683,
+    "mesNumero": 23,
+    "leiturasTexto": "Baruc 6",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-11-14"
+  },
+  {
+    "id": "dia-684",
+    "diaNumero": 684,
+    "mesNumero": 23,
+    "leiturasTexto": "Daniel 1",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-11-15"
+  },
+  {
+    "id": "dia-685",
+    "diaNumero": 685,
+    "mesNumero": 23,
+    "leiturasTexto": "Daniel 2",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-11-16"
+  },
+  {
+    "id": "dia-686",
+    "diaNumero": 686,
+    "mesNumero": 23,
+    "leiturasTexto": "Daniel 3",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-11-17"
+  },
+  {
+    "id": "dia-687",
+    "diaNumero": 687,
+    "mesNumero": 23,
+    "leiturasTexto": "Daniel 4",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-11-18"
+  },
+  {
+    "id": "dia-688",
+    "diaNumero": 688,
+    "mesNumero": 23,
+    "leiturasTexto": "Daniel 5",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-11-19"
+  },
+  {
+    "id": "dia-689",
+    "diaNumero": 689,
+    "mesNumero": 23,
+    "leiturasTexto": "Daniel 6, Daniel 7",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-11-20"
+  },
+  {
+    "id": "dia-690",
+    "diaNumero": 690,
+    "mesNumero": 23,
+    "leiturasTexto": "Daniel 8, Daniel 9",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-11-21"
+  },
+  {
+    "id": "dia-691",
+    "diaNumero": 691,
+    "mesNumero": 24,
+    "leiturasTexto": "Daniel 10, Daniel 11",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-11-22"
+  },
+  {
+    "id": "dia-692",
+    "diaNumero": 692,
+    "mesNumero": 24,
+    "leiturasTexto": "Daniel 12",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-11-23"
+  },
+  {
+    "id": "dia-693",
+    "diaNumero": 693,
+    "mesNumero": 24,
+    "leiturasTexto": "Daniel 13",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-11-24"
+  },
+  {
+    "id": "dia-694",
+    "diaNumero": 694,
+    "mesNumero": 24,
+    "leiturasTexto": "Daniel 14, Lev\u00EDtico 1",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-11-25"
+  },
+  {
+    "id": "dia-695",
+    "diaNumero": 695,
+    "mesNumero": 24,
+    "leiturasTexto": "Lev\u00EDtico 2, Lev\u00EDtico 3",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-11-26"
+  },
+  {
+    "id": "dia-696",
+    "diaNumero": 696,
+    "mesNumero": 24,
+    "leiturasTexto": "Lev\u00EDtico 4, Lev\u00EDtico 5",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-11-27"
+  },
+  {
+    "id": "dia-697",
+    "diaNumero": 697,
+    "mesNumero": 24,
+    "leiturasTexto": "Lev\u00EDtico 6, Lev\u00EDtico 7",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-11-28"
+  },
+  {
+    "id": "dia-698",
+    "diaNumero": 698,
+    "mesNumero": 24,
+    "leiturasTexto": "Lev\u00EDtico 8",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-11-29"
+  },
+  {
+    "id": "dia-699",
+    "diaNumero": 699,
+    "mesNumero": 24,
+    "leiturasTexto": "Lev\u00EDtico 9, Lev\u00EDtico 10",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-11-30"
+  },
+  {
+    "id": "dia-700",
+    "diaNumero": 700,
+    "mesNumero": 24,
+    "leiturasTexto": "Lev\u00EDtico 11, Lev\u00EDtico 12",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-12-01"
+  },
+  {
+    "id": "dia-701",
+    "diaNumero": 701,
+    "mesNumero": 24,
+    "leiturasTexto": "Lev\u00EDtico 13",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-12-02"
+  },
+  {
+    "id": "dia-702",
+    "diaNumero": 702,
+    "mesNumero": 24,
+    "leiturasTexto": "Lev\u00EDtico 14",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-12-03"
+  },
+  {
+    "id": "dia-703",
+    "diaNumero": 703,
+    "mesNumero": 24,
+    "leiturasTexto": "Lev\u00EDtico 15",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-12-04"
+  },
+  {
+    "id": "dia-704",
+    "diaNumero": 704,
+    "mesNumero": 24,
+    "leiturasTexto": "Lev\u00EDtico 16, Lev\u00EDtico 17",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-12-05"
+  },
+  {
+    "id": "dia-705",
+    "diaNumero": 705,
+    "mesNumero": 24,
+    "leiturasTexto": "Lev\u00EDtico 18, Lev\u00EDtico 19",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-12-06"
+  },
+  {
+    "id": "dia-706",
+    "diaNumero": 706,
+    "mesNumero": 24,
+    "leiturasTexto": "Lev\u00EDtico 20, Lev\u00EDtico 21",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-12-07"
+  },
+  {
+    "id": "dia-707",
+    "diaNumero": 707,
+    "mesNumero": 24,
+    "leiturasTexto": "Lev\u00EDtico 22",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-12-08"
+  },
+  {
+    "id": "dia-708",
+    "diaNumero": 708,
+    "mesNumero": 24,
+    "leiturasTexto": "Lev\u00EDtico 23, Lev\u00EDtico 24",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-12-09"
+  },
+  {
+    "id": "dia-709",
+    "diaNumero": 709,
+    "mesNumero": 24,
+    "leiturasTexto": "Lev\u00EDtico 25",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-12-10"
+  },
+  {
+    "id": "dia-710",
+    "diaNumero": 710,
+    "mesNumero": 24,
+    "leiturasTexto": "Lev\u00EDtico 26",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-12-11"
+  },
+  {
+    "id": "dia-711",
+    "diaNumero": 711,
+    "mesNumero": 24,
+    "leiturasTexto": "Lev\u00EDtico 27",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-12-12"
+  },
+  {
+    "id": "dia-712",
+    "diaNumero": 712,
+    "mesNumero": 24,
+    "leiturasTexto": "Deuteron\u00F4mio 1",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-12-13"
+  },
+  {
+    "id": "dia-713",
+    "diaNumero": 713,
+    "mesNumero": 24,
+    "leiturasTexto": "Deuteron\u00F4mio 2, Deuteron\u00F4mio 3",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-12-14"
+  },
+  {
+    "id": "dia-714",
+    "diaNumero": 714,
+    "mesNumero": 24,
+    "leiturasTexto": "Deuteron\u00F4mio 4",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-12-15"
+  },
+  {
+    "id": "dia-715",
+    "diaNumero": 715,
+    "mesNumero": 24,
+    "leiturasTexto": "Deuteron\u00F4mio 5, Deuteron\u00F4mio 6",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-12-16"
+  },
+  {
+    "id": "dia-716",
+    "diaNumero": 716,
+    "mesNumero": 24,
+    "leiturasTexto": "Deuteron\u00F4mio 7, Deuteron\u00F4mio 8",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-12-17"
+  },
+  {
+    "id": "dia-717",
+    "diaNumero": 717,
+    "mesNumero": 24,
+    "leiturasTexto": "Deuteron\u00F4mio 9, Deuteron\u00F4mio 10",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-12-18"
+  },
+  {
+    "id": "dia-718",
+    "diaNumero": 718,
+    "mesNumero": 24,
+    "leiturasTexto": "Deuteron\u00F4mio 11",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-12-19"
+  },
+  {
+    "id": "dia-719",
+    "diaNumero": 719,
+    "mesNumero": 24,
+    "leiturasTexto": "Deuteron\u00F4mio 12, Deuteron\u00F4mio 13",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-12-20"
+  },
+  {
+    "id": "dia-720",
+    "diaNumero": 720,
+    "mesNumero": 24,
+    "leiturasTexto": "Deuteron\u00F4mio 14, Deuteron\u00F4mio 15",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-12-21"
+  },
+  {
+    "id": "dia-721",
+    "diaNumero": 721,
+    "mesNumero": 25,
+    "leiturasTexto": "Deuteron\u00F4mio 16, Deuteron\u00F4mio 17, Deuteron\u00F4mio 18",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-12-22"
+  },
+  {
+    "id": "dia-722",
+    "diaNumero": 722,
+    "mesNumero": 25,
+    "leiturasTexto": "Deuteron\u00F4mio 19, Deuteron\u00F4mio 20",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-12-23"
+  },
+  {
+    "id": "dia-723",
+    "diaNumero": 723,
+    "mesNumero": 25,
+    "leiturasTexto": "Deuteron\u00F4mio 21, Deuteron\u00F4mio 22",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-12-24"
+  },
+  {
+    "id": "dia-724",
+    "diaNumero": 724,
+    "mesNumero": 25,
+    "leiturasTexto": "Deuteron\u00F4mio 23, Deuteron\u00F4mio 24",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-12-25"
+  },
+  {
+    "id": "dia-725",
+    "diaNumero": 725,
+    "mesNumero": 25,
+    "leiturasTexto": "Deuteron\u00F4mio 25, Deuteron\u00F4mio 26, Deuteron\u00F4mio 27",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-12-26"
+  },
+  {
+    "id": "dia-726",
+    "diaNumero": 726,
+    "mesNumero": 25,
+    "leiturasTexto": "Deuteron\u00F4mio 28",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-12-27"
+  },
+  {
+    "id": "dia-727",
+    "diaNumero": 727,
+    "mesNumero": 25,
+    "leiturasTexto": "Deuteron\u00F4mio 29",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-12-28"
+  },
+  {
+    "id": "dia-728",
+    "diaNumero": 728,
+    "mesNumero": 25,
+    "leiturasTexto": "Deuteron\u00F4mio 30, Deuteron\u00F4mio 31",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-12-29"
+  },
+  {
+    "id": "dia-729",
+    "diaNumero": 729,
+    "mesNumero": 25,
+    "leiturasTexto": "Deuteron\u00F4mio 32",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-12-30"
+  },
+  {
+    "id": "dia-730",
+    "diaNumero": 730,
+    "mesNumero": 25,
+    "leiturasTexto": "Deuteron\u00F4mio 33, Deuteron\u00F4mio 34",
+    "salmoNumero": null,
+    "concluido": false,
+    "dataPrevista": "2027-12-31"
+  }
+]

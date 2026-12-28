@@ -130,7 +130,7 @@ async function chooseAdjustment(page: Page) {
 async function signIn(page: Page) {
   await page.goto("/login");
   await page.getByLabel("Endereço de e-mail").fill("teste@example.test");
-  await page.getByPlaceholder("Sua senha").fill("senha-de-teste");
+  await page.getByLabel("Sua senha", { exact: true }).fill("senha-de-teste");
   await page.getByRole("button", { name: "Entrar" }).click();
   await expect(page).toHaveURL(/\/app(?:$|[/?#])/);
 }
@@ -144,7 +144,7 @@ test("oferece o reajuste no dashboard, compartilha a sessão e fecha sem decidir
   await expect(dialog(page)).toContainText("15/12/2026");
   await page.keyboard.press("Escape");
   await expect(dialog(page)).toHaveCount(0);
-  await page.getByRole("link", { name: "Plano", exact: true }).click();
+  await page.getByRole("link", { name: /^Plano(?: bíblico)?$/ }).click();
   await expect(page.getByRole("button", { name: "Reajustar calendário", exact: true })).toBeVisible();
   expect(api.simulations).toBe(1);
   expect(api.posts).toHaveLength(0);
@@ -173,7 +173,7 @@ test("oferta é única entre abas que consultam simultaneamente", async ({ conte
   const displayed = await dialog(page).count() ? page : other;
   await dismiss(displayed);
   await Promise.all([page.reload(), other.reload()]);
-  await expect(page.getByRole("heading", { name: "Sua jornada de formação" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /^Olá, / })).toBeVisible();
   await expect(other.getByRole("button", { name: "Reajustar calendário", exact: true })).toBeVisible();
   await expect(dialog(page)).toHaveCount(0);
   await expect(dialog(other)).toHaveCount(0);
@@ -237,10 +237,10 @@ test("confirma uma vez, exibe as novas datas e preserva o histórico", async ({ 
   }
   await expect(dialog(page)).toContainText("Calendário reajustado");
   await dismiss(page);
-  await expect(page.locator(".schedule-row").filter({ hasText: "Dia 2" })).toContainText(movedDate);
-  const history = page.locator(".schedule-row").filter({ hasText: "Dia 1" });
-  await expect(history).toContainText(historyDate);
-  await expect(history.getByRole("button", { name: "Desmarcar" })).toBeVisible();
+  await expect(page.locator('.sp-upcoming li[data-day="2"] time')).toHaveAttribute("datetime", movedDate);
+  const history = page.locator('.sp-upcoming li[data-day="1"]');
+  await expect(history.locator("time")).toHaveAttribute("datetime", historyDate);
+  await expect(history.getByRole("button", { name: /Desmarcar leitura/ })).toBeVisible();
   expect(api.posts).toEqual([{ planId: firstPlan, token: "simulacao-1", csrf: "csrf-de-teste" }]);
   expect(await page.evaluate(() => JSON.stringify(localStorage))).not.toContain("simulacao-1");
 });
@@ -304,7 +304,7 @@ test("descarta a simulação da tela anterior quando o plano muda durante a cons
     await page.goto("/app");
     await expect.poll(() => api.simulations).toBe(1);
     api.setPlan(secondPlan);
-    await page.getByRole("link", { name: "Plano", exact: true }).click();
+    await page.getByRole("link", { name: /^Plano(?: bíblico)?$/ }).click();
     await expect.poll(() => api.simulations).toBe(2);
     await expect(dialog(page)).toHaveCount(1);
   } finally {
@@ -377,7 +377,7 @@ test("sinal no dashboard e no plano elimina a consulta de atrasos e compartilha 
   try {
     await page.goto("/app");
     await expect.poll(() => api.simulations).toBe(1);
-    await page.getByRole("link", { name: "Plano", exact: true }).click();
+    await page.getByRole("link", { name: /^Plano(?: bíblico)?$/ }).click();
     await expect(page.getByRole("button", { name: "Reajustar calendário", exact: true })).toBeVisible();
   } finally {
     hold.release();
@@ -390,7 +390,7 @@ test("sinal no dashboard e no plano elimina a consulta de atrasos e compartilha 
 test("sinal de zero atrasos dispensa chamadas extras, inclusive ao navegar para o plano", async ({ context, page }) => {
   const api = await mockCalendar(context, { inlineSignals: true, overdue: 0 });
   await page.goto("/app");
-  await page.getByRole("link", { name: "Plano", exact: true }).click();
+  await page.getByRole("link", { name: /^Plano(?: bíblico)?$/ }).click();
   await expect(page.getByRole("button", { name: "Reajustar calendário", exact: true })).toBeVisible();
   await expect(dialog(page)).toHaveCount(0);
   expect(api.statuses).toBe(0);
@@ -407,7 +407,7 @@ test("sem Web Locks, a oferta ocorre uma vez por aba na sessão", async ({ conte
   await page.goto("/app");
   await expect(dialog(page)).toBeVisible();
   await dismiss(page);
-  await page.getByRole("link", { name: "Plano", exact: true }).click();
+  await page.getByRole("link", { name: /^Plano(?: bíblico)?$/ }).click();
   await expect(page.getByRole("button", { name: "Reajustar calendário", exact: true })).toBeVisible();
   await expect(dialog(page)).toHaveCount(0);
   expect(api.simulations).toBe(1);
@@ -434,7 +434,7 @@ test("login e logout não esperam pelo bloqueio da oferta em outra aba", async (
   }, `servico-palavra:calendario:v1:oferta:${firstUser}`);
   try {
     await signIn(page);
-    await expect(page.getByRole("heading", { name: "Sua jornada de formação" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: /^Olá, / })).toBeVisible();
     await page.getByRole("button", { name: /Sair$/ }).click();
     await expect(page).toHaveURL(/\/login$/);
   } finally {

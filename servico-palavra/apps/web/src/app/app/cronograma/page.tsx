@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Button, LinkButton } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
+import { Icon } from "@/components/ui/Icon";
 import { StatusNotice } from "@/components/ui/StatusNotice";
 import { ApiError } from "@/lib/api";
 import { PlanEndDate } from "@/components/plano-biblico/PlanEndDate";
@@ -12,6 +13,23 @@ import type { DiaPlanoBiblico } from "@/types/planoBiblico";
 
 type CronogramaViewState = "ready" | "empty" | "unauthorized" | "error";
 type ActionNotice = { variant: "success" | "error" | "info"; message: string } | null;
+
+function ScheduleHeading({ date }: { date?: string }) {
+  return <>
+    <LinkButton href="/app/plano-biblico" variant="ghost" className="sp-schedule-back"><Icon name="right" /> Plano bíblico</LinkButton>
+    <section className="schedule-stage relative mx-auto overflow-hidden rounded-[var(--sp-radius-hero)] bg-[#FFCC00] px-6 py-10 text-left sm:px-8 sm:py-12 md:px-14 md:py-16 lg:py-20 dark:bg-[#EAB308]">
+      <div className="schedule-orbit" aria-hidden="true" />
+      <div className="relative z-10 max-w-3xl">
+        <p className="text-xs font-black uppercase tracking-[0.3em] text-[#003A70]/70 sm:text-sm sm:tracking-[0.45em]">Visão geral do percurso</p>
+        <h1 className="mt-4 break-words text-4xl font-black tracking-[-.055em] text-[#003A70] sm:mt-5 sm:text-5xl md:text-6xl lg:text-7xl">Cronograma Completo</h1>
+        <p className="mt-4 max-w-2xl text-base font-medium leading-relaxed text-[#003A70]/80 sm:mt-5 sm:text-lg">
+          Consulte as principais leituras e fases do plano organizadas por mês. A leitura diária detalhada continua disponível na aba Plano.
+        </p>
+        <PlanEndDate date={date} className="mt-3 text-sm text-[#003A70]" />
+      </div>
+    </section>
+  </>;
+}
 
 async function fetchCronogramaSchedule() {
   const { plano, dias } = await getCronogramaAtivo();
@@ -130,13 +148,12 @@ export default function CronogramaPage() {
 
   if (loading) {
     return (
-      <div className="mx-auto max-w-5xl space-y-6">
-        <Card>
-          <p className="text-sm font-bold uppercase tracking-widest text-[#C99600] dark:text-[#FFCC00]">Cronograma</p>
-          <h1 className="mt-3 text-3xl font-black text-[var(--sp-brand)] dark:text-sky-100">Cronograma</h1>
-          <p className="mt-2 text-gray-500 dark:text-slate-300">Carregando dias do seu plano...</p>
-          <div className="mt-6 h-2 w-full max-w-md animate-pulse rounded-full bg-slate-100 dark:bg-slate-800" />
-        </Card>
+      <div className="sp-schedule-page mx-auto max-w-6xl space-y-7 sm:space-y-10 lg:space-y-12">
+        <ScheduleHeading />
+        <div role="status" aria-label="Carregando dias do seu plano" className="sp-loading-list">
+          <div className="sp-skeleton sp-skeleton-line" aria-hidden="true" />
+          <div className="sp-skeleton sp-skeleton-hero" aria-hidden="true" />
+        </div>
       </div>
     );
   }
@@ -187,18 +204,8 @@ export default function CronogramaPage() {
   }
 
   return (
-    <div className="mx-auto max-w-6xl space-y-7 sm:space-y-10 lg:space-y-12">
-      <section className="schedule-stage relative mx-auto overflow-hidden rounded-[var(--sp-radius-hero)] bg-[#FFCC00] px-6 py-10 text-left sm:px-8 sm:py-12 md:px-14 md:py-16 lg:py-20 dark:bg-[#EAB308]">
-        <div className="schedule-orbit" aria-hidden="true" />
-        <div className="relative z-10 max-w-3xl">
-          <p className="text-xs font-black uppercase tracking-[0.3em] text-[#003A70]/70 sm:text-sm sm:tracking-[0.45em]">Visão geral do percurso</p>
-          <h1 className="mt-4 break-words text-4xl font-black tracking-[-.055em] text-[#003A70] sm:mt-5 sm:text-5xl md:text-6xl lg:text-7xl">Cronograma Completo</h1>
-          <p className="mt-4 max-w-2xl text-base font-medium leading-relaxed text-[#003A70]/80 sm:mt-5 sm:text-lg">
-            Consulte as principais leituras e fases do plano organizadas por mês. A leitura diária detalhada continua disponível na aba Plano.
-          </p>
-          <PlanEndDate date={schedule?.dataFimPrevista} className="mt-3 text-sm text-[#003A70]" />
-        </div>
-      </section>
+    <div className="sp-schedule-page mx-auto max-w-6xl space-y-7 sm:space-y-10 lg:space-y-12">
+      <ScheduleHeading date={schedule?.dataFimPrevista} />
       {actionNotice && <StatusNotice variant={actionNotice.variant}>{actionNotice.message}</StatusNotice>}
       <MonthlySchedule dias={schedule?.dias ?? []} onToggleDay={handleToggleDay} pendingDayId={pendingDayId} />
     </div>

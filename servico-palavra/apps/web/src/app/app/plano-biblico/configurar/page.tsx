@@ -83,7 +83,7 @@ export default function ConfigurarPlanoPage() {
     return (
       <div className="mx-auto grid max-w-5xl gap-6">
         <section className="rounded-2xl border border-gray-100 bg-white p-8 shadow-sm">
-          <p className="text-sm font-bold uppercase tracking-widest text-[#FFCC00]">Plano bíblico</p>
+          <p className="text-sm font-bold uppercase tracking-widest text-[var(--sp-auth-text-gold)]">Plano bíblico</p>
           <h1 className="mt-3 text-3xl font-black text-[#004B87]">Configurar plano bíblico</h1>
           <p className="mt-2 text-gray-500">Preparando as opções do seu plano...</p>
         </section>
@@ -95,7 +95,7 @@ export default function ConfigurarPlanoPage() {
     return (
       <div className="mx-auto grid max-w-5xl gap-6">
         <section className="rounded-2xl border border-gray-100 bg-white p-8 shadow-sm">
-          <p className="text-sm font-bold uppercase tracking-widest text-[#FFCC00]">Plano bíblico</p>
+          <p className="text-sm font-bold uppercase tracking-widest text-[var(--sp-auth-text-gold)]">Plano bíblico</p>
           <h1 className="mt-3 text-3xl font-black text-[#004B87]">Acesse sua conta</h1>
           <p className="mt-2 text-gray-500">Entre novamente para configurar seu plano bíblico.</p>
           <LinkButton href="/login" variant="primary" className="mt-6">

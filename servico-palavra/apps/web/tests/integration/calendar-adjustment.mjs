@@ -160,7 +160,7 @@ async function exercise({ name, viewport, mobile, colorScheme = "light", backend
     await dialog.getByRole("button", { name: "Fechar diálogo do calendário" }).click();
 
     if (!mobile) {
-      await page.getByRole("link", { name: "Plano", exact: true }).click();
+      await page.getByRole("link", { name: "Plano bíblico", exact: true }).click();
       await expect(page.getByRole("button", { name: "Reajustar calendário", exact: true })).toBeVisible();
       assert.deepEqual(calendarGets, ["simulacao"]);
     }
@@ -194,7 +194,7 @@ async function exercise({ name, viewport, mobile, colorScheme = "light", backend
     const after = await data(await client.get(`${endpoint}/dias`));
     assert.deepEqual(after.filter((day) => day.concluido), expectedHistory);
     assert.equal(after[1].dataPrevista, before.hoje);
-    await expect(page.locator(".schedule-row").filter({ hasText: "Dia 2" })).toContainText(before.hoje);
+    await expect(page.locator('li[data-day="2"] time')).toHaveAttribute("datetime", before.hoje);
     const afterPlan = await data(await client.get(endpoint));
     assert.equal(afterPlan.dataInicio, plan.dataInicio);
     assert.equal(afterPlan.dataFimPrevista, simulation.dataFimEstimada);
@@ -204,7 +204,7 @@ async function exercise({ name, viewport, mobile, colorScheme = "light", backend
 
     await page.reload();
     await expect(page.locator(`time[datetime="${simulation.dataFimEstimada}"]`)).toBeVisible();
-    await expect(page.locator(".schedule-row").filter({ hasText: "Dia 2" })).toContainText(before.hoje);
+    await expect(page.locator('li[data-day="2"] time')).toHaveAttribute("datetime", before.hoje);
     if (!mobile) await validateContinuity(page, client, plan, after, webOrigin);
     assert.deepEqual(errors, []);
     console.log(`${name}: 5 atrasos, 1 GET automático de simulação, 0 GET /atrasos no navegador, manutenção, reajuste e recarga aprovados.`);
@@ -234,8 +234,9 @@ async function validateContinuity(page, client, original, adjusted, webOrigin) {
   await page.goto(`${webOrigin}/app/plano-biblico/configurar`);
   await page.getByRole("button", { name: "6 meses", exact: true }).click();
   await page.getByRole("button", { name: "Salvar alteração" }).click();
-  await expect(page.getByRole("heading", { level: 1, name: "Plano bíblico de 6 meses" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Seu plano", exact: true })).toBeVisible();
   const firstSuccessor = await data(await client.get("/api/planos-biblicos/ativo"));
+  assert.equal(firstSuccessor.duracaoDias, 180);
   assert.equal(firstSuccessor.modoCriacao, "Continuacao");
   assert.equal(firstSuccessor.ordemInicio, original.ordemInicio);
   assert.equal((await data(await client.get(positionPath))).ultimaOrdemConcluida, 0);
@@ -281,8 +282,8 @@ async function validateEmptyAndCompleted(backendOrigin, webOrigin) {
     const plan = await post(client, "/api/planos-biblicos", { nome: "Plano em dia", duracaoAnos: 0, duracaoMeses: 1 });
     const path = `/api/planos-biblicos/${plan.id}`;
     await page.reload();
-    await expect(page.getByText(/Próxima leitura:/)).toBeVisible();
-    await page.getByRole("link", { name: "Plano", exact: true }).click();
+    await expect(page.getByText("Leitura do dia 1", { exact: true })).toBeVisible();
+    await page.getByRole("link", { name: "Plano bíblico", exact: true }).click();
     await expect(page.getByRole("button", { name: "Reajustar calendário", exact: true })).toBeVisible();
     assert.equal(calendarGets.length, 0);
     const days = await data(await client.get(`${path}/dias`));
@@ -322,6 +323,7 @@ try {
   const backendEnv = {
     PATH: process.env.PATH,
     ASPNETCORE_ENVIRONMENT: "Testing",
+    Maintenance__Mode: "open",
     ASPNETCORE_URLS: `http://127.0.0.1:${backendPort}`,
     DATABASE_PROVIDER: pgPort ? "postgresql" : "sqlite",
     ConnectionStrings__DefaultConnection: pgPort

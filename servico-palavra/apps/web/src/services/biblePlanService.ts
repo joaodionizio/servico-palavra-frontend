@@ -427,10 +427,3 @@ export async function desmarcarDia(diaId: string) {
     translateApiError(error);
   }
 }
-
-export const getActiveBiblePlan = getPlanoAtivo;
-export const getBiblePlanDays = getCronograma;
-export const createBiblePlan = criarPlano;
-export const changeBiblePlan = alterarPlano;
-export const completeBiblePlanDay = concluirDia;
-export const uncompleteBiblePlanDay = desmarcarDia;
