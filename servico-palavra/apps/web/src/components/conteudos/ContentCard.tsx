@@ -1,52 +1,73 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Badge } from "@/components/ui/Badge";
-import { LinkButton } from "@/components/ui/Button";
+import { Button, LinkButton } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
+import { Icon } from "@/components/ui/Icon";
 import { getConteudoThumbnailUrl } from "@/lib/youtube";
+import { VisualArtwork } from "@/components/ui/VisualArtwork";
+import { isBundledVisualArtwork } from "@/lib/visualArtwork";
+import { favoritarConteudo, desfavoritarConteudo } from "@/services/contentService";
 import type { Conteudo } from "@/types/conteudo";
 
-function ContentFallbackIcon({ tipo }: { tipo: Conteudo["tipo"] }) {
-  return (
-    <div className="content-cover flex h-44 w-full items-center justify-center bg-blue-50 text-4xl sm:h-52">
-      {tipo === "audio" ? "🎧" : tipo === "documento" ? "📄" : tipo === "texto" ? "✍️" : "🎬"}
-    </div>
-  );
-}
-
-export function ContentCard({ conteudo }: { conteudo: Conteudo }) {
+export function ContentCard({ conteudo, onFavoriteChange, returnHref }: { conteudo: Conteudo; onFavoriteChange?: (id: string, favorito: boolean) => void; returnHref?: string }) {
   const thumbnailUrl = getConteudoThumbnailUrl(conteudo);
   const [failedThumbnailUrl, setFailedThumbnailUrl] = useState<string | null>(null);
-  const imageFailed = Boolean(thumbnailUrl && failedThumbnailUrl === thumbnailUrl);
+  const showThumbnail = Boolean(thumbnailUrl && failedThumbnailUrl !== thumbnailUrl);
+  const [favorite, setFavorite] = useState(Boolean(conteudo.favorito));
+  const [notice, setNotice] = useState<{ text: string; error?: boolean } | null>(null);
+  const [pending, setPending] = useState(false);
+  const busy = useRef(false);
+  useEffect(() => {
+    function syncFavorite(event: Event) {
+      const detail = (event as CustomEvent<{ id: string; favorito: boolean }>).detail;
+      if (detail.id === conteudo.id) setFavorite(detail.favorito);
+    }
+    window.addEventListener("sp-favorite-change", syncFavorite);
+    return () => window.removeEventListener("sp-favorite-change", syncFavorite);
+  }, [conteudo.id]);
 
+  async function toggleFavorite() {
+    if (busy.current) return;
+    busy.current = true;
+    setPending(true);
+    setNotice(null);
+    const next = !favorite;
+    try {
+      if (next) await favoritarConteudo(conteudo.id);
+      else await desfavoritarConteudo(conteudo.id);
+      setFavorite(next);
+      setNotice({ text: next ? "Adicionado aos favoritos." : "Removido dos favoritos." });
+      window.dispatchEvent(new CustomEvent("sp-favorite-change", { detail: { id: conteudo.id, favorito: next } }));
+      onFavoriteChange?.(conteudo.id, next);
+    } catch {
+      setNotice({ text: "Não foi possível atualizar o favorito agora.", error: true });
+    } finally {
+      busy.current = false;
+      setPending(false);
+    }
+  }
   return (
-    <Card className="content-card group flex min-w-0 flex-col overflow-hidden !p-0">
-      {thumbnailUrl && !imageFailed ? (
-        <div className="content-cover relative h-44 overflow-hidden bg-[#EAF1F5] sm:h-52">
-          <img
-            src={thumbnailUrl}
-            loading="lazy"
-            decoding="async"
-            alt={`Capa de ${conteudo.titulo}`}
-            className="content-cover-image h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.035] motion-reduce:transform-none motion-reduce:transition-none"
-            onError={() => setFailedThumbnailUrl(thumbnailUrl)}
-          />
-          <div className="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-[#003A70]/25 to-transparent" />
-        </div>
-      ) : (
-        <ContentFallbackIcon tipo={conteudo.tipo} />
-      )}
-      <div className="flex min-w-0 flex-1 flex-col p-5 sm:p-7">
+    <Card className="content-card sp-content-card">
+      <div className="sp-content-cover">
+        {showThumbnail && isBundledVisualArtwork(thumbnailUrl) ? <VisualArtwork title={conteudo.titulo} src={thumbnailUrl} /> : showThumbnail ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={thumbnailUrl!} loading="lazy" decoding="async" alt="" onError={() => setFailedThumbnailUrl(thumbnailUrl)} />
+        ) : <VisualArtwork title={conteudo.titulo} />}
+      </div>
+      <div className="sp-content-card-body">
         {conteudo.categoria && <Badge>{conteudo.categoria.nome}</Badge>}
-        <h3 className="mt-3 break-words text-xl font-black tracking-tight text-[#003A70] sm:text-2xl dark:text-sky-100">{conteudo.titulo}</h3>
-        <p className="mt-2 flex-1 break-words leading-6 text-gray-500 dark:text-slate-300">{conteudo.resumo ?? conteudo.descricao}</p>
-        <p className="mt-4 text-xs font-bold uppercase tracking-wider text-gray-400 sm:text-sm dark:text-slate-400">
-          {conteudo.tipoLabel ?? conteudo.tipo} {conteudo.origemLabel ? `• ${conteudo.origemLabel}` : ""} {conteudo.duracao ? `• ${conteudo.duracao}` : ""}
-        </p>
-        <LinkButton href={`/app/formacoes/${conteudo.slug}`} variant="secondary" className="mt-5 sm:self-start">
-          Ver formação
-        </LinkButton>
+        <h3>{conteudo.titulo}</h3>
+        <p>{conteudo.resumo || conteudo.descricao}</p>
+        <small>{conteudo.tipoLabel ?? conteudo.tipo}{conteudo.origemLabel ? ` · ${conteudo.origemLabel}` : ""}{conteudo.duracao ? ` · ${conteudo.duracao}` : ""}</small>
+        <div className="sp-card-actions">
+          <LinkButton href={`/app/formacoes/${encodeURIComponent(conteudo.slug)}${returnHref ? `?retorno=${encodeURIComponent(returnHref)}` : ""}`} variant="secondary">Ver formação <Icon name="right" /></LinkButton>
+          <Button type="button" variant="ghost" aria-label={`${favorite ? "Remover favorito" : "Favoritar"}: ${conteudo.titulo}`} aria-pressed={favorite} disabled={pending} onClick={() => void toggleFavorite()}>
+            <Icon name="heart" filled={favorite} />
+          </Button>
+        </div>
+        {notice && <p role={notice.error ? "alert" : "status"}>{notice.text}</p>}
       </div>
     </Card>
   );

@@ -1,13 +1,18 @@
+"use client";
+
+import { useState } from "react";
 import { LinkButton } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
+import { Icon } from "@/components/ui/Icon";
+import { VisualArtwork } from "@/components/ui/VisualArtwork";
 import { getConteudoThumbnailUrl, getConteudoYouTubeEmbedUrl } from "@/lib/youtube";
 import type { Conteudo } from "@/types/conteudo";
 
 export function ContentPlayer({ conteudo }: { conteudo: Conteudo }) {
   const actionLabel = conteudo.tipo === "audio" ? "Abrir áudio" : conteudo.tipo === "video" ? "Abrir vídeo" : "Abrir conteúdo";
 
-  const icon = conteudo.tipo === "audio" ? "🎧" : conteudo.tipo === "documento" ? "📄" : conteudo.tipo === "texto" ? "✍️" : "🎬";
   const thumbnailUrl = getConteudoThumbnailUrl(conteudo);
+  const [failedThumbnail, setFailedThumbnail] = useState<string | null>(null);
   const embedUrl = getConteudoYouTubeEmbedUrl(conteudo);
 
   if (embedUrl) {
@@ -40,10 +45,11 @@ export function ContentPlayer({ conteudo }: { conteudo: Conteudo }) {
 
   return (
     <Card className="grid gap-8 rounded-[2rem] md:grid-cols-[260px_1fr] md:items-center">
-      {thumbnailUrl ? (
-        <img src={thumbnailUrl} alt={`Capa de ${conteudo.titulo}`} className="aspect-video w-full rounded-xl object-cover md:aspect-square" />
+      {thumbnailUrl && failedThumbnail !== thumbnailUrl ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={thumbnailUrl} alt={`Capa de ${conteudo.titulo}`} onError={() => setFailedThumbnail(thumbnailUrl)} className="aspect-video w-full rounded-xl object-cover" />
       ) : (
-        <div className="ui-media-placeholder flex aspect-video w-full items-center justify-center rounded-xl text-5xl md:aspect-square">{icon}</div>
+        <div className="sp-content-cover rounded-xl" aria-hidden="true"><VisualArtwork title={conteudo.titulo} /></div>
       )}
       <div>
         <p className="text-sm font-bold uppercase tracking-wider text-[var(--sp-text-muted)]">
@@ -55,7 +61,7 @@ export function ContentPlayer({ conteudo }: { conteudo: Conteudo }) {
         </p>
         {conteudo.url ? (
           <LinkButton href={conteudo.url} target="_blank" rel="noreferrer" variant="primary" className="mt-6">
-            {actionLabel}
+            {actionLabel} <Icon name="right" />
           </LinkButton>
         ) : (
           <p className="mt-5 rounded-xl border border-[var(--sp-border)] bg-[var(--sp-surface-muted)] px-4 py-3 text-sm font-semibold text-[var(--sp-text-muted)]">Esta formação ainda não possui link de mídia cadastrado.</p>
