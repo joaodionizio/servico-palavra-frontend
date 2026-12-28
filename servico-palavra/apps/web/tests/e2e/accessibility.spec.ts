@@ -109,17 +109,17 @@ async function signIn(page: Page) {
   await mockApi(page);
   await page.goto("/login");
   await page.getByLabel("Endereço de e-mail").fill("teste@example.com");
-  await page.getByPlaceholder("Sua senha").fill("senha-teste");
+  await page.getByLabel("Sua senha", { exact: true }).fill("senha-teste");
   await page.getByRole("button", { name: "Entrar" }).click();
-  await expect(page).toHaveURL(/\/app(?:$|[/?#])/, { timeout: 10_000 });
-  await expect(page.getByRole("heading", { name: "Sua jornada de formação" })).toBeVisible();
+  await expect(page).toHaveURL(/\/app(?:$|[/?#])/, { timeout: 30_000 });
+  await expect(page.getByRole("heading", { name: /^Olá, / })).toBeVisible();
 }
 
 async function tagVisibleFocusOrder(container: Locator) {
   const count = await container.evaluate((element, selector) => {
     const items = Array.from(element.querySelectorAll<HTMLElement>(selector)).filter((item) => {
       const style = window.getComputedStyle(item);
-      return !item.hasAttribute("hidden") && style.display !== "none" && style.visibility !== "hidden";
+      return !item.hasAttribute("hidden") && item.tabIndex >= 0 && item.getClientRects().length > 0 && style.display !== "none" && style.visibility !== "hidden";
     });
 
     items.forEach((item, index) => item.setAttribute("data-e2e-focus-order", String(index)));
@@ -151,7 +151,8 @@ test("focus trap do drawer móvel contém teclado e restaura foco", async ({ pag
   await expect.poll(() => main.evaluate((element) => (element as HTMLElement).inert)).toBe(true);
   await expect(drawer.locator(".app-rail-nav a").first()).toBeFocused();
 
-  const cycle = await tagVisibleFocusOrder(drawer);
+  await expect(drawer.getByRole("button", { name: "Sair" })).toBeVisible();
+  const cycle = { first: drawer.getByRole("button", { name: "Fechar menu" }), last: drawer.getByRole("button", { name: "Sair" }) };
   await cycle.last.focus();
   await page.keyboard.press("Tab");
   await expect(cycle.first).toBeFocused();

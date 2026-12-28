@@ -1,8 +1,10 @@
+import type { ReactNode } from "react";
+
 export function PageHeading({ eyebrow, title, description, detail }: {
   eyebrow?: string;
   title: string;
   description?: string;
-  detail?: string;
+  detail?: ReactNode;
 }) {
   return (
     <header className="sp-page-heading">

@@ -23,7 +23,7 @@ type UseFocusTrapOptions = {
 function getFocusableElements(container: HTMLElement) {
   return Array.from(container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)).filter((element) => {
     const style = window.getComputedStyle(element);
-    return !element.hasAttribute("hidden") && style.display !== "none" && style.visibility !== "hidden";
+    return !element.hasAttribute("hidden") && element.tabIndex >= 0 && element.getClientRects().length > 0 && style.display !== "none" && style.visibility !== "hidden";
   });
 }
 
@@ -52,7 +52,9 @@ export function useFocusTrap({
       trapContainer.tabIndex = -1;
     }
 
-    requestAnimationFrame(() => initialFocus.focus());
+    const focusFrame = requestAnimationFrame(() => {
+      if (!trapContainer.contains(document.activeElement)) initialFocus.focus();
+    });
 
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape" && onEscape) {
@@ -77,16 +79,17 @@ export function useFocusTrap({
       if (event.shiftKey && (current === first || !trapContainer.contains(current))) {
         event.preventDefault();
         last.focus();
-      } else if (!event.shiftKey && current === last) {
+      } else if (!event.shiftKey && (current === last || !trapContainer.contains(current))) {
         event.preventDefault();
         first.focus();
       }
     }
 
-    document.addEventListener("keydown", handleKeyDown);
+    document.addEventListener("keydown", handleKeyDown, true);
 
     return () => {
-      document.removeEventListener("keydown", handleKeyDown);
+      cancelAnimationFrame(focusFrame);
+      document.removeEventListener("keydown", handleKeyDown, true);
       if (restoreFocus && previouslyFocused?.isConnected) {
         requestAnimationFrame(() => previouslyFocused.focus());
       }

@@ -6,16 +6,16 @@ import "./globals.css";
 import "./tokens.css";
 import "./design-system.css";
 import "./responsive-hardening.css";
-import "./admin-experience.css";
 import "./theme-contrast.css";
+import "./experience-visual.css";
 
 export const metadata: Metadata = {
   title: "Servico da Palavra",
   description: "Plataforma de Formacao Biblica e Espiritual",
   icons: {
-    icon: "/sentinelas-da-manha.png",
-    shortcut: "/sentinelas-da-manha.png",
-    apple: "/sentinelas-da-manha.png"
+    icon: "/sentinelas-180.png",
+    shortcut: "/sentinelas-180.png",
+    apple: "/sentinelas-180.png"
   }
 };
 
@@ -25,7 +25,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body>
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{var t=localStorage.getItem("servico-palavra-theme");var d=t==="dark"||(t!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.classList.toggle("dark",d)}catch(e){}`
+            __html: `(()=>{var m=matchMedia("(prefers-color-scheme: dark)");function sync(){var t;try{t=localStorage.getItem("servico-palavra-theme")}catch(e){}document.documentElement.classList.toggle("dark",t==="dark"||(t!=="light"&&m.matches));window.dispatchEvent(new Event("servico-palavra-theme-change"))}sync();window.addEventListener("storage",e=>{if(e.key==="servico-palavra-theme"||e.key===null)sync()});m.addEventListener("change",sync)})()`
           }}
         />
         <OperationalPerformance />

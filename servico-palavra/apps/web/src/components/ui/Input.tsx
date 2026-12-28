@@ -6,11 +6,12 @@ type InputProps = InputHTMLAttributes<HTMLInputElement> & {
   label: string;
   help?: string;
   error?: string;
+  announceError?: boolean;
 };
 
-export function Input({ label, help, error, className, ...props }: InputProps) {
+export function Input({ label, help, error, announceError, className, ...props }: InputProps) {
   return (
-    <Field label={label} help={help} error={error}>
+    <Field label={label} help={help} error={error} announceError={announceError}>
       {(attributes) => <input {...props} {...attributes} className={cn("ui-input", className)} />}
     </Field>
   );
