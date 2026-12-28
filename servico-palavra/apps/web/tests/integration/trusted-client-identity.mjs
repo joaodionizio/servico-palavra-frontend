@@ -218,10 +218,10 @@ try {
 
   const memberPage = await browser.newPage({ ignoreHTTPSErrors: true });
   await memberPage.goto(`${memberOrigin}/cadastro`);
-  await memberPage.getByPlaceholder("Seu nome").fill("Member Integration");
+  await memberPage.getByLabel("Seu nome").fill("Member Integration");
   await memberPage.locator('input[name="email"]').fill(memberEmail);
-  await memberPage.getByPlaceholder("Crie uma senha").fill(password);
-  await memberPage.getByPlaceholder("Confirme sua senha").fill(password);
+  await memberPage.getByLabel("Crie uma senha").fill(password);
+  await memberPage.getByLabel("Confirme sua senha").fill(password);
   await memberPage.getByRole("button", { name: "Criar conta", exact: true }).click();
   await memberPage.waitForURL(/\/app$/);
   const memberProfile = await memberPage.request.get(`${memberOrigin}/api/backend/auth/me`);
@@ -238,7 +238,7 @@ try {
   await memberPage.goto(`${memberOrigin}/login?redirect=${encodeURIComponent(returnPath)}`);
   coldStart = true;
   await memberPage.getByLabel("Endereço de e-mail").fill(memberEmail);
-  await memberPage.getByLabel("Senha", { exact: true }).fill(password);
+  await memberPage.getByLabel("Sua senha", { exact: true }).fill(password);
   await memberPage.getByRole("button", { name: "Entrar" }).click();
   await memberPage.getByText("Estamos conectando ao servidor.", { exact: true }).waitFor({ timeout: 7_000 });
   await memberPage.waitForURL(`${memberOrigin}${returnPath}`, { timeout: 15_000 });
@@ -265,7 +265,7 @@ try {
   assert.equal(recoveryLoginPosts, 0);
   await memberPage.unroute(revalidationRoute);
   await memberPage.getByRole("button", { name: "Tentar novamente" }).click();
-  await memberPage.getByRole("heading", { name: "Sua jornada de formação" }).waitFor();
+  await memberPage.getByRole("heading", { name: "Olá, Member.", exact: true }).waitFor();
   assert.equal(memberPage.url(), protectedDestination);
   assert.equal(recoveryLoginPosts, 0);
 

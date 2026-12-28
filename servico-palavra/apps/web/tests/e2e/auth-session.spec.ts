@@ -1,7 +1,8 @@
+import { gzipSync } from "node:zlib";
 import { createServer } from "node:http";
 import { expect, test, type Page, type Route } from "@playwright/test";
 
-const probeUrl = "http://127.0.0.1:3103";
+const probeUrl = `http://127.0.0.1:${process.env.TEST_SESSION_PORT ?? "3103"}`;
 const usuarioA = { id: "a", nome: "Pessoa A", email: "a@example.test", roles: ["Admin"] };
 const usuarioB = { id: "b", nome: "Pessoa B", email: "b@example.test", roles: [] };
 const csrfError = { errors: ["Token CSRF invalido."] };
@@ -514,7 +515,7 @@ test.describe("disponibilidade das transições @session", () => {
 
     await page.goto("/login");
     await page.getByLabel("Endereço de e-mail").fill(usuarioA.email);
-    await page.getByPlaceholder("Sua senha").fill("senha-teste");
+    await page.getByLabel("Sua senha", { exact: true }).fill("senha-teste");
     await page.getByRole("button", { name: "Entrar" }).click();
     await dashboard.arrived;
     await expect(page).toHaveURL(/\/app$/);
@@ -693,11 +694,11 @@ async function mockAuthForms(page: Page, handlers: Record<string, MockHandler> =
 
 async function fillAuthForm(page: Page, form: "login" | "register") {
   const registering = form === "register";
-  await page.getByPlaceholder(registering ? "Crie uma senha" : "Sua senha").fill("Senha!1234");
-  await (registering ? page.getByPlaceholder("Seu email") : page.getByLabel("Endereço de e-mail")).fill(usuarioB.email);
+  await page.getByLabel(registering ? "Crie uma senha" : "Senha").fill("Senha!1234");
+  await (registering ? page.getByLabel("Seu e-mail") : page.getByLabel("Endereço de e-mail")).fill(usuarioB.email);
   if (registering) {
-    await page.getByPlaceholder("Seu nome").fill(usuarioB.nome);
-    await page.getByPlaceholder("Confirme sua senha").fill("Senha!1234");
+    await page.getByLabel("Seu nome").fill(usuarioB.nome);
+    await page.getByLabel("Confirme sua senha").fill("Senha!1234");
   }
   return page.getByRole("button", { name: registering ? "Criar conta" : "Entrar", exact: true });
 }
@@ -990,6 +991,10 @@ test("cookies HttpOnly reais pelo proxy respeitam a ordem de perfil, login e log
     }
 
     switch (`${request.method} ${request.url}`) {
+      case "GET /api/planos-biblicos/me/ativo/cronograma":
+        response.writeHead(200, { "Content-Type": "application/json", "Content-Encoding": "gzip", "Cache-Control": "no-store" });
+        response.end(gzipSync(JSON.stringify({ data: { dias: Array.from({ length: 425 }, (_, i) => i + 1) } })));
+        break;
       case "GET /api/auth/csrf":
         csrfCookies.push(request.headers.cookie);
         if (csrfCookies.length === 1) {
@@ -1034,9 +1039,13 @@ test("cookies HttpOnly reais pelo proxy respeitam a ordem de perfil, login e log
 
   await new Promise<void>((resolve, reject) => {
     server.once("error", reject);
-    server.listen(3104, "127.0.0.1", resolve);
+    server.listen(Number(process.env.TEST_API_PORT ?? 3104), "127.0.0.1", resolve);
   });
   try {
+    // Fetch descompacta a resposta da API. Confirme que o navegador recebe JSON íntegro.
+    const calendar = await context.request.get(probeUrl + "/api/backend/planos-biblicos/me/ativo/cronograma");
+    expect(calendar.headers()["cache-control"]).toContain("no-store");
+    expect(await calendar.json()).toEqual({ data: { dias: Array.from({ length: 425 }, (_, i) => i + 1) } });
     await openProbe(page);
     await pauseClock(page);
     await observeCsrfRetry(page);
@@ -1134,15 +1143,15 @@ test("trocar para cadastro durante login mantém o formulário atual @session", 
 
   await page.goto("/login");
   await page.getByLabel("Endereço de e-mail").fill(usuarioA.email);
-  await page.getByPlaceholder("Sua senha").fill("senha-teste");
+  await page.getByLabel("Sua senha", { exact: true }).fill("senha-teste");
   await page.getByRole("button", { name: "Entrar" }).click();
   await loginArrived.promise;
   try {
     await page.getByRole("link", { name: "Criar conta" }).click();
-    await page.getByPlaceholder("Seu nome").fill(usuarioB.nome);
-    await page.getByPlaceholder("Seu email").fill(usuarioB.email);
-    await page.getByPlaceholder("Crie uma senha").fill("Senha!1234");
-    await page.getByPlaceholder("Confirme sua senha").fill("Senha!1234");
+    await page.getByLabel("Seu nome").fill(usuarioB.nome);
+    await page.getByLabel("Seu e-mail").fill(usuarioB.email);
+    await page.getByLabel("Crie uma senha").fill("Senha!1234");
+    await page.getByLabel("Confirme sua senha").fill("Senha!1234");
     await page.getByRole("button", { name: "Criar conta" }).click();
     await expect(page.getByText(/Aguarde a operação de sessão/)).toBeVisible();
     expect(registerCalls).toBe(0);

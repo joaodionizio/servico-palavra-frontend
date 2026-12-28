@@ -139,11 +139,34 @@ let onPendingHeadersDrained: (() => void) | undefined;
 let pendingCsrfHeaders: Promise<Response> | null = null;
 let csrfTokenRequest: Promise<string> | null = null;
 
+declare global {
+  interface Window {
+    __spSessionStart?: { request: Promise<Response>; started: number };
+  }
+}
+
+// Adopt the document's GET once. A session change must wait for its response
+// headers even if hydration was delayed and we discard the body.
+let initialSession = typeof window !== "undefined" ? window.__spSessionStart : undefined;
+if (initialSession) {
+  delete window.__spSessionStart;
+  const { request } = initialSession;
+  pendingResponseHeaders.add(request);
+  void request.then(() => releaseHeaders(request), () => releaseHeaders(request));
+  window.addEventListener("pagehide", () => { initialSession = undefined; }, { once: true });
+}
+
+function releaseHeaders(request: Promise<Response>) {
+  pendingResponseHeaders.delete(request);
+  if (pendingResponseHeaders.size === 0) onPendingHeadersDrained?.();
+}
+
 export function getSessionGeneration() {
   return sessionGeneration;
 }
 
 export function invalidateSession() {
+  initialSession = undefined;
   sessionGeneration += 1;
   csrfTokenRequest = null;
 }
@@ -215,7 +238,11 @@ function assertCurrentSession(generation: number, transition?: number) {
 }
 
 async function fetchWithSessionCookies(url: string, options: RequestInit, onResponseHeaders?: (response?: Response) => void) {
-  const response = fetch(url, { ...options, cache: "no-store", credentials: "include" });
+  const early = options.method === "GET" && url === "/api/backend/auth/me" ? initialSession : undefined;
+  if (early) initialSession = undefined;
+  const response = early && performance.now() - early.started < 3000
+    ? early.request
+    : fetch(url, { ...options, cache: "no-store", credentials: "include" });
   pendingResponseHeaders.add(response);
   try {
     const result = onResponseHeaders ? await response.then(
@@ -228,8 +255,7 @@ async function fetchWithSessionCookies(url: string, options: RequestInit, onResp
     }
     return result;
   } finally {
-    pendingResponseHeaders.delete(response);
-    if (pendingResponseHeaders.size === 0) onPendingHeadersDrained?.();
+    releaseHeaders(response);
   }
 }
 
