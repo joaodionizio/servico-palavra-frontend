@@ -113,15 +113,35 @@
 
 .admin-area .admin-filter-grid {
   align-items: end;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
 }
 
-.admin-area .admin-sticky-actions {
-  position: sticky;
-  bottom: 0;
-  z-index: 10;
-  margin-inline: -0.25rem;
-  padding: 0.75rem 0.25rem 0.25rem;
-  background: linear-gradient(to top, var(--sp-surface) 72%, transparent);
+.admin-area .admin-filter-grid > :first-child {
+  min-width: 0;
+}
+
+@media (min-width: 1100px) {
+  .admin-area .admin-filter-grid {
+    grid-template-columns: minmax(12rem, 2fr) repeat(3, minmax(8rem, 1fr)) auto;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1099px) {
+  .admin-area .admin-list-row {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+  }
+  .admin-area .admin-list-row .admin-actions {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+  }
+}
+
+.admin-area .admin-form-actions {
+  padding-block: 0.75rem 0.25rem;
+}
+@media (max-width: 1023px) {
+  .app-experience:has(.admin-area :is(input, textarea, select):focus) .sp-bottom-nav { display: none; }
+  .admin-area :is(input, textarea, select) { scroll-margin-block: 88px 100px; }
 }
 
 @media (max-width: 767px) {
@@ -190,4 +210,49 @@
   .admin-area .admin-list-row {
     transition: none !important;
   }
+}
+
+/* Formulários e listas administrativas seguem as superfícies e os controles do V14. */
+.admin-area .admin-stage::after { display: none; }
+.admin-area .admin-stage {
+  padding: clamp(1.25rem, 3.5vw, 3rem) !important;
+  box-shadow: var(--sp-shadow-card);
+}
+.admin-area .admin-stage h1 {
+  font-family: var(--sp-font-display);
+  font-size: var(--sp-type-display) !important;
+  line-height: 1.12;
+  letter-spacing: -.035em;
+}
+.admin-area .admin-stage p { color: rgba(255,255,255,.88); }
+.admin-area .admin-stage p:first-child { color: #ffda57; }
+.admin-area form :is(section, .admin-list-row) { border-color: var(--sp-border); }
+.admin-area form :is(input, textarea, select):focus-visible {
+  outline: 2px solid var(--sp-focus);
+  outline-offset: 2px;
+}
+.admin-area form :is(input, textarea, select) { border-radius: var(--sp-radius-control); }
+.admin-area form :is(.bg-gray-50, .bg-gray-50\/50) { background: var(--sp-surface-muted); }
+.admin-area form .ui-notice { color: var(--sp-text); }
+.admin-area .admin-list-row { min-width: 0; overflow-wrap: anywhere; }
+.admin-area .admin-list-row strong { color: var(--sp-brand-strong) !important; }
+.admin-area .admin-list-row .ui-button-danger { color: var(--sp-danger); }
+.admin-area .admin-list-row .ui-button-ghost { color: var(--sp-danger); }
+@media (min-width: 768px) and (max-width: 1199px) {
+  .admin-area .admin-list-row {
+    grid-template-columns: minmax(0, 1fr) auto !important;
+  }
+  .admin-area .admin-list-row .admin-actions { grid-column: 1 / -1; }
+  .admin-area .admin-filter-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+/* Em larguras intermediárias, reserva uma linha estável para as ações do cabeçalho. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .admin-area .admin-stage {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .admin-area .admin-stage .admin-actions { justify-content: flex-start; }
 }

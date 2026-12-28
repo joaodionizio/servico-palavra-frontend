@@ -1,7 +1,8 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { StatusNotice } from "@/components/ui/StatusNotice";
 import { Button, LinkButton } from "@/components/ui/Button";
 import { Field } from "@/components/ui/Field";
 import { Input } from "@/components/ui/Input";
@@ -64,6 +65,9 @@ function isCategoriaNaoEncontrada(message: string) {
 }
 
 function getErrorMessage(error: unknown) {
+  if (error instanceof ApiError && error.status === 409) {
+    return "O conteúdo foi alterado ou está em conflito. Suas edições foram preservadas. Confira os dados antes de salvar novamente.";
+  }
   if (error instanceof ApiError && error.status === 403) {
     return "Você não tem permissão para gerenciar conteúdos.";
   }
@@ -109,6 +113,8 @@ export function ContentForm({ mode = "create", conteudoId }: ContentFormProps) {
   const [materiaisTouched, setMateriaisTouched] = useState(mode === "create");
   const [loading, setLoading] = useState(mode === "edit");
   const [saving, setSaving] = useState(false);
+  const savingRef = useRef(false);
+  const [loaded, setLoaded] = useState(mode === "create");
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
 
@@ -146,6 +152,7 @@ export function ContentForm({ mode = "create", conteudoId }: ContentFormProps) {
 
     async function loadConteudo() {
       setLoading(true);
+      setLoaded(false);
       setError("");
 
       try {
@@ -170,6 +177,7 @@ export function ContentForm({ mode = "create", conteudoId }: ContentFormProps) {
         });
         setMateriais((conteudo.materiais ?? []).map(toMaterialForm));
         setMateriaisTouched(false);
+        setLoaded(true);
       } catch (currentError) {
         if (active) {
           setError(getErrorMessage(currentError));
@@ -246,6 +254,8 @@ export function ContentForm({ mode = "create", conteudoId }: ContentFormProps) {
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (savingRef.current || !loaded) return;
+    savingRef.current = true;
     setSaving(true);
     setError("");
     setMessage("");
@@ -266,6 +276,7 @@ export function ContentForm({ mode = "create", conteudoId }: ContentFormProps) {
     } catch (currentError) {
       setError(getErrorMessage(currentError));
     } finally {
+      savingRef.current = false;
       setSaving(false);
     }
   }
@@ -274,11 +285,18 @@ export function ContentForm({ mode = "create", conteudoId }: ContentFormProps) {
     return <div className="rounded-2xl border border-gray-100 bg-white p-8 text-center font-bold text-[#004B87] shadow-sm">Carregando conteúdo...</div>;
   }
 
+  if (mode === "edit" && !loaded) {
+    return <div className="grid gap-4"><StatusNotice variant="error">{error || "Não foi possível carregar o conteúdo."}</StatusNotice>
+      <Button type="button" variant="secondary" onClick={() => window.location.reload()}>Tentar novamente</Button>
+      <LinkButton href="/admin/conteudos" variant="secondary">Voltar</LinkButton></div>;
+  }
+
   return (
     <form className="grid gap-6 rounded-[2rem] border border-slate-200/70 bg-[#FDFDFB] p-8 shadow-sm md:p-10" onSubmit={handleSubmit}>
-      {error && <p className="rounded-xl bg-red-50 px-4 py-3 text-sm font-semibold text-red-700">{error}</p>}
-      {message && <p className="rounded-xl bg-green-50 px-4 py-3 text-sm font-semibold text-green-700">{message}</p>}
+      {error && <StatusNotice variant="error">{error}</StatusNotice>}
+      {message && <StatusNotice variant="success">{message}</StatusNotice>}
 
+      <fieldset disabled={saving} className="contents">
       <div className="grid gap-4 md:grid-cols-2">
         <label className="grid gap-2 text-sm font-bold text-gray-600 md:col-span-2">
           Título <span className="text-xs font-semibold text-[#004B87]">Obrigatório</span>
@@ -396,7 +414,7 @@ export function ContentForm({ mode = "create", conteudoId }: ContentFormProps) {
         ))}
       </section>
 
-      <div className="flex flex-wrap gap-3">
+      <div className="admin-actions admin-form-actions flex flex-wrap gap-3">
         <Button type="submit" disabled={saving} value="publish">
           {saving ? "Salvando..." : mode === "edit" ? "Salvar alterações" : "Criar e publicar"}
         </Button>
@@ -409,6 +427,7 @@ export function ContentForm({ mode = "create", conteudoId }: ContentFormProps) {
           Voltar
         </LinkButton>
       </div>
+      </fieldset>
     </form>
   );
 }

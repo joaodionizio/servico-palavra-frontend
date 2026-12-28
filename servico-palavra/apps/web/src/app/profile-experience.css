@@ -1,0 +1,41 @@
+.profile-card {
+  min-width: 0;
+  border: 1px solid var(--sp-border);
+  background: var(--sp-surface);
+  color: var(--sp-text);
+  box-shadow: var(--sp-shadow-card);
+}
+.profile-card > .grid {
+  gap: clamp(1rem, 2vw, 1.75rem);
+}
+.profile-card .profile-data {
+  gap: clamp(0.75rem, 1.5vw, 1rem);
+}
+.profile-card .profile-value {
+  min-width: 0;
+  padding: 0.875rem 1.125rem;
+  border: 1px solid var(--sp-border);
+  border-radius: var(--sp-radius-card);
+  background: var(--sp-surface-muted);
+  overflow-wrap: anywhere;
+}
+@media (min-width: 1024px) {
+  .profile-card { padding: 1.75rem !important; }
+  .profile-card .profile-data { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+.profile-card .profile-field { color: var(--sp-text); min-width: 0; }
+.profile-card .profile-field input {
+  width: 100%;
+  min-height: var(--sp-field-height);
+  border-color: var(--sp-border);
+  background: var(--sp-surface-muted);
+  color: var(--sp-text);
+}
+.profile-card .profile-field input:focus-visible {
+  outline: 2px solid var(--sp-brand);
+  outline-offset: 2px;
+}
+@media (max-width: 640px) {
+  .profile-card { padding: 1.25rem; }
+  .profile-card .ui-control { max-width: 100%; }
+}
