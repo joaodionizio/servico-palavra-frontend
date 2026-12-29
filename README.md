@@ -2,7 +2,9 @@
 
 > Plataforma full-stack de formação bíblica, espiritual e pastoral, com usuários reais e versão V14 em produção.
 
-[**Aplicação pública**](https://app-servico-da-palavra.vercel.app/login) · [**Backend .NET**](https://github.com/joaodionizio/servico-palavra-backend) · [**Release v14**](https://github.com/joaodionizio/servico-palavra-frontend/releases/tag/v14) · [CI](https://github.com/joaodionizio/servico-palavra-frontend/actions)
+[**Backend .NET**](https://github.com/joaodionizio/servico-palavra-backend) · [**Release v14**](https://github.com/joaodionizio/servico-palavra-frontend/releases/tag/v14) · [CI](https://github.com/joaodionizio/servico-palavra-frontend/actions)
+
+A aplicação atende usuários reais; o endereço de produção não é divulgado nesta documentação de portfólio.
 
 ## Visão do projeto
 
@@ -46,7 +48,7 @@ Os tempos de LCP são amostras pontuais de laboratório em ambiente hospedado, n
 
 | Perfil | Percurso | O que conferir |
 |---|---|---|
-| Visitante | [Login](https://app-servico-da-palavra.vercel.app/login) e [cadastro](https://app-servico-da-palavra.vercel.app/cadastro) | Campos, retorno ao login e foco. Não compartilhar links com dados de autenticação. |
+| Visitante | Login e cadastro | Campos, retorno ao login e foco. Não compartilhar links com dados de autenticação. |
 | Usuário | Início → Formações → detalhe → Favoritos | Retomada, filtros, progresso e estado vazio por titular. |
 | Usuário | Plano bíblico → Cronograma → Histórico | Datas, capítulos, registro da leitura e planos anteriores. Reajuste exige decisão do titular. |
 | Usuário | Perfil e tema | Identidade da sessão, teclado, contraste e preferência visual. |
@@ -71,7 +73,7 @@ npm run lint
 npm --prefix servico-palavra/apps/web run test:unit
 npm run build
 npm run test:e2e
-PRODUCTION_BASE_URL=https://app-servico-da-palavra.vercel.app npm run smoke:production
+PRODUCTION_BASE_URL="$URL_PUBLICA_AUTORIZADA" npm run smoke:production
 ```
 
 Execute os testes de escrita em loopback descartável. O último comando verifica o domínio publicado, as páginas públicas, os cabeçalhos e o proxy sem cadastro. Consulte os dois perfis de compilação em [verify.yml](.github/workflows/verify.yml). No build otimizado do Next.js 16, a opção de desenvolvimento não ativa a recuperação.
