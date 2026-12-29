@@ -1,62 +1,47 @@
-# Serviço da Palavra — Frontend
+# Serviço da Palavra · V14 · Frontend
 
-[Release Candidate V14 · 4.10](servico-palavra/docs/RC-V14.md) · [Roadmap](servico-palavra/docs/ROADMAP.md)
+[Aplicação pública](https://app-servico-da-palavra.vercel.app/login) · [Notas da V14](CHANGELOG.md) · [Operação e homologação](servico-palavra/docs/V14.md) · [Roadmap](servico-palavra/docs/ROADMAP.md) · [Release v14](https://github.com/joaodionizio/servico-palavra-frontend/releases/tag/v14)
 
-Preparação local das Etapas 3 e 4. Recuperação de senha desabilitada. A publicação depende de homologação e autorização explícita.
+A aplicação reúne formações, favoritos e leitura bíblica no mesmo painel. A V14 está publicada. Para usar o serviço, entre com a conta da aplicação ou escolha **Criar conta**. A Vercel não exige identificação no endereço de produção. A recuperação de senha está desligada e o login omite a ação e a legenda enquanto o recurso estiver inativo.
 
-Frontend da plataforma **Serviço da Palavra**, uma aplicação web full stack voltada à formação bíblica e espiritual.
+## Navegação
 
-A aplicação foi desenvolvida com **Next.js, React e TypeScript** e consome uma API REST própria construída em **ASP.NET Core (.NET 10)**.
+| Perfil | Percurso | O que conferir |
+|---|---|---|
+| Visitante | [Login](https://app-servico-da-palavra.vercel.app/login) e [cadastro](https://app-servico-da-palavra.vercel.app/cadastro) | Campos, retorno ao login e foco. Não compartilhar links com dados de autenticação. |
+| Usuário | Início → Formações → detalhe → Favoritos | Retomada, filtros, progresso e estado vazio por titular. |
+| Usuário | Plano bíblico → Cronograma → Histórico | Datas, capítulos, registro da leitura e planos anteriores. Reajuste exige decisão do titular. |
+| Usuário | Perfil e tema | Identidade da sessão, teclado, contraste e preferência visual. |
+| Administrador | Admin → Conteúdos ou Categorias | Operações de gestão requerem autorização na API. A visibilidade do menu é apenas uma indicação. |
 
-## 🚀 Tecnologias
+## Executar em ambiente isolado
 
-* Next.js
-* React
-* TypeScript
-* Tailwind CSS
-* API REST
-* Autenticação via cookies HttpOnly
-* CSRF
-* Git e GitHub
+Use Node 22 (CI), npm e a API local conforme o [backend](https://github.com/joaodionizio/servico-palavra-backend/tree/v14). Na raiz do checkout:
 
-## 💻 Funcionalidades
+```bash
+npm ci --prefix servico-palavra/apps/web
+npm run dev
+```
 
-Entre as funcionalidades implementadas estão:
+Configure o arquivo local ignorado na pasta da aplicação com base em [.env.example](servico-palavra/apps/web/.env.example). Use apenas origens locais na estação e mantenha o recurso de recuperação desligado. Substitua o endereço remoto de exemplo antes de iniciar. A URL do navegador em produção usa `/api/backend`. A origem real e a assinatura ficam exclusivamente no servidor.
 
-* Cadastro e login de usuários
-* Controle de sessão e autenticação
-* Dashboard
-* Visualização de conteúdos
-* Favoritos
-* Acompanhamento de progresso
-* Plano bíblico
-* Área administrativa
-* Comunicação com API REST em ASP.NET Core
-* Controle de acesso de acordo com perfil do usuário
+## Como validar
 
-## 🔗 Backend
+```bash
+npm run typecheck
+npm run lint
+npm --prefix servico-palavra/apps/web run test:unit
+npm run build
+npm run test:e2e
+PRODUCTION_BASE_URL=https://app-servico-da-palavra.vercel.app npm run smoke:production
+```
 
-O backend da aplicação foi desenvolvido separadamente utilizando:
+Execute os testes de escrita em loopback descartável. O último comando verifica o domínio publicado, as páginas públicas, os cabeçalhos e o proxy sem cadastro. Consulte os dois perfis de compilação em [verify.yml](.github/workflows/verify.yml). No build otimizado do Next.js 16, a opção de desenvolvimento não ativa a recuperação.
 
-* ASP.NET Core (.NET 10)
-* Entity Framework Core
-* PostgreSQL
-* ASP.NET Core Identity
-* Cookies HttpOnly
-* Proteção CSRF
+## Arquitetura e entrega
 
-Repositório:
+O App Router carrega o documento. O cliente valida a sessão, e o proxy encaminha a requisição HTTPS à API com a identidade de origem assinada. Não compartilhar HTML com dados privados nem repetir uma mutação após timeout sem verificar o resultado. A produção acompanha a main. Rastreamento de branches de Preview desligado. Para publicar, verificar SHA, CI, alias e a página de login em contexto anônimo.
 
-https://github.com/joaodionizio/servico-palavra-backend
-
-## 🏗️ Arquitetura
-
-O frontend utiliza o **App Router do Next.js** e se comunica com a API REST responsável por autenticação, persistência de dados e regras de negócio.
-
-A autenticação é baseada em cookies HttpOnly. Para operações protegidas contra CSRF, o frontend obtém o token fornecido pela API e o envia nas requisições necessárias.
-
-## 🎯 Sobre o projeto
-
-O Serviço da Palavra é um projeto pessoal desenvolvido com o objetivo de aplicar conceitos de desenvolvimento web full stack em uma aplicação utilizada em contexto real.
-
-O projeto envolve integração entre frontend e backend, autenticação e autorização, persistência de dados, consumo de APIs REST, gerenciamento de estado da aplicação e deploy dos diferentes componentes da solução.
+- [Arquitetura](servico-palavra/docs/ARCHITECTURE.md) e [sistema visual](servico-palavra/docs/DESIGN-SYSTEM.md)
+- [Integração e medições](servico-palavra/docs/ENTREGA-3.8.md) e [referência anterior à publicação](servico-palavra/docs/RC-V14.md)
+- [Entrada web](servico-palavra/apps/web/src/app) e [testes de navegador](servico-palavra/apps/web/tests/e2e)

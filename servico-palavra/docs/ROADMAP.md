@@ -1,15 +1,25 @@
 # Roadmap do frontend — Serviço da Palavra
 
-## Estado das etapas
+## V14 publicada · 4.10.6 e 4.11
 
-| Etapa | Estado local |
+A [homologação](V14.md) descreve o comportamento em produção. O [changelog](../../CHANGELOG.md) identifica a versão. Os registros de preparação abaixo descrevem a situação em cada revisão histórica.
+
+| Entrega | Resultado |
 |---|---|
-| 1 — Segurança e integridade | Referência das entregas anteriores; preservar proteções. |
-| 2 — Plano bíblico adaptativo e recuperação | Plano preservado; recuperação de senha desabilitada. |
-| 3 — Desempenho, observabilidade, contratos e arquitetura | Encerrada tecnicamente após revisão da 3.8; publicação pendente. |
-| 4 — Responsividade, acessibilidade e experiência visual | 4.10 em preparação local da [RC V14](RC-V14.md). Homologação física, validação hospedada e publicação pendentes. |
+| 1 e 2 | Segurança, integridade e plano preservados. Recuperação de senha mantida fora da produção. |
+| 3 | Contratos, medições e carregamento integrados com a etapa visual. |
+| 4.10.5 | Domínio publicado com autenticação própria da aplicação e contingência preservada. |
+| 4.10.6 | Sessões de teste renovadas, navegação autenticada e leitura anônima verificadas. Cobertura física parcial. |
+| 4.11 | Versões de código identificadas pela tag v14. Revisão de histórico e evidências consolidada nos dois repositórios. |
 
-A [proposta da Etapa 4](ETAPA-4-PLANEJAMENTO.md) detalha 4.1 a 4.10. A publicação das Etapas 3 e 4 será conjunta, mediante aprovação final. Ver [Entrega 3.8](ENTREGA-3.8.md) para evidências, riscos e compatibilidade.
+### Acompanhamento posterior à V14
+
+- Recolher medições comparáveis de campo, manter a meta de LCP frio inferior a 2 s e verificar as rotas pendentes.
+- Registrar iPhone 15 Plus e Galaxy A55 reais, leitores de tela, ampliação, rotação e teclado. Validar a próxima manutenção com perfis válidos desde antes do corte.
+- Comprovar a rotina diária, a retenção por 30 dias e o tempo de restauração completo com os meios autorizados.
+- Manter recuperação de senha sob autorização específica. Concorrência de edição entre administradores depende de decisão de contrato.
+
+## Histórico até a candidata V14
 
 ## V2 atual
 
