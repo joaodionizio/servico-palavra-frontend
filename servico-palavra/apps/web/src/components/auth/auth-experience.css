@@ -251,24 +251,6 @@
   text-underline-offset: 3px;
 }
 .auth-password-help { font-size: 12px; line-height: 1.5; color: var(--muted); }
-.auth-recovery-disabled {
-  display: grid;
-  text-align: center;
-  justify-items: center;
-  color: var(--muted);
-  font-size: 11px;
-  line-height: 1.5;
-  gap: 10px;
-  margin-top: -7px;
-}
-.auth-recovery-disabled button {
-  min-height: 44px;
-  font-size: 13px;
-  font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  cursor: not-allowed;
-}
 .auth-recovery { display: grid; gap: 16px; }
 .auth-recovery a { display: inline-flex; align-items: center; min-height: 44px; }
 @media (max-width: 365px) {
@@ -341,7 +323,6 @@
   .auth-card { max-width: 510px; padding: 27px 30px; border-radius: 18px; }
   .auth-form { gap: 12px; }
   .auth-form-footer { gap: 6px; }
-  .auth-recovery-disabled { gap: 12px; }
   .auth-fields { gap: 13px; }
   .auth-experience--register .auth-password-help { margin-block: 2px; }
   .auth-intro h2, .auth-recovery-title { font-size: 32px; letter-spacing: -1.15px; }

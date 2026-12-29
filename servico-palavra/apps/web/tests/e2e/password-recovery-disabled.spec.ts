@@ -9,7 +9,7 @@ test("recuperação desabilitada preserva login e bloqueia formulários por aces
   });
   await page.goto("/login");
   await expect(page.getByRole("link", { name: "Esqueci minha senha" })).toHaveCount(0);
-  await expect(page.getByRole("button", { name: "Esqueci minha senha" })).toBeDisabled();
+  await expect(page.getByRole("button", { name: "Esqueci minha senha" })).toHaveCount(0);
   await expect(page.getByText("Indisponível no momento")).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Entrar" })).toBeEnabled();
   await expect(page.getByRole("link", { name: "Criar conta" })).toBeVisible();
