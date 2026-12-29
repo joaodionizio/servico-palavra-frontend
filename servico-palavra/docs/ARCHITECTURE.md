@@ -1,5 +1,7 @@
 # Arquitetura Frontend
 
+> [Estado publicado da V14 e operação](V14.md) · 4.10.6 e 4.11. As condições de pré-publicação documentam a janela anterior. Para o estado atual, consulte a referência vinculada.
+
 Este repositorio contem somente o frontend da plataforma.
 
 ## App

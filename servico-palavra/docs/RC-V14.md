@@ -1,5 +1,7 @@
 # Etapa 4.10 · RC V14 · Frontend
 
+> [Estado publicado da V14 e operação](V14.md) · 4.10.6 e 4.11. As condições de pré-publicação documentam a janela anterior. Para o estado atual, consulte a referência vinculada.
+
 Story compartilhada `etapa-4.10-rc-v14`. Consolidar as entregas 3 e 4 sem mudar o contrato da API. A versão integra temas e fotografia aprovados, carregamento da sessão por documento protegido, cronograma pastoral, retorno de Formações e Favoritos e estados administrativos. Recuperação desabilitada. Nenhum preload de dados privados além da consulta de sessão já validada. O HTML não transporta identidade. Não compartilhar cache de dados pessoais.
 
 ## Construção e aceite
