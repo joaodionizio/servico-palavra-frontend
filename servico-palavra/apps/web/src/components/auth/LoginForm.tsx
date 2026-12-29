@@ -144,6 +144,11 @@ export function LoginForm() {
       <p className="auth-form-footer">
         Ainda não tem conta? <Link href="/cadastro">Criar conta</Link>
       </p>
+      {!passwordRecoveryEnabled && (
+        <div className="auth-recovery-disabled">
+          <button type="button" disabled>Esqueci minha senha</button>
+        </div>
+      )}
     </form>
   );
 }
