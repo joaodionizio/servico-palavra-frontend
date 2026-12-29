@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { DeleteConfirmation } from "./DeleteConfirmation";
 import { Badge } from "@/components/ui/Badge";
 import { Button, LinkButton } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/EmptyState";
@@ -89,29 +90,37 @@ export function AdminCategoriasContent() {
   const [statusUpdatingId, setStatusUpdatingId] = useState("");
   const [actionMessage, setActionMessage] = useState("");
   const [actionError, setActionError] = useState("");
+  const [confirmDelete, setConfirmDelete] = useState<CategoriaConteudo | null>(null);
+  const mutation = useRef(false);
+  const requestVersion = useRef(0);
+  const busy = saving || Boolean(deletingId || statusUpdatingId);
 
   useEffect(() => {
+    let active = true;
+    const version = ++requestVersion.current;
     async function loadInitialCategorias() {
       try {
         const categorias = await listAdminCategorias();
-        setState({ status: "ready", categorias });
+        if (active && version === requestVersion.current) setState({ status: "ready", categorias });
       } catch (error) {
-        setState({ status: "error", categorias: [], message: getErrorMessage(error) });
+        if (active && version === requestVersion.current) setState({ status: "error", categorias: [], message: getErrorMessage(error) });
       }
     }
 
     void loadInitialCategorias();
+    return () => { active = false; };
   }, []);
 
   async function refreshCategorias() {
+    const version = ++requestVersion.current;
     setState({ status: "loading", categorias: [] });
     setActionError("");
 
     try {
       const categorias = await listAdminCategorias();
-      setState({ status: "ready", categorias });
+      if (version === requestVersion.current) setState({ status: "ready", categorias });
     } catch (error) {
-      setState({ status: "error", categorias: [], message: getErrorMessage(error) });
+      if (version === requestVersion.current) setState({ status: "error", categorias: [], message: getErrorMessage(error) });
     }
   }
 
@@ -128,6 +137,8 @@ export function AdminCategoriasContent() {
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (mutation.current) return;
+    mutation.current = true;
     setSaving(true);
     setActionError("");
     setActionMessage("");
@@ -147,16 +158,20 @@ export function AdminCategoriasContent() {
 
         return { status: "ready", categorias: categorias.sort((a, b) => (a.ordem ?? 0) - (b.ordem ?? 0) || a.nome.localeCompare(b.nome, "pt-BR")) };
       });
+      if (state.status !== "ready") await refreshCategorias();
       setForm(initialForm);
       setActionMessage(form.id ? "Categoria atualizada." : "Categoria criada.");
     } catch (error) {
       setActionError(getErrorMessage(error));
     } finally {
+      mutation.current = false;
       setSaving(false);
     }
   }
 
   async function toggleStatus(categoria: CategoriaConteudo) {
+    if (mutation.current) return;
+    mutation.current = true;
     setActionError("");
     setActionMessage("");
     setStatusUpdatingId(categoria.id);
@@ -178,17 +193,15 @@ export function AdminCategoriasContent() {
     } catch (error) {
       setActionError(getErrorMessage(error));
     } finally {
+      mutation.current = false;
       setStatusUpdatingId("");
     }
   }
 
   async function excluirCategoria(categoria: CategoriaConteudo) {
-    const confirmado = window.confirm(`Excluir a categoria "${categoria.nome}"? Esta ação não pode ser desfeita.`);
-
-    if (!confirmado) {
-      return;
-    }
-
+    if (mutation.current) return;
+    mutation.current = true;
+    setConfirmDelete(null);
     setDeletingId(categoria.id);
     setActionError("");
     setActionMessage("");
@@ -214,6 +227,7 @@ export function AdminCategoriasContent() {
     } catch (error) {
       setActionError(getErrorMessage(error));
     } finally {
+      mutation.current = false;
       setDeletingId("");
     }
   }
@@ -222,7 +236,7 @@ export function AdminCategoriasContent() {
   const editing = Boolean(form.id);
 
   return (
-    <div className="mx-auto max-w-6xl space-y-6 animate-fade-in">
+    <div className="mx-auto max-w-6xl space-y-6">
       <div className="admin-stage flex flex-wrap items-start justify-between gap-4 p-8 md:p-12">
         <div>
           <p className="text-sm font-bold uppercase tracking-widest text-[#FFCC00]">Admin</p>
@@ -236,6 +250,8 @@ export function AdminCategoriasContent() {
         </div>
       </div>
 
+      {confirmDelete && <DeleteConfirmation name={`a categoria “${confirmDelete.nome}”`}
+        onClose={() => setConfirmDelete(null)} onConfirm={() => void excluirCategoria(confirmDelete)} />}
       <form className="grid gap-4 rounded-2xl border border-gray-100 bg-white p-6 shadow-sm" onSubmit={handleSubmit}>
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
@@ -252,6 +268,7 @@ export function AdminCategoriasContent() {
         {actionMessage && <StatusNotice variant="success">{actionMessage}</StatusNotice>}
         {actionError && <StatusNotice variant="error">{actionError}</StatusNotice>}
 
+        <fieldset disabled={busy} className="contents">
         <div className="grid gap-4 md:grid-cols-2">
           <label className="grid gap-2 text-sm font-bold text-gray-600 md:col-span-2">
             Nome <span className="text-xs font-semibold text-[#004B87]">Obrigatório</span>
@@ -280,13 +297,14 @@ export function AdminCategoriasContent() {
         </div>
 
         <div className="admin-actions admin-sticky-actions flex flex-wrap gap-3">
-          <Button type="submit" loading={saving} loadingLabel="Salvando">
+          <Button type="submit" disabled={busy} loading={saving} loadingLabel="Salvando">
             {editing ? "Salvar alterações" : "Criar categoria"}
           </Button>
           <Button type="button" variant="secondary" onClick={() => void refreshCategorias()} loading={state.status === "loading"} loadingLabel="Atualizando">
             Atualizar lista
           </Button>
         </div>
+        </fieldset>
       </form>
 
       {state.status === "loading" && <Loading label="Carregando categorias..." />}
@@ -302,7 +320,7 @@ export function AdminCategoriasContent() {
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-3">
                   <span className="h-4 w-4 rounded-full border border-gray-200" style={{ backgroundColor: categoria.cor ?? "#0A4F8F" }} aria-hidden="true" />
-                  <strong className="truncate text-[#004B87]">{categoria.nome}</strong>
+                  <strong className="break-words text-[#004B87]">{categoria.nome}</strong>
                 </div>
                 <p className="mt-1 text-sm text-gray-500">{categoria.descricao || categoria.slug || "Sem descrição"}</p>
               </div>
@@ -311,21 +329,21 @@ export function AdminCategoriasContent() {
                 <Button
                   type="button"
                   variant={categoria.ativo ?? true ? "secondary" : "gold"}
-                  loading={statusUpdatingId === categoria.id}
+                  disabled={busy} loading={statusUpdatingId === categoria.id}
                   loadingLabel="Atualizando"
                   onClick={() => toggleStatus(categoria)}
                 >
                   {categoria.ativo ?? true ? "Desativar" : "Ativar"}
                 </Button>
-                <Button type="button" variant="secondary" onClick={() => setForm(toForm(categoria))}>
+                <Button type="button" variant="secondary" disabled={busy} onClick={() => setForm(toForm(categoria))}>
                   Editar
                 </Button>
                 <Button
                   type="button"
                   variant="ghost"
-                  loading={deletingId === categoria.id}
+                  disabled={busy} loading={deletingId === categoria.id}
                   loadingLabel="Excluindo"
-                  onClick={() => excluirCategoria(categoria)}
+                  onClick={() => setConfirmDelete(categoria)}
                 >
                   Excluir
                 </Button>

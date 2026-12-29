@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { DeleteConfirmation } from "./DeleteConfirmation";
 import { Badge } from "@/components/ui/Badge";
 import { Button, LinkButton } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/EmptyState";
@@ -60,42 +61,46 @@ export function AdminConteudosContent() {
   const [actionError, setActionError] = useState("");
   const [deletingId, setDeletingId] = useState("");
   const [publishingId, setPublishingId] = useState("");
+  const [confirmDelete, setConfirmDelete] = useState<AdminConteudo | null>(null);
+  const requestVersion = useRef(0);
+  const mutation = useRef(false);
+  const busy = Boolean(deletingId || publishingId);
 
   async function loadConteudos(nextPage = 1) {
+    const version = ++requestVersion.current;
     setState({ status: "loading", page: null });
     setActionError("");
 
     try {
       const page = await fetchAdminConteudosPage({ busca, categoriaSlug, tipo, publicado, pagina: nextPage });
-      setState({ status: "ready", page });
+      if (version === requestVersion.current) setState({ status: "ready", page });
     } catch (error) {
-      setState({ status: "error", page: null, message: getErrorMessage(error) });
+      if (version === requestVersion.current) setState({ status: "error", page: null, message: getErrorMessage(error) });
     }
   }
 
   useEffect(() => {
+    let active = true;
     async function loadCategorias() {
       try {
-        setCategorias(await listAdminCategorias());
+        const categorias = await listAdminCategorias();
+        if (active) setCategorias(categorias);
       } catch (error) {
-        setCategoriaError(getErrorMessage(error));
-      }
-    }
-
-    async function loadInitialConteudos() {
-      try {
-        const page = await fetchAdminConteudosPage({ busca: "", categoriaSlug: "", tipo: "", publicado: "", pagina: 1 });
-        setState({ status: "ready", page });
-      } catch (error) {
-        setState({ status: "error", page: null, message: getErrorMessage(error) });
+        if (active) setCategoriaError(getErrorMessage(error));
       }
     }
 
     void loadCategorias();
-    void loadInitialConteudos();
+    const version = ++requestVersion.current;
+    void fetchAdminConteudosPage({ busca: "", categoriaSlug: "", tipo: "", publicado: "", pagina: 1 })
+      .then(page => { if (active && version === requestVersion.current) setState({ status: "ready", page }); })
+      .catch(error => { if (active && version === requestVersion.current) setState({ status: "error", page: null, message: getErrorMessage(error) }); });
+    return () => { active = false; };
   }, []);
 
   async function togglePublicacao(conteudo: AdminConteudo) {
+    if (mutation.current) return;
+    mutation.current = true;
     setActionError("");
     setActionMessage("");
     setPublishingId(conteudo.id);
@@ -107,17 +112,15 @@ export function AdminConteudosContent() {
     } catch (error) {
       setActionError(getErrorMessage(error));
     } finally {
+      mutation.current = false;
       setPublishingId("");
     }
   }
 
   async function excluirConteudo(conteudo: AdminConteudo) {
-    const confirmado = window.confirm(`Excluir o conteúdo "${conteudo.titulo}"? Esta ação não pode ser desfeita.`);
-
-    if (!confirmado) {
-      return;
-    }
-
+    if (mutation.current) return;
+    mutation.current = true;
+    setConfirmDelete(null);
     setDeletingId(conteudo.id);
     setActionError("");
     setActionMessage("");
@@ -144,6 +147,7 @@ export function AdminConteudosContent() {
     } catch (error) {
       setActionError(getErrorMessage(error));
     } finally {
+      mutation.current = false;
       setDeletingId("");
     }
   }
@@ -151,7 +155,7 @@ export function AdminConteudosContent() {
   const conteudos = state.status === "ready" ? state.page.itens : [];
 
   return (
-    <div className="mx-auto max-w-6xl space-y-6 animate-fade-in">
+    <div className="mx-auto max-w-6xl space-y-6">
       <div className="admin-stage flex flex-wrap items-start justify-between gap-4 p-8 md:p-12">
         <div>
           <p className="text-sm font-bold uppercase tracking-widest text-[#FFCC00]">Admin</p>
@@ -170,7 +174,7 @@ export function AdminConteudosContent() {
         className="admin-filter-grid grid gap-3 rounded-2xl border border-gray-100 bg-white p-5 shadow-sm md:grid-cols-[1fr_180px_160px_160px_auto]"
         onSubmit={(event) => {
           event.preventDefault();
-          void loadConteudos(1);
+          if (!mutation.current) void loadConteudos(1);
         }}
       >
         <input aria-label="Buscar conteúdo" value={busca} onChange={(event) => setBusca(event.target.value)} placeholder="Buscar conteúdo" className="rounded-xl border border-gray-200 bg-gray-50/50 px-5 py-3.5 outline-none focus:border-[#004B87] focus:bg-white focus:ring-4 focus:ring-[#004B87]/10" />
@@ -195,17 +199,20 @@ export function AdminConteudosContent() {
           <option value="true">Publicados</option>
           <option value="false">Rascunhos</option>
         </select>
-        <Button type="submit" loading={state.status === "loading"} loadingLabel="Buscando">
+        <Button type="submit" disabled={busy} loading={state.status === "loading"} loadingLabel="Buscando">
           Buscar
         </Button>
       </form>
 
+      {confirmDelete && <DeleteConfirmation name={`o conteúdo “${confirmDelete.titulo}”`}
+        onClose={() => setConfirmDelete(null)} onConfirm={() => void excluirConteudo(confirmDelete)} />}
       {categoriaError && <StatusNotice variant="info">{categoriaError}</StatusNotice>}
       {actionMessage && <StatusNotice variant="success">{actionMessage}</StatusNotice>}
       {actionError && <StatusNotice variant="error">{actionError}</StatusNotice>}
 
       {state.status === "loading" && <Loading label="Carregando conteúdos..." />}
-      {state.status === "error" && <EmptyState title="Não foi possível carregar" description={`${state.message} Confirme seu acesso de Admin e tente novamente.`} />}
+      {state.status === "error" && <div className="grid gap-3"><EmptyState title="Não foi possível carregar" description={state.message} />
+        <Button type="button" variant="secondary" onClick={() => void loadConteudos(1)}>Tentar novamente</Button></div>}
       {state.status === "ready" && conteudos.length === 0 && (
         <EmptyState title="Nenhum conteúdo encontrado" description="Limpe os filtros ou crie uma nova formação para começar o catálogo." />
       )}
@@ -215,7 +222,7 @@ export function AdminConteudosContent() {
           {conteudos.map((conteudo) => (
             <div key={conteudo.id} className="admin-list-row grid gap-3 border-b border-gray-100 p-5 last:border-0 md:grid-cols-[1fr_120px_120px_300px] md:items-center">
               <div className="min-w-0">
-                <strong className="block truncate text-[#004B87]">{conteudo.titulo}</strong>
+                <strong className="block break-words text-[#004B87]">{conteudo.titulo}</strong>
                 <p className="mt-1 text-sm text-gray-500">{conteudo.categoria?.nome ?? "Sem categoria"}</p>
               </div>
               <Badge>{conteudo.tipoLabel ?? conteudo.tipo}</Badge>
@@ -224,7 +231,7 @@ export function AdminConteudosContent() {
                 <Button
                   type="button"
                   variant={conteudo.publicado ? "secondary" : "gold"}
-                  loading={publishingId === conteudo.id}
+                  disabled={busy} loading={publishingId === conteudo.id}
                   loadingLabel="Atualizando"
                   onClick={() => togglePublicacao(conteudo)}
                 >
@@ -235,10 +242,10 @@ export function AdminConteudosContent() {
                 </LinkButton>
                 <Button
                   type="button"
-                  variant="ghost"
-                  loading={deletingId === conteudo.id}
+                  variant="danger"
+                  disabled={busy} loading={deletingId === conteudo.id}
                   loadingLabel="Excluindo"
-                  onClick={() => excluirConteudo(conteudo)}
+                  onClick={() => setConfirmDelete(conteudo)}
                 >
                   Excluir
                 </Button>

@@ -206,6 +206,12 @@ for (const viewport of viewports) {
   }
 }
 
+test("filtro de conteúdos carrega as categorias administrativas", async ({ page }) => {
+  await mockAdminApi(page);
+  await page.goto("/admin/conteudos");
+  await expect(page.getByLabel("Filtrar por categoria").getByRole("option", { name: "Bíblia" })).toHaveCount(1);
+});
+
 test("admin conteúdos usa loading e feedback acessível ao publicar", async ({ page }) => {
   await mockAdminApi(page, { actionDelayMs: 300 });
   await page.goto("/admin/conteudos");
@@ -248,4 +254,97 @@ test("admin root direciona para conteúdos", async ({ page }) => {
   await page.goto("/admin");
   await expect(page).toHaveURL(/\/admin\/conteudos/);
   await expect(page.getByRole("heading", { name: "Conteúdos", exact: true })).toBeVisible();
+});
+
+test("exclusão administrativa exige confirmação e permite cancelar pelo teclado", async ({ page }) => {
+  await mockAdminApi(page);
+  let deletes = 0;
+  await page.route("**/mock-api/api/admin/conteudos/conteudo-1", async route => {
+    if (route.request().method() === "DELETE") deletes++;
+    await route.fallback();
+  });
+  await page.goto("/admin/conteudos");
+  const remove = page.getByRole("button", { name: "Excluir", exact: true });
+  await remove.click();
+  const dialog = page.getByRole("dialog", { name: "Confirmar exclusão" });
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByRole("button", { name: "Cancelar" })).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(dialog).toHaveCount(0);
+  await expect(remove).toBeFocused();
+  expect(deletes).toBe(0);
+});
+
+test("edição preserva materiais omitidos e mantém o formulário após conflito", async ({ page }) => {
+  await mockAdminApi(page);
+  const writes: Record<string, unknown>[] = [];
+  await page.route("**/mock-api/api/admin/conteudos/conteudo-1", async route => {
+    if (route.request().method() !== "PUT") return route.fallback();
+    writes.push(route.request().postDataJSON());
+    await json(route, { success: false, message: "Conflito" }, 409);
+  });
+  await page.goto("/admin/conteudos/conteudo-1/editar");
+  const title = page.getByLabel(/^Título/).first();
+  await expect(title).toHaveValue(content.titulo);
+  await title.fill("Título em edição");
+  await page.getByRole("button", { name: "Salvar alterações" }).click();
+  await expect(page.locator('.status-notice[role="alert"]')).toContainText("conflito");
+  await expect(title).toHaveValue("Título em edição");
+  expect(writes).toHaveLength(1);
+  expect(writes[0]).not.toHaveProperty("materiaisApoio");
+});
+
+test("remoção do último material envia lista vazia", async ({ page }) => {
+  await mockAdminApi(page);
+  const writes: Record<string, unknown>[] = [];
+  await page.route("**/mock-api/api/admin/conteudos/conteudo-1", async route => {
+    if (route.request().method() === "GET") {
+      return json(route, { success: true, data: { ...content, materiaisApoio: [
+        { id: "mat-1", titulo: "Leitura", tipo: 1, url: "https://example.invalid/leitura" }
+      ] } });
+    }
+    if (route.request().method() !== "PUT") return route.fallback();
+    writes.push(route.request().postDataJSON());
+    await json(route, { success: true, data: content });
+  });
+  await page.goto("/admin/conteudos/conteudo-1/editar");
+  await page.getByRole("button", { name: "Remover", exact: true }).click();
+  await page.getByRole("button", { name: "Salvar alterações" }).click();
+  await expect(page.locator('.status-notice[role="status"]')).toContainText("Conteúdo atualizado");
+  expect(writes[0].materiaisApoio).toEqual([]);
+});
+
+test("substituição de material envia a lista editada", async ({ page }) => {
+  await mockAdminApi(page);
+  let payload: Record<string, unknown> | undefined;
+  await page.route("**/mock-api/api/admin/conteudos/conteudo-1", async route => {
+    if (route.request().method() === "GET") {
+      return json(route, { success: true, data: { ...content, materiaisApoio: [
+        { id: "mat-1", titulo: "Leitura anterior", tipo: 1, url: "https://example.invalid/anterior" }
+      ] } });
+    }
+    if (route.request().method() !== "PUT") return route.fallback();
+    payload = route.request().postDataJSON();
+    await json(route, { success: true, data: content });
+  });
+  await page.goto("/admin/conteudos/conteudo-1/editar");
+  await page.getByRole("button", { name: "Remover", exact: true }).click();
+  await page.getByRole("button", { name: "Adicionar material" }).click();
+  await page.getByLabel("Título do material 1").fill("Nova leitura");
+  await page.getByLabel("URL do material 1").fill("https://example.invalid/nova");
+  await page.getByRole("button", { name: "Salvar alterações" }).click();
+  await expect(page.locator('.status-notice[role="status"]')).toContainText("Conteúdo atualizado");
+  expect(payload?.materiaisApoio).toEqual([expect.objectContaining({ titulo: "Nova leitura", url: "https://example.invalid/nova" })]);
+});
+
+test("cabeçalho administrativo reserva a linha de ações em largura intermediária", async ({ page }) => {
+  await page.setViewportSize({ width: 768, height: 1024 });
+  await mockAdminApi(page);
+  await page.goto("/admin/conteudos");
+  await page.evaluate(() => document.fonts.ready);
+  const heading = await page.getByRole("heading", { name: "Conteúdos", exact: true }).boundingBox();
+  const actions = await page.getByRole("link", { name: "Novo conteúdo" }).boundingBox();
+  expect(heading).not.toBeNull();
+  expect(actions).not.toBeNull();
+  expect(actions!.y).toBeGreaterThan(heading!.y + heading!.height);
 });

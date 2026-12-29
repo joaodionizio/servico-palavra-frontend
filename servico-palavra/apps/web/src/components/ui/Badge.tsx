@@ -1,8 +1,9 @@
 import type { ReactNode } from "react";
+import { cn } from "@/lib/utils";
 
-export function Badge({ children }: { children: ReactNode }) {
+export function Badge({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <span className="inline-flex rounded-full border border-[var(--sp-border)] bg-[var(--sp-surface-muted)] px-3 py-1 text-xs font-bold uppercase tracking-wider text-[var(--sp-brand)] dark:text-white">
+    <span className={cn("ui-badge inline-flex rounded-full px-3 py-1 text-xs font-bold", className)}>
       {children}
     </span>
   );

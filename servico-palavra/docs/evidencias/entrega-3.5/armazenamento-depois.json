@@ -1,0 +1,8 @@
+{
+  "utc": "2026-12-24T22:23:14.000182+00:00",
+  "volume": "/System/Volumes/Data",
+  "available_bytes": 45875200000,
+  "target_gb": 50,
+  "reserve_gb": 20,
+  "buildkit_observed_mb": 706.9
+}

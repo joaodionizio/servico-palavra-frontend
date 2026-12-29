@@ -151,7 +151,7 @@ async function mockApi(page: Page, authenticated = true, options: MockApiOptions
 
 async function submitLogin(page: Page) {
   await page.getByLabel("Endereço de e-mail").fill("teste@example.com");
-  await page.getByPlaceholder("Sua senha").fill("senha-teste");
+  await page.getByLabel("Sua senha", { exact: true }).fill("senha-teste");
   await page.getByRole("button", { name: "Entrar" }).click();
 }
 
@@ -165,7 +165,7 @@ async function signIn(page: Page) {
   await page.goto("/login");
   await submitLogin(page);
   await expect(page).toHaveURL(/\/app(?:$|[/?#])/, { timeout: 10_000 });
-  await expect(page.getByRole("heading", { name: "Sua jornada de formação" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /^Olá, / })).toBeVisible();
   return stats;
 }
 
@@ -263,7 +263,7 @@ test("login apresenta e-mail e senha com preenchimento automático e validação
   const stats = await mockApi(page, false);
   await page.goto("/login");
   const email = page.getByLabel("Endereço de e-mail");
-  const password = page.getByLabel("Senha", { exact: true });
+  const password = page.getByLabel("Sua senha", { exact: true });
   const submit = page.getByRole("button", { name: "Entrar" });
 
   await expect(email).toHaveAttribute("placeholder", "voce@exemplo.com");
@@ -308,7 +308,7 @@ test("logout navega apenas com sucesso e preserva sessao em falhas", async ({ pa
   const stats = await mockApi(page, true, { logoutFailures: 1 });
   await page.goto("/login");
   await page.getByLabel("Endereço de e-mail").fill("teste@example.com");
-  await page.getByPlaceholder("Sua senha").fill("senha-teste");
+  await page.getByLabel("Sua senha", { exact: true }).fill("senha-teste");
   await page.getByRole("button", { name: "Entrar" }).click();
   await expect(page).toHaveURL(/\/app(?:$|[/?#])/, { timeout: 10_000 });
 
@@ -354,24 +354,24 @@ test("login oferece acesso por teclado ao fluxo de recuperacao", async ({ page }
 test("solicitacao de recuperacao mostra confirmacao generica", async ({ page }) => {
   const stats = await mockApi(page);
   await page.goto("/esqueci-senha");
-  await page.getByLabel("E-mail").fill("qualquer@example.com");
-  await page.getByRole("button", { name: "Enviar link de recuperação" }).click();
+  await page.getByLabel("Endereço de e-mail").fill("qualquer@example.com");
+  await page.getByRole("button", { name: "Solicitar recuperação" }).click();
 
   await expect(page.getByRole("status")).toContainText("Se existir uma conta com esse e-mail");
-  await expect(page.getByText("Por segurança, mostramos a mesma confirmação")).toBeVisible();
+  await expect(page.getByText("Por segurança, esta confirmação é a mesma")).toBeVisible();
   expect(stats.forgotPasswordCalls).toBe(1);
 });
 
 test("solicitacao bloqueia dupla submissao enquanto a API responde", async ({ page }) => {
   const stats = await mockApi(page, true, { forgotDelayMs: 500 });
   await page.goto("/esqueci-senha");
-  await page.getByLabel("E-mail").fill("qualquer@example.com");
+  await page.getByLabel("Endereço de e-mail").fill("qualquer@example.com");
 
-  const submit = page.getByRole("button", { name: "Enviar link de recuperação" });
+  const submit = page.getByRole("button", { name: "Solicitar recuperação" });
   await submit.click();
-  await expect(page.getByRole("button", { name: "Enviando instruções..." })).toBeDisabled();
+  await expect(page.getByRole("button", { name: "Aguardando resposta..." })).toBeDisabled();
   await expect(page.getByRole("status")).toBeVisible();
-  expect(stats.forgotPasswordCalls).toBe(1);
+  await expect.poll(() => stats.forgotPasswordCalls).toBe(1);
 });
 
 test("reset valido conclui sem autenticar automaticamente", async ({ page }) => {
@@ -438,7 +438,7 @@ test("recuperacao preserva dark mode e reduced motion quando ativos", async ({ p
   await page.goto("/esqueci-senha");
   await page.evaluate(() => document.documentElement.classList.add("dark"));
 
-  const submit = page.getByRole("button", { name: "Enviar link de recuperação" });
+  const submit = page.getByRole("button", { name: "Solicitar recuperação" });
   await expect(submit).toBeVisible();
 
   const styles = await submit.evaluate((element) => {
@@ -489,17 +489,108 @@ test("rota protegida restaura query e fragmento após 401 dentro do dashboard", 
   expect(stats.loginCalls).toBe(1);
 });
 
-test("rota protegida preserva o destino quando a checagem da sessão falha", async ({ page }) => {
+test("503 na revalidação preserva destino e recupera a sessão sem novo login", async ({ page }) => {
   const destination = "/app/favoritos?origem=atalho#main-content";
-  await mockApi(page);
-  await page.route("**/mock-api/api/auth/me", (route) => json(route, { success: false }, 503));
+  const stats = await mockApi(page);
+  let failures = 0;
+  await page.route("**/mock-api/api/auth/me", async (route) => {
+    failures += 1;
+    if (failures <= 2) return json(route, { success: false }, 503);
+    return json(route, { success: true, data: usuario });
+  });
   await page.goto(destination);
-
-  await expect(page).toHaveURL((url) => url.pathname === "/login" && url.searchParams.get("redirect") === destination);
-  await submitLogin(page);
-
+  await expect(page.getByRole("heading", { name: "Não foi possível verificar sua sessão" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Favoritos", exact: true })).toHaveCount(0);
   await expect(page).toHaveURL(destination);
+  expect(failures).toBe(2);
+  await page.getByRole("button", { name: "Tentar novamente" }).click();
   await expect(page.getByRole("heading", { name: "Favoritos", exact: true })).toBeVisible();
+  expect(stats.loginCalls).toBe(0);
+  expect(failures).toBe(3);
+});
+
+for (const { status, message, attempts } of [
+  { status: 403, message: "Não foi possível autorizar", attempts: 1 },
+  { status: 429, message: "Muitas tentativas", attempts: 1 },
+  { status: 502, message: "temporariamente indisponível", attempts: 2 },
+  { status: 503, message: "temporariamente indisponível", attempts: 2 },
+  { status: 504, message: "demorou mais", attempts: 2 },
+]) {
+  test(`HTTP ${status} na revalidação não redireciona nem abre dados protegidos`, async ({ page }) => {
+    const stats = await mockApi(page);
+    let calls = 0;
+    await page.route("**/mock-api/api/auth/me", (route) => {
+      calls += 1;
+      return json(route, { success: false }, status);
+    });
+    await page.goto("/app/dashboard");
+    await expect(page.getByRole("status").filter({ hasText: message })).toBeVisible();
+    await expect(page.getByRole("heading", { name: /^Olá, / })).toHaveCount(0);
+    await expect(page).toHaveURL("/app/dashboard");
+    if (status === 429) await expect(page.getByRole("button", { name: "Tentar novamente" })).toBeDisabled();
+    expect(calls).toBe(attempts);
+    expect(stats.loginCalls).toBe(0);
+  });
+}
+
+for (const kind of ["network", "malformed", "html", "html-401"] as const) {
+  test(`falha ${kind} na revalidação mantém sessão indeterminada`, async ({ page }) => {
+    await mockApi(page);
+    let calls = 0;
+    await page.route("**/mock-api/api/auth/me", async (route) => {
+      calls += 1;
+      if (kind === "network") return route.abort("failed");
+      if (kind.startsWith("html")) return route.fulfill({ status: kind === "html-401" ? 401 : 200, contentType: "text/html", body: "<h1>Serviço temporariamente indisponível</h1>" });
+      return json(route, { success: true, data: { id: "", roles: ["Admin"] } });
+    });
+    await page.goto("/admin/categorias");
+    await expect(page.getByRole("heading", { name: "Não foi possível verificar sua sessão" })).toBeVisible();
+    await expect(page.getByRole("status").filter({ hasText: kind === "network" ? "Verifique sua conexão" : "resposta inesperada" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Categorias", exact: true })).toHaveCount(0);
+    await expect(page).toHaveURL("/admin/categorias");
+    expect(calls).toBe(kind === "network" ? 2 : 1);
+  });
+}
+
+test("429 respeita Retry-After e permite nova verificação após o prazo", async ({ page }) => {
+  await mockApi(page);
+  let calls = 0;
+  await page.route("**/mock-api/api/auth/me", (route) => ++calls === 1
+    ? route.fulfill({ status: 429, headers: { "Retry-After": "12" }, json: { success: false } })
+    : json(route, { success: true, data: usuario }));
+  await page.clock.install();
+  await page.goto("/app/favoritos");
+  const retry = page.getByRole("button", { name: "Tentar novamente" });
+  await expect(retry).toBeDisabled();
+  await page.clock.fastForward(12_001);
+  await expect(retry).toBeEnabled();
+  await retry.click();
+  await expect(page.getByRole("heading", { name: "Favoritos", exact: true })).toBeVisible();
+  expect(calls).toBe(2);
+});
+
+test("503 temporário é recuperado por uma única retentativa automática e registra diagnóstico sanitizado", async ({ page }) => {
+  const stats = await mockApi(page);
+  let calls = 0;
+  const failedCorrelation = "9a6674e0-9fb1-4e1e-a8ec-2e90e20f504e";
+  const recoveredCorrelation = "4e477285-3aa5-4162-a68a-eed81ae33ab0";
+  const events: Record<string, unknown>[] = [];
+  page.on("console", async (message) => {
+    if (message.text().startsWith("[auth]")) events.push(await message.args()[1].jsonValue());
+  });
+  await page.route("**/mock-api/api/auth/me", (route) => ++calls === 1
+    ? route.fulfill({ status: 503, headers: { "X-Correlation-ID": failedCorrelation }, json: { message: "synthetic-private-body" } })
+    : route.fulfill({ status: 200, headers: { "X-Correlation-ID": recoveredCorrelation }, json: { success: true, data: usuario } }));
+  await page.goto("/app/favoritos");
+  await expect(page.getByRole("heading", { name: "Favoritos", exact: true })).toBeVisible();
+  expect(calls).toBe(2);
+  expect(stats.loginCalls).toBe(0);
+  await expect.poll(() => events.length).toBe(2);
+  expect(events[0]).toMatchObject({ event: "revalidation", outcome: "unavailable", correlationId: failedCorrelation, durationMs: expect.any(Number) });
+  expect(events[1]).toMatchObject({ event: "revalidation", outcome: "session_valid", correlationId: recoveredCorrelation, durationMs: expect.any(Number) });
+  expect(JSON.stringify(events)).not.toContain("synthetic-private-body");
+  expect(JSON.stringify(events)).not.toContain(usuario.email);
+  expect(JSON.stringify(events)).not.toContain(usuario.id);
 });
 
 for (const viewport of [
@@ -525,7 +616,7 @@ for (const viewport of [
     await page.setViewportSize(viewport);
     await page.goto("/esqueci-senha");
     await expect(page.getByRole("heading", { name: "Esqueceu sua senha?" })).toBeVisible();
-    await expect(page.getByRole("button", { name: "Enviar link de recuperação" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Solicitar recuperação" })).toBeVisible();
 
     const overflow = await page.evaluate(() =>
       document.documentElement.scrollWidth > document.documentElement.clientWidth + 1
@@ -533,3 +624,51 @@ for (const viewport of [
     expect(overflow).toBe(false);
   });
 }
+
+test("fragmento de recuperacao e removido antes do POST", async ({ page }) => {
+  const stats = await mockApi(page);
+  const token = "fragment-secret-token";
+  const requests: string[] = [];
+  const resetBodies: unknown[] = [];
+  page.on("request", (request) => {
+    requests.push(request.url());
+    if (request.method() === "POST" && request.url().includes("/api/auth/password/reset")) {
+      resetBodies.push(request.postDataJSON());
+    }
+  });
+  await page.goto(`/redefinir-senha#userId=11111111-2222-3333-4444-555555555555&token=${token}`);
+  await expect(page.getByLabel("Nova senha", { exact: true })).toBeVisible();
+  await expect(page).toHaveURL(/\/redefinir-senha$/);
+  expect(requests.some((url) => url.includes(token))).toBe(false);
+  await page.getByLabel("Nova senha", { exact: true }).fill("NovaSenha123");
+  await page.getByLabel("Confirme a nova senha").fill("NovaSenha123");
+  await page.getByRole("button", { name: "Redefinir senha" }).click();
+  await expect(page.getByRole("heading", { name: "Senha redefinida" })).toBeVisible();
+  expect(stats.resetPasswordCalls).toBe(1);
+  expect(resetBodies).toEqual([{ userId: "11111111-2222-3333-4444-555555555555", token, novaSenha: "NovaSenha123" }]);
+  expect(requests.every((url) => !url.includes(token))).toBe(true);
+  const stored = await page.evaluate((secret) =>
+    [...Object.values(localStorage), ...Object.values(sessionStorage), document.cookie].some((value) => value.includes(secret)), token);
+  expect(stored).toBe(false);
+});
+
+test("link antigo e limpo do historico e continua utilizavel", async ({ page, request }) => {
+  await mockApi(page);
+  const response = await request.get("/redefinir-senha");
+  expect(response.headers()["referrer-policy"]).toBe("no-referrer");
+  expect(response.headers()["cache-control"]).toContain("no-store");
+  await page.goto("/redefinir-senha?userId=11111111-2222-3333-4444-555555555555&token=legacy");
+  await expect(page.getByLabel("Nova senha", { exact: true })).toBeVisible();
+  await expect(page).toHaveURL(/\/redefinir-senha$/);
+  await page.getByLabel("Nova senha", { exact: true }).fill("NovaSenha123");
+  await page.getByLabel("Confirme a nova senha").fill("NovaSenha123");
+  await page.getByRole("button", { name: "Redefinir senha" }).click();
+  await expect(page.getByRole("heading", { name: "Senha redefinida" })).toBeVisible();
+});
+
+test("login exibe o aviso apenas quando a sessão expirou", async ({ page }) => {
+  await page.goto("/login?expired=1&redirect=%2Fapp%2Ffavoritos");
+  await expect(page.getByText("Sua sessão não está mais válida. Entre novamente para continuar.")).toBeVisible();
+  await page.goto("/login");
+  await expect(page.getByText("Sua sessão não está mais válida. Entre novamente para continuar.")).toHaveCount(0);
+});

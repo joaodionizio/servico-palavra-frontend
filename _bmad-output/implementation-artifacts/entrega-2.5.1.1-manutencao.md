@@ -1,0 +1,7 @@
+# Entrega 2.5.1.1 — Barreira e baseline de rollback
+
+Story comum `integration/entrega-2.5.1.1` e `rollback/entrega-2.5.1.1`, partindo respectivamente da 2.4 e 2.2.6 aprovadas. A autoridade de bloqueio é o backend. A interface recebe `503` marcado por `X-ServicoPalavra-Maintenance: active`, apresenta mensagem simples e responsiva, e permite recarregar. Não transforma indisponibilidade em expiração de sessão e não repete CSRF ou escrita. Respostas 503 genéricas continuam seguindo o comportamento anterior.
+
+`NEXT_PUBLIC_PASSWORD_RECOVERY_ENABLED=false` no build candidato; o intermediário de produção sempre tem recuperação desabilitada. O fixture dev/mock intermediário permite exercitar a interface histórica com flag true, e o teste de flag falsa e o build de produção verificam indisponibilidade. Lockfile transitivo da 2.4 foi reaproveitado no par rollback, sem atualização de frameworks. Calendário voluntário 2.2.6 preservado.
+
+Aceite: auditorias npm prod e completa sem achados, typecheck/lint/build, 188+1 E2E candidato e 168+1 intermediário, incluindo manutenção, recuperação, calendário e sessões. Chromium real com os dois builds locais, HMAC required, PostgreSQL descartável, transição sob barreira e rollback com schema aditivo aprovado. A barreira e ordem de deploy/backup/restore estão em `docs/ENTREGA_2_5_RUNBOOK.md` no backend. Não houve push/deploy/acesso a produção. CI remota e gates hospedados pendentes de autorização.

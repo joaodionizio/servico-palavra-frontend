@@ -1,6 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { PageHeading } from "@/components/ui/PageHeading";
+import { StatusNotice } from "@/components/ui/StatusNotice";
+import "../../profile-experience.css";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { ApiError } from "@/lib/api";
@@ -33,6 +36,7 @@ export default function PerfilPage() {
   const [nome, setNome] = useState("");
   const [email, setEmail] = useState("");
   const [saving, setSaving] = useState(false);
+  const savingRef = useRef(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
 
@@ -52,6 +56,7 @@ export default function PerfilPage() {
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (savingRef.current) return;
     setMessage("");
     setError("");
 
@@ -73,6 +78,7 @@ export default function PerfilPage() {
       return;
     }
 
+    savingRef.current = true;
     setSaving(true);
 
     try {
@@ -85,6 +91,7 @@ export default function PerfilPage() {
     } catch (currentError) {
       setError(getProfileErrorMessage(currentError));
     } finally {
+      savingRef.current = false;
       setSaving(false);
     }
   }
@@ -94,29 +101,22 @@ export default function PerfilPage() {
 
   return (
     <div className="mx-auto max-w-5xl space-y-6 animate-fade-in">
-      <section className="page-stage page-stage-profile">
-        <div className="profile-monogram" aria-hidden="true">{usuario?.nome?.charAt(0) ?? "S"}</div>
-        <div className="relative z-10">
-        <p className="text-sm font-bold uppercase tracking-widest text-[#FFCC00]">Perfil</p>
-        <h1 className="mt-3 text-5xl font-black tracking-[-.05em] text-[#004B87] md:text-7xl">Perfil</h1>
-        <p className="mt-2 text-gray-500">Confira e atualize seus dados básicos de acesso.</p>
-        </div>
-      </section>
+      <PageHeading eyebrow="Perfil" title="Perfil" description="Confira e atualize seus dados básicos de acesso." />
 
       <Card className="profile-card p-6 md:p-10">
-        {loading && <p className="font-semibold text-[#004B87]">Carregando perfil...</p>}
+        {loading && <p role="status">Carregando perfil...</p>}
 
         {!loading && !usuario && <p className="text-gray-500">Não foi possível carregar os dados do perfil. Entre novamente para continuar.</p>}
 
         {usuario && (
           <div className="grid gap-6">
-            {message && <p className="rounded-xl bg-green-50 px-4 py-3 text-sm font-semibold text-green-700">{message}</p>}
-            {error && <p className="rounded-xl bg-red-50 px-4 py-3 text-sm font-semibold text-red-700">{error}</p>}
+            {message && <StatusNotice variant="success">{message}</StatusNotice>}
+            {error && <StatusNotice variant="error">{error}</StatusNotice>}
 
             {editing ? (
               <form className="grid gap-6" onSubmit={handleSubmit} noValidate>
-                <div className="grid gap-4 md:grid-cols-2">
-                  <label className="grid gap-2 text-sm font-bold text-gray-600 dark:text-slate-300">
+                <div className="profile-data grid gap-4 md:grid-cols-2">
+                  <label className="grid gap-2 text-sm font-bold profile-field">
                     Nome
                     <input
                       value={nome}
@@ -127,7 +127,7 @@ export default function PerfilPage() {
                     />
                   </label>
 
-                  <label className="grid gap-2 text-sm font-bold text-gray-600 dark:text-slate-300">
+                  <label className="grid gap-2 text-sm font-bold profile-field">
                     Email
                     <input
                       type="email"
@@ -151,13 +151,13 @@ export default function PerfilPage() {
               </form>
             ) : (
               <>
-                <div className="grid gap-4 md:grid-cols-2">
-                  <div className="rounded-xl border border-gray-100 bg-gray-50 px-5 py-4 dark:border-slate-800 dark:bg-slate-900/60">
-                    <p className="text-xs font-bold uppercase tracking-wider text-gray-400">Nome</p>
+                <div className="profile-data grid gap-4 md:grid-cols-2">
+                  <div className="profile-value">
+                    <p className="text-xs font-bold uppercase tracking-wider text-[var(--sp-text-muted)]">Nome</p>
                     <p className="mt-2 font-bold text-[#004B87] dark:text-white">{usuario.nome}</p>
                   </div>
-                  <div className="rounded-xl border border-gray-100 bg-gray-50 px-5 py-4 dark:border-slate-800 dark:bg-slate-900/60">
-                    <p className="text-xs font-bold uppercase tracking-wider text-gray-400">Email</p>
+                  <div className="profile-value">
+                    <p className="text-xs font-bold uppercase tracking-wider text-[var(--sp-text-muted)]">Email</p>
                     <p className="mt-2 break-all font-bold text-[#004B87] dark:text-white">{usuario.email}</p>
                   </div>
                 </div>
@@ -170,13 +170,13 @@ export default function PerfilPage() {
               </>
             )}
 
-            <div className="grid gap-4 md:grid-cols-2">
-              <div className="rounded-xl border border-gray-100 bg-gray-50 px-5 py-4 dark:border-slate-800 dark:bg-slate-900/60">
-                <p className="text-xs font-bold uppercase tracking-wider text-gray-400">Tipo de acesso</p>
+            <div className="profile-data grid gap-4 md:grid-cols-2">
+              <div className="profile-value">
+                <p className="text-xs font-bold uppercase tracking-wider text-[var(--sp-text-muted)]">Tipo de acesso</p>
                 <p className="mt-2 font-bold text-[#004B87] dark:text-white">{accessLabel}</p>
               </div>
-              <div className="rounded-xl border border-gray-100 bg-gray-50 px-5 py-4 dark:border-slate-800 dark:bg-slate-900/60">
-                <p className="text-xs font-bold uppercase tracking-wider text-gray-400">Roles</p>
+              <div className="profile-value">
+                <p className="text-xs font-bold uppercase tracking-wider text-[var(--sp-text-muted)]">Roles</p>
                 <p className="mt-2 font-bold text-[#004B87] dark:text-white">{roles}</p>
               </div>
             </div>

@@ -42,11 +42,6 @@ export async function listAdminCategorias(): Promise<CategoriaConteudo[]> {
   return sortCategorias(categorias.map(normalizeCategoriaConteudo));
 }
 
-export async function getAdminCategoria(id: string): Promise<CategoriaConteudo> {
-  const response = await api.get<ApiEnvelope<unknown> | unknown>(`/api/admin/categorias/${encodeURIComponent(id)}`);
-  return normalizeCategoriaConteudo(unwrap(response));
-}
-
 export async function createAdminCategoria(payload: AdminCategoriaPayload): Promise<CategoriaConteudo> {
   const response = await api.post<ApiEnvelope<unknown> | unknown, AdminCategoriaPayload>("/api/admin/categorias", payload);
   return normalizeCategoriaConteudo(unwrap(response));

@@ -17,14 +17,6 @@ type ApiEnvelope<T> = {
   data?: T;
 };
 
-type BackendConteudoPage = {
-  itens?: unknown[];
-  pagina?: number;
-  tamanhoPagina?: number;
-  totalItens?: number;
-  totalPaginas?: number;
-};
-
 const tipoConteudoMap: Record<number, { tipo: TipoConteudo; label: string }> = {
   1: { tipo: "video", label: TIPO_CONTEUDO_LABELS.video },
   2: { tipo: "audio", label: TIPO_CONTEUDO_LABELS.audio },

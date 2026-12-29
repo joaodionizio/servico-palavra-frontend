@@ -4,6 +4,7 @@ import nextVitals from "eslint-config-next/core-web-vitals";
 const eslintConfig = defineConfig([
   ...nextVitals,
   {
+    plugins: { "react-hooks": nextVitals[0].plugins["react-hooks"] },
     rules: {
       "react-hooks/set-state-in-effect": "warn",
       "react-hooks/refs": "warn"

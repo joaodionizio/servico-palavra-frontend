@@ -1,7 +1,8 @@
+import { gzipSync } from "node:zlib";
 import { createServer } from "node:http";
 import { expect, test, type Page, type Route } from "@playwright/test";
 
-const probeUrl = "http://127.0.0.1:3103";
+const probeUrl = `http://127.0.0.1:${process.env.TEST_SESSION_PORT ?? "3103"}`;
 const usuarioA = { id: "a", nome: "Pessoa A", email: "a@example.test", roles: ["Admin"] };
 const usuarioB = { id: "b", nome: "Pessoa B", email: "b@example.test", roles: [] };
 const csrfError = { errors: ["Token CSRF invalido."] };
@@ -175,6 +176,19 @@ test.describe("consistência de sessão @session", () => {
     expect(await finish(page, "logout")).toMatchObject({ ok: true });
     await expect(session(page)).toHaveText(/signed-out|unauthenticated/);
     expect(calls.filter((call) => call === "POST /auth/logout")).toHaveLength(1);
+  });
+
+  test("401 HTML de intermediário não confirma logout nem expira sessão em leitura comum", async ({ page }) => {
+    const htmlUnauthorized = (route: Route) => route.fulfill({ status: 401, contentType: "text/html", body: "<h1>Intermediário temporariamente indisponível</h1>" });
+    await mockApi(page, { "POST /auth/logout": htmlUnauthorized, "GET /read": htmlUnauthorized });
+    await openProbe(page);
+    await loginAs(page);
+    await start(page, "read", "read");
+    expect(await finish(page, "read")).toMatchObject({ ok: false, name: "ApiError" });
+    await start(page, "logout", "logout");
+    expect(await finish(page, "logout")).toMatchObject({ ok: false, name: "ApiError" });
+    await expect(session(page)).toHaveAttribute("data-status", "authenticated");
+    await expect(page).toHaveURL(`${probeUrl}/`);
   });
 
   test("401 ao preparar CSRF não confirma logout", async ({ page }) => {
@@ -385,10 +399,68 @@ test.describe("consistência de sessão @session", () => {
     await expect(session(page)).toHaveText(usuarioB.nome);
   });
 
-  test("retry de CSRF mantém opções, respeita o limite e não expira em 401 ignorado", async ({ page }) => {
+  test("timeout de revalidação preserva cookie e reaproveita GET ainda aguardando headers", async ({ page }) => {
+    const me = holdResponse((route) => json(route, { data: usuarioA }));
+    const calls = await mockApi(page, { "GET /auth/me": me.handle });
+    await openProbe(page);
+    await pauseClock(page);
+    try {
+      await start(page, "timed-out", "refresh");
+      await me.arrived;
+      await page.clock.runFor(100_001);
+      expect(await finish(page, "timed-out")).toMatchObject({ ok: true, value: null });
+      await expect(session(page)).toHaveAttribute("data-status", "indeterminate");
+      await expect(session(page)).toHaveAttribute("data-failure", "timeout");
+      await start(page, "retry", "force");
+      await expect(session(page)).toHaveAttribute("data-status", "loading");
+      expect(calls.filter((call) => call === "GET /auth/me")).toHaveLength(1);
+      me.release();
+      expect(await finish(page, "retry")).toMatchObject({ ok: true, value: { id: usuarioA.id } });
+      await expect(session(page)).toHaveAttribute("data-status", "authenticated");
+    } finally {
+      me.release();
+    }
+  });
+
+  test("logout explícito cancela o retry de revalidação e não restaura a sessão", async ({ page }) => {
+    const calls = await mockApi(page, { "GET /auth/me": (route) => json(route, {}, { status: 503 }) });
+    await openProbe(page);
+    await loginAs(page);
+    await pauseClock(page);
+    const response = page.waitForResponse((item) => item.url().endsWith("/auth/me"));
+    await start(page, "refresh-failing", "force");
+    await response;
+    await expect(session(page)).toHaveAttribute("data-status", "loading");
+    await start(page, "logout", "logout");
+    expect(await finish(page, "logout")).toMatchObject({ ok: true });
+    expect(await finish(page, "refresh-failing")).toMatchObject({ ok: true, value: null });
+    await page.clock.runFor(10_000);
+    expect(calls.filter((call) => call === "GET /auth/me")).toHaveLength(1);
+    await expect(session(page)).toHaveAttribute("data-status", "signed-out");
+  });
+
+  test("403 de revalidação forçada bloqueia a sessão até nova confirmação", async ({ page }) => {
+    let calls = 0;
+    await mockApi(page, { "GET /auth/me": (route) => ++calls === 1
+      ? json(route, {}, { status: 403 }) : json(route, { data: usuarioA }) });
+    await openProbe(page);
+    await loginAs(page);
+    await start(page, "denied", "force");
+    expect(await finish(page, "denied")).toMatchObject({ ok: true, value: null });
+    await expect(session(page)).toHaveAttribute("data-status", "indeterminate");
+    await expect(session(page)).toHaveAttribute("data-failure", "forbidden");
+    await expect(page).toHaveURL(`${probeUrl}/`);
+    await start(page, "recovered", "refresh");
+    expect(await finish(page, "recovered")).toMatchObject({ ok: true, value: { id: usuarioA.id } });
+    await expect(session(page)).toHaveAttribute("data-status", "authenticated");
+  });
+
+  test("CSRF inválido exige nova ação e preserva opções sem expirar em 401 ignorado", async ({ page }) => {
     const headers: (string | undefined)[] = [];
     let writes = 0;
+    let csrfReads = 0;
     const calls = await mockApi(page, {
+      "GET /auth/csrf": (route) => json(route, { data: { token: `csrf-${++csrfReads}` } }),
       "POST /write-limit": (route) => json(route, csrfError, { status: 400 }),
       "POST /write-401": (route) => {
         headers.push(route.request().headers()["x-test-option"]);
@@ -398,11 +470,15 @@ test.describe("consistência de sessão @session", () => {
     await openProbe(page);
     await start(page, "limited", "write", "write-limit");
     expect(await finish(page, "limited")).toMatchObject({ ok: false, name: "ApiError" });
-    expect(calls.filter((call) => call === "POST /write-limit")).toHaveLength(2);
+    expect(calls.filter((call) => call === "POST /write-limit")).toHaveLength(1);
 
     await start(page, "ignored", "write", "write-401");
     expect(await finish(page, "ignored")).toMatchObject({ ok: false, name: "ApiError" });
+    expect(headers).toEqual(["preserved"]);
+    await start(page, "manual", "write", "write-401");
+    expect(await finish(page, "manual")).toMatchObject({ ok: false, name: "ApiError" });
     expect(headers).toEqual(["preserved", "preserved"]);
+    expect(csrfReads).toBe(3);
     await expect(page).toHaveURL(`${probeUrl}/`);
     await expect(session(page)).toHaveText("idle");
   });
@@ -439,7 +515,7 @@ test.describe("disponibilidade das transições @session", () => {
 
     await page.goto("/login");
     await page.getByLabel("Endereço de e-mail").fill(usuarioA.email);
-    await page.getByPlaceholder("Sua senha").fill("senha-teste");
+    await page.getByLabel("Sua senha", { exact: true }).fill("senha-teste");
     await page.getByRole("button", { name: "Entrar" }).click();
     await dashboard.arrived;
     await expect(page).toHaveURL(/\/app$/);
@@ -618,11 +694,11 @@ async function mockAuthForms(page: Page, handlers: Record<string, MockHandler> =
 
 async function fillAuthForm(page: Page, form: "login" | "register") {
   const registering = form === "register";
-  await page.getByPlaceholder(registering ? "Crie uma senha" : "Sua senha").fill("Senha!1234");
-  await (registering ? page.getByPlaceholder("Seu email") : page.getByLabel("Endereço de e-mail")).fill(usuarioB.email);
+  await page.getByLabel(registering ? "Crie uma senha" : "Senha").fill("Senha!1234");
+  await (registering ? page.getByLabel("Seu e-mail") : page.getByLabel("Endereço de e-mail")).fill(usuarioB.email);
   if (registering) {
-    await page.getByPlaceholder("Seu nome").fill(usuarioB.nome);
-    await page.getByPlaceholder("Confirme sua senha").fill("Senha!1234");
+    await page.getByLabel("Seu nome").fill(usuarioB.nome);
+    await page.getByLabel("Confirme sua senha").fill("Senha!1234");
   }
   return page.getByRole("button", { name: registering ? "Criar conta" : "Entrar", exact: true });
 }
@@ -705,8 +781,8 @@ test.describe("espera pela conexão de autenticação @session", () => {
     });
     await page.goto("/esqueci-senha");
     await pauseClock(page);
-    await page.getByRole("textbox", { name: "E-mail" }).fill(usuarioB.email);
-    await page.getByRole("button", { name: "Enviar link de recuperação" }).click();
+    await page.getByRole("textbox", { name: "Endereço de e-mail" }).fill(usuarioB.email);
+    await page.getByRole("button", { name: "Solicitar recuperação" }).click();
     await csrf.arrived;
 
     try {
@@ -897,6 +973,7 @@ test("cookies HttpOnly reais pelo proxy respeitam a ordem de perfil, login e log
   const observed: string[] = [];
   const csrfCookies: (string | undefined)[] = [];
 
+  const correlationIds: string[] = [];
   const server = createServer(async (request, response) => {
     const sid = request.headers.cookie?.match(/(?:^|; )fixture-session=([^;]+)/)?.[1];
     const setCookie = (value: string) => `fixture-session=${value}; HttpOnly; Path=/; SameSite=Lax`;
@@ -914,6 +991,10 @@ test("cookies HttpOnly reais pelo proxy respeitam a ordem de perfil, login e log
     }
 
     switch (`${request.method} ${request.url}`) {
+      case "GET /api/planos-biblicos/me/ativo/cronograma":
+        response.writeHead(200, { "Content-Type": "application/json", "Content-Encoding": "gzip", "Cache-Control": "no-store" });
+        response.end(gzipSync(JSON.stringify({ data: { dias: Array.from({ length: 425 }, (_, i) => i + 1) } })));
+        break;
       case "GET /api/auth/csrf":
         csrfCookies.push(request.headers.cookie);
         if (csrfCookies.length === 1) {
@@ -940,6 +1021,7 @@ test("cookies HttpOnly reais pelo proxy respeitam a ordem de perfil, login e log
         response.end(JSON.stringify({ data: { ...usuarioA, nome: "A alterada" } }));
         break;
       case "GET /api/auth/me":
+        correlationIds.push(request.headers["x-correlation-id"] as string);
         observed.push(`me: ${sid}`);
         meArrived.resolve();
         await allowMeHeaders.promise;
@@ -957,9 +1039,13 @@ test("cookies HttpOnly reais pelo proxy respeitam a ordem de perfil, login e log
 
   await new Promise<void>((resolve, reject) => {
     server.once("error", reject);
-    server.listen(3104, "127.0.0.1", resolve);
+    server.listen(Number(process.env.TEST_API_PORT ?? 3104), "127.0.0.1", resolve);
   });
   try {
+    // Fetch descompacta a resposta da API. Confirme que o navegador recebe JSON íntegro.
+    const calendar = await context.request.get(probeUrl + "/api/backend/planos-biblicos/me/ativo/cronograma");
+    expect(calendar.headers()["cache-control"]).toContain("no-store");
+    expect(await calendar.json()).toEqual({ data: { dias: Array.from({ length: 425 }, (_, i) => i + 1) } });
     await openProbe(page);
     await pauseClock(page);
     await observeCsrfRetry(page);
@@ -1018,6 +1104,14 @@ test("cookies HttpOnly reais pelo proxy respeitam a ordem de perfil, login e log
     expect(observed).toEqual([
       "login a: undefined", "profile: a", "login b: a-renewed", "me: b", "logout: b-renewed"
     ]);
+    expect(correlationIds).toHaveLength(1);
+    expect(correlationIds[0]).toMatch(/^[0-9a-f-]{36}$/);
+    const injected = "00000000-0000-4000-8000-000000000001";
+    const correlated = await page.request.get(`${probeUrl}/api/backend/auth/me`, { headers: { "X-Correlation-ID": injected } });
+    expect(correlated.status()).toBe(200);
+    expect(correlationIds[1]).toMatch(/^[0-9a-f-]{36}$/);
+    expect(correlationIds[1]).not.toBe(injected);
+    expect(correlated.headers()["x-correlation-id"]).toBe(correlationIds[1]);
   } finally {
     allowProfileHeaders.resolve();
     allowMeHeaders.resolve();
@@ -1049,15 +1143,15 @@ test("trocar para cadastro durante login mantém o formulário atual @session", 
 
   await page.goto("/login");
   await page.getByLabel("Endereço de e-mail").fill(usuarioA.email);
-  await page.getByPlaceholder("Sua senha").fill("senha-teste");
+  await page.getByLabel("Sua senha", { exact: true }).fill("senha-teste");
   await page.getByRole("button", { name: "Entrar" }).click();
   await loginArrived.promise;
   try {
     await page.getByRole("link", { name: "Criar conta" }).click();
-    await page.getByPlaceholder("Seu nome").fill(usuarioB.nome);
-    await page.getByPlaceholder("Seu email").fill(usuarioB.email);
-    await page.getByPlaceholder("Crie uma senha").fill("Senha!1234");
-    await page.getByPlaceholder("Confirme sua senha").fill("Senha!1234");
+    await page.getByLabel("Seu nome").fill(usuarioB.nome);
+    await page.getByLabel("Seu e-mail").fill(usuarioB.email);
+    await page.getByLabel("Crie uma senha").fill("Senha!1234");
+    await page.getByLabel("Confirme sua senha").fill("Senha!1234");
     await page.getByRole("button", { name: "Criar conta" }).click();
     await expect(page.getByText(/Aguarde a operação de sessão/)).toBeVisible();
     expect(registerCalls).toBe(0);

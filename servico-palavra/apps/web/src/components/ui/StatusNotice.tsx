@@ -3,20 +3,15 @@ import { cn } from "@/lib/utils";
 
 type StatusNoticeProps = {
   children: ReactNode;
-  variant?: "success" | "error" | "info";
+  variant?: "success" | "error" | "info" | "unavailable";
   className?: string;
-};
-
-const styles = {
-  success: "border-green-200 bg-green-50 text-green-800 dark:border-green-900/70 dark:bg-green-950/35 dark:text-green-200",
-  error: "border-red-200 bg-red-50 text-red-800 dark:border-red-900/70 dark:bg-red-950/35 dark:text-red-200",
-  info: "border-sky-200 bg-sky-50 text-sky-800 dark:border-sky-900/70 dark:bg-sky-950/35 dark:text-sky-200"
 };
 
 const icons = {
   success: "✓",
   error: "!",
-  info: "i"
+  info: "i",
+  unavailable: "!"
 };
 
 export function StatusNotice({ children, variant = "info", className }: StatusNoticeProps) {
@@ -24,7 +19,8 @@ export function StatusNotice({ children, variant = "info", className }: StatusNo
 
   return (
     <div
-      className={cn("status-notice flex items-start gap-3 rounded-2xl border px-4 py-3 text-sm font-semibold", styles[variant], className)}
+      className={cn("status-notice ui-notice flex items-start gap-3 px-4 py-3 text-sm font-semibold", className)}
+      data-variant={variant}
       role={isError ? "alert" : "status"}
       aria-live={isError ? "assertive" : "polite"}
       aria-atomic="true"

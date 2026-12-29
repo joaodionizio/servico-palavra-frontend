@@ -1,10 +1,11 @@
 import Link from "next/link";
+import { NavigationLink } from "@/components/layout/NavigationLink";
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 type BaseProps = {
   children: ReactNode;
-  variant?: "primary" | "secondary" | "ghost" | "gold";
+  variant?: "primary" | "secondary" | "ghost" | "gold" | "danger";
   className?: string;
 };
 
@@ -14,16 +15,17 @@ type ButtonProps = BaseProps &
     loadingLabel?: ReactNode;
   };
 
-type LinkButtonProps = BaseProps & AnchorHTMLAttributes<HTMLAnchorElement> & { href: string };
+type LinkButtonProps = BaseProps & AnchorHTMLAttributes<HTMLAnchorElement> & { href: string; prefetch?: boolean };
 
 const variants = {
   primary: "ui-button-primary",
   secondary: "ui-button-secondary",
   ghost: "ui-button-ghost",
-  gold: "ui-button-gold"
+  gold: "ui-button-gold",
+  danger: "ui-button-danger"
 };
 
-const base = "ui-control inline-flex items-center justify-center rounded-full px-5 py-3 text-sm font-bold disabled:cursor-not-allowed disabled:opacity-60";
+const base = "ui-control inline-flex items-center justify-center px-5 py-3 text-sm font-bold disabled:cursor-not-allowed disabled:opacity-60";
 
 export function Button({ children, variant = "primary", className, loading = false, loadingLabel, disabled, ...props }: ButtonProps) {
   return (
@@ -34,10 +36,11 @@ export function Button({ children, variant = "primary", className, loading = fal
   );
 }
 
-export function LinkButton({ children, variant = "primary", className, href, ...props }: LinkButtonProps) {
+export function LinkButton({ children, variant = "primary", className, href, prefetch, ...props }: LinkButtonProps) {
+  const LinkComponent = href.startsWith("/app") || href.startsWith("/admin") ? NavigationLink : Link;
   return (
-    <Link href={href} className={cn(base, variants[variant], className)} {...props}>
+    <LinkComponent href={href} prefetch={prefetch} className={cn(base, variants[variant], className)} {...props}>
       {children}
-    </Link>
+    </LinkComponent>
   );
 }

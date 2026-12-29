@@ -14,15 +14,15 @@
 }
 
 .dark {
-  --background: #050505;
-  --foreground: #f5f5f5;
-  --brand-blue: #ffffff;
-  --brand-blue-dark: #e5e5e5;
-  --brand-yellow: #facc15;
-  --surface: #151515;
-  --surface-muted: #1c1c1c;
-  --border-soft: #333333;
-  --text-muted: #a8a8a8;
+  --background: #101d2a;
+  --foreground: #e6edf5;
+  --brand-blue: #a9d4f5;
+  --brand-blue-dark: #c7e3fa;
+  --brand-yellow: #ffda57;
+  --surface: #172838;
+  --surface-muted: #1c3042;
+  --border-soft: #435a6d;
+  --text-muted: #b5c7d6;
   color-scheme: dark;
 }
 
@@ -217,16 +217,16 @@ body {
 .admin-stage>div { position:relative; z-index:2; }
 
 /* Dark theme: every surface follows the same editorial palette. */
-.dark body,.dark .app-experience { background:#050505!important; color:#f5f5f5!important; }
+.dark body,.dark .app-experience { background:var(--sp-canvas); color:var(--sp-text); }
 .dark .prayer-auth { background:radial-gradient(circle at 20% 45%,#202124 0,#151617 38%,#0b0c0d 100%)!important; }
 .dark .prayer-auth::before { background:#ffcc00!important; box-shadow:none; }
 .dark .prayer-grain { opacity:.07; }
-.dark .app-main { background:radial-gradient(circle at 82% 8%,rgba(255,255,255,.045),transparent 30%),#050505; }
+.dark .app-main { background:radial-gradient(circle at 82% 8%,rgba(120,178,219,.045),transparent 30%),var(--sp-canvas); }
 .dark .app-rail { border-right:1px solid rgba(255,255,255,.08); background:linear-gradient(160deg,#004b87 0,#003a70 58%,#00254a 100%); box-shadow:20px 0 60px rgba(0,0,0,.28); }
 .dark .app-mobile-header { border-color:#292929; background:rgba(7,7,7,.92); }
 .dark .app-mobile-header button { background:#003a70; color:#fff; }
-.dark .card-hover,.dark .page-stage,.dark .profile-card,.dark .prayer-login-card,
-.dark .app-experience .bg-\[\#FDFDFB\],.dark .app-experience .bg-white { border-color:#303030!important; background:#151515!important; color:#f5f5f5; box-shadow:0 14px 42px rgba(0,0,0,.22); }
+.dark .profile-card,
+.dark .app-experience .bg-\[\#FDFDFB\],.dark .app-experience .bg-white { border-color:var(--sp-border)!important; background:var(--sp-surface)!important; color:var(--sp-text); box-shadow:var(--sp-shadow-card); }
 .dark .prayer-login-card {
   position:relative;
   border-color:rgba(255,255,255,.14)!important;
@@ -269,20 +269,20 @@ body {
   box-shadow:0 14px 30px rgba(0,0,0,.22);
 }
 .dark .dashboard-hero { border-color:#26344a!important; background:linear-gradient(135deg,#111c2d,#0d1727)!important; }
-.dark .page-stage { background:linear-gradient(135deg,#111c2d,#0d1727)!important; }
+.dark .page-stage { color:var(--sp-text); }
 .dark .text-\[\#003A70\],.dark .text-\[\#004B87\],.dark .text-\[\#BFECEF\] { color:#fff!important; }
-.dark .text-slate-500,.dark .text-gray-500,.dark .text-gray-400,.dark .text-gray-600 { color:#a8a8a8!important; }
-.dark .border-slate-200\/70,.dark .border-gray-100,.dark .border-gray-200 { border-color:#333!important; }
-.dark .app-experience input:not([type="checkbox"]):not([type="color"]),.dark .app-experience textarea,.dark .app-experience select { border-color:#353535!important; background:#111!important; color:#f5f5f5; }
-.dark .app-experience input:focus,.dark .app-experience textarea:focus,.dark .app-experience select:focus { border-color:#fff!important; background:#181818!important; }
-.dark .app-experience .bg-gray-50,.dark .app-experience .bg-gray-50\/50,.dark .app-experience .bg-gray-100,.dark .app-experience .bg-\[\#F4F7F8\],.dark .app-experience .bg-\[\#EEF3F5\] { background:#111!important; }
+.dark .text-slate-500,.dark .text-gray-500,.dark .text-gray-400,.dark .text-gray-600 { color:var(--sp-text-muted)!important; }
+.dark .border-slate-200\/70,.dark .border-gray-100,.dark .border-gray-200 { border-color:var(--sp-border)!important; }
+.dark .app-experience input:not([type="checkbox"]):not([type="color"]),.dark .app-experience textarea,.dark .app-experience select { border-color:var(--sp-input-border)!important; background:var(--sp-surface-muted)!important; color:var(--sp-text); }
+.dark .app-experience input:focus,.dark .app-experience textarea:focus,.dark .app-experience select:focus { border-color:var(--sp-focus)!important; background:var(--sp-surface)!important; }
+.dark .app-experience .bg-gray-50,.dark .app-experience .bg-gray-50\/50,.dark .app-experience .bg-gray-100,.dark .app-experience .bg-\[\#F4F7F8\],.dark .app-experience .bg-\[\#EEF3F5\] { background:var(--sp-surface-muted)!important; }
 .dark .formation-hero,.dark .content-detail-stage,.dark .daily-reading,.dark .admin-stage,.dark .dark-continue-card { background:linear-gradient(135deg,#075387,#00345f)!important; color:white!important; }
 .dark .formation-hero .text-white,.dark .content-detail-stage .text-white,.dark .daily-reading .text-white,.dark .admin-stage .text-white { color:white!important; }
-.dark .schedule-stage { background:#e5b800; }
-.dark .schedule-stage .text-\[\#003A70\] { color:#002f59!important; }
+.dark .schedule-stage { background:linear-gradient(135deg,#25445b,#172c40); }
+.dark .schedule-stage .text-\[\#003A70\] { color:var(--sp-text)!important; }
 .dark .profile-monogram { box-shadow:0 0 0 28px #18263a,0 0 0 29px #304159; }
 .dark .page-stage-art i:nth-child(3),.dark .dashboard-ribbon i:nth-child(3){background:linear-gradient(180deg,#555,#222)}
-.dark .bg-blue-50,.dark .bg-yellow-50,.dark .bg-yellow-50\/50 { background:#1c1c1c!important; }
+.dark .bg-blue-50,.dark .bg-yellow-50,.dark .bg-yellow-50\/50 { background:var(--sp-surface-soft)!important; }
 .dark .hover\:bg-\[\#004B87\]:hover { background:#004b87!important; color:#fff!important; }
 .dark .register-experience { background:#050505; }
 .dark .register-experience > section { border:1px solid #303030; background:#151515; box-shadow:0 28px 80px rgba(0,0,0,.4); }
@@ -497,4 +497,13 @@ a {
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+/* Visible keyboard focus on the recovery forms in both color schemes. */
+.recovery-form :is(input, button, a):focus-visible {
+  outline: 2px solid #004b87;
+  outline-offset: 3px;
+}
+.dark .recovery-form :is(input, button, a):focus-visible {
+  outline-color: #ffcc00;
 }

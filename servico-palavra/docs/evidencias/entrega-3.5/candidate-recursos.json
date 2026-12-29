@@ -1,0 +1,310 @@
+[
+  {
+    "route": "/app/dashboard",
+    "requests": [
+      {
+        "path": "/app/dashboard",
+        "kind": "document"
+      },
+      {
+        "path": "/_next/static/css/941cb63e868e98a4.css",
+        "kind": "stylesheet"
+      },
+      {
+        "path": "/_next/static/chunks/webpack-4b0fd6673bfb4238.js",
+        "kind": "script"
+      },
+      {
+        "path": "/_next/static/chunks/4bd1b696-e199e788e58acf79.js",
+        "kind": "script"
+      },
+      {
+        "path": "/_next/static/chunks/3794-8ccaf3ad8a419c8d.js",
+        "kind": "script"
+      },
+      {
+        "path": "/_next/static/chunks/main-app-4a818de155339ae5.js",
+        "kind": "script"
+      },
+      {
+        "path": "/_next/static/chunks/7529-ed14b5794cd8c370.js",
+        "kind": "script"
+      },
+      {
+        "path": "/_next/static/chunks/6267-4816320474eb8c84.js",
+        "kind": "script"
+      },
+      {
+        "path": "/_next/static/chunks/app/layout-66a103b3ca0db7fc.js",
+        "kind": "script"
+      },
+      {
+        "path": "/_next/static/chunks/8500-107859ed31978aa3.js",
+        "kind": "script"
+      },
+      {
+        "path": "/_next/static/chunks/app/error-2ce823fcbf372b2b.js",
+        "kind": "script"
+      },
+      {
+        "path": "/_next/static/chunks/337-ff97de79cf38b45e.js",
+        "kind": "script"
+      },
+      {
+        "path": "/_next/static/chunks/app/app/layout-ca5758ed34efdb5f.js",
+        "kind": "script"
+      },
+      {
+        "path": "/_next/static/chunks/4711-8dd9fd1effe2c179.js",
+        "kind": "script"
+      },
+      {
+        "path": "/_next/static/chunks/1419-56799b6dff76407c.js",
+        "kind": "script"
+      },
+      {
+        "path": "/_next/static/chunks/app/app/dashboard/page-93dba0500e02e081.js",
+        "kind": "script"
+      },
+      {
+        "path": "/api/backend/auth/me",
+        "kind": "api"
+      },
+      {
+        "path": "/api/backend/dashboard/me",
+        "kind": "api"
+      },
+      {
+        "path": "/sentinelas-da-manha.png",
+        "kind": "image"
+      }
+    ]
+  },
+  {
+    "route": "/app/formacoes",
+    "requests": [
+      {
+        "path": "/app/formacoes",
+        "kind": "document"
+      },
+      {
+        "path": "/_next/static/css/941cb63e868e98a4.css",
+        "kind": "stylesheet"
+      },
+      {
+        "path": "/_next/static/chunks/webpack-4b0fd6673bfb4238.js",
+        "kind": "script"
+      },
+      {
+        "path": "/_next/static/chunks/4bd1b696-e199e788e58acf79.js",
+        "kind": "script"
+      },
+      {
+        "path": "/_next/static/chunks/3794-8ccaf3ad8a419c8d.js",
+        "kind": "script"
+      },
+      {
+        "path": "/_next/static/chunks/main-app-4a818de155339ae5.js",
+        "kind": "script"
+      },
+      {
+        "path": "/_next/static/chunks/7529-ed14b5794cd8c370.js",
+        "kind": "script"
+      },
+      {
+        "path": "/_next/static/chunks/6267-4816320474eb8c84.js",
+        "kind": "script"
+      },
+      {
+        "path": "/_next/static/chunks/app/layout-66a103b3ca0db7fc.js",
+        "kind": "script"
+      },
+      {
+        "path": "/_next/static/chunks/8500-107859ed31978aa3.js",
+        "kind": "script"
+      },
+      {
+        "path": "/_next/static/chunks/app/error-2ce823fcbf372b2b.js",
+        "kind": "script"
+      },
+      {
+        "path": "/_next/static/chunks/337-ff97de79cf38b45e.js",
+        "kind": "script"
+      },
+      {
+        "path": "/_next/static/chunks/app/app/layout-ca5758ed34efdb5f.js",
+        "kind": "script"
+      },
+      {
+        "path": "/_next/static/chunks/app/app/formacoes/page-daf208abcc21a582.js",
+        "kind": "script"
+      },
+      {
+        "path": "/api/backend/auth/me",
+        "kind": "api"
+      },
+      {
+        "path": "/api/backend/conteudos",
+        "kind": "api"
+      },
+      {
+        "path": "/api/backend/categorias",
+        "kind": "api"
+      },
+      {
+        "path": "/sentinelas-da-manha.png",
+        "kind": "image"
+      }
+    ]
+  },
+  {
+    "route": "/app/plano-biblico",
+    "requests": [
+      {
+        "path": "/app/plano-biblico",
+        "kind": "document"
+      },
+      {
+        "path": "/_next/static/css/941cb63e868e98a4.css",
+        "kind": "stylesheet"
+      },
+      {
+        "path": "/_next/static/chunks/webpack-4b0fd6673bfb4238.js",
+        "kind": "script"
+      },
+      {
+        "path": "/_next/static/chunks/4bd1b696-e199e788e58acf79.js",
+        "kind": "script"
+      },
+      {
+        "path": "/_next/static/chunks/3794-8ccaf3ad8a419c8d.js",
+        "kind": "script"
+      },
+      {
+        "path": "/_next/static/chunks/main-app-4a818de155339ae5.js",
+        "kind": "script"
+      },
+      {
+        "path": "/_next/static/chunks/7529-ed14b5794cd8c370.js",
+        "kind": "script"
+      },
+      {
+        "path": "/_next/static/chunks/6267-4816320474eb8c84.js",
+        "kind": "script"
+      },
+      {
+        "path": "/_next/static/chunks/app/layout-66a103b3ca0db7fc.js",
+        "kind": "script"
+      },
+      {
+        "path": "/_next/static/chunks/8500-107859ed31978aa3.js",
+        "kind": "script"
+      },
+      {
+        "path": "/_next/static/chunks/app/error-2ce823fcbf372b2b.js",
+        "kind": "script"
+      },
+      {
+        "path": "/_next/static/chunks/337-ff97de79cf38b45e.js",
+        "kind": "script"
+      },
+      {
+        "path": "/_next/static/chunks/app/app/layout-ca5758ed34efdb5f.js",
+        "kind": "script"
+      },
+      {
+        "path": "/_next/static/chunks/4711-8dd9fd1effe2c179.js",
+        "kind": "script"
+      },
+      {
+        "path": "/_next/static/chunks/app/app/plano-biblico/page-6e6292f703743009.js",
+        "kind": "script"
+      },
+      {
+        "path": "/api/backend/auth/me",
+        "kind": "api"
+      },
+      {
+        "path": "/api/backend/planos-biblicos/ativo",
+        "kind": "api"
+      },
+      {
+        "path": "/api/backend/planos-biblicos/0ec66f7e-e7e5-342b-fb02-e879893859a2/dias",
+        "kind": "api"
+      }
+    ]
+  },
+  {
+    "route": "/admin/conteudos",
+    "requests": [
+      {
+        "path": "/admin/conteudos",
+        "kind": "document"
+      },
+      {
+        "path": "/_next/static/css/941cb63e868e98a4.css",
+        "kind": "stylesheet"
+      },
+      {
+        "path": "/_next/static/chunks/webpack-4b0fd6673bfb4238.js",
+        "kind": "script"
+      },
+      {
+        "path": "/_next/static/chunks/4bd1b696-e199e788e58acf79.js",
+        "kind": "script"
+      },
+      {
+        "path": "/_next/static/chunks/3794-8ccaf3ad8a419c8d.js",
+        "kind": "script"
+      },
+      {
+        "path": "/_next/static/chunks/main-app-4a818de155339ae5.js",
+        "kind": "script"
+      },
+      {
+        "path": "/_next/static/chunks/7529-ed14b5794cd8c370.js",
+        "kind": "script"
+      },
+      {
+        "path": "/_next/static/chunks/6267-4816320474eb8c84.js",
+        "kind": "script"
+      },
+      {
+        "path": "/_next/static/chunks/app/layout-66a103b3ca0db7fc.js",
+        "kind": "script"
+      },
+      {
+        "path": "/_next/static/chunks/8500-107859ed31978aa3.js",
+        "kind": "script"
+      },
+      {
+        "path": "/_next/static/chunks/app/error-2ce823fcbf372b2b.js",
+        "kind": "script"
+      },
+      {
+        "path": "/_next/static/chunks/337-ff97de79cf38b45e.js",
+        "kind": "script"
+      },
+      {
+        "path": "/_next/static/chunks/app/admin/layout-3f85bf395a7426ab.js",
+        "kind": "script"
+      },
+      {
+        "path": "/_next/static/chunks/app/admin/conteudos/page-eb59b70809e0a417.js",
+        "kind": "script"
+      },
+      {
+        "path": "/api/backend/auth/me",
+        "kind": "api"
+      },
+      {
+        "path": "/api/backend/admin/categorias",
+        "kind": "api"
+      },
+      {
+        "path": "/api/backend/admin/conteudos",
+        "kind": "api"
+      }
+    ]
+  }
+]

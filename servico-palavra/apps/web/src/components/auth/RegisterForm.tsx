@@ -3,33 +3,40 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
+import { Button } from "@/components/ui/Button";
+import { Input } from "@/components/ui/Input";
+import { StatusNotice } from "@/components/ui/StatusNotice";
 import { useAuth } from "@/hooks/useAuth";
 import { getAuthTransportErrorMessage, useAuthSubmission } from "@/hooks/useAuthSubmission";
+import { ApiError, SessionChangedError, SessionTransitionTimeoutError } from "@/lib/api";
 import { isStrongEnoughPassword, PASSWORD_REQUIREMENTS } from "@/lib/passwordPolicy";
 
 function getRegisterErrorMessage(err: unknown) {
-  const fallback = "Não foi possível criar sua conta. Verifique os dados e tente novamente.";
-
-  if (!(err instanceof Error)) {
-    return fallback;
+  if (err instanceof Error && err.message === "Aguarde a operação de sessão em andamento e tente novamente.") {
+    return err.message;
   }
-
-  if (err.message === "Nao foi possivel concluir o cadastro.") {
-    return `Não foi possível concluir o cadastro. Verifique se o e-mail já não está cadastrado. ${PASSWORD_REQUIREMENTS}`;
+  if (err instanceof SessionChangedError || err instanceof SessionTransitionTimeoutError) {
+    return err.message;
   }
-
-  return err.message;
+  if (err instanceof ApiError && err.status === 429) {
+    return "Muitas tentativas. Aguarde um momento antes de tentar novamente.";
+  }
+  // A resposta não revela se o endereço já está cadastrado.
+  return "Não foi possível criar sua conta. Confira os dados informados e tente novamente.";
 }
 
 export function RegisterForm() {
   const router = useRouter();
   const { signUp } = useAuth();
   const [error, setError] = useState<string | null>(null);
+  const [fieldError, setFieldError] = useState<"senha" | "confirmarSenha" | null>(null);
   const { loading, progress, start, finish } = useAuthSubmission();
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (loading) return;
+    setError(null);
+    setFieldError(null);
 
     const formElement = event.currentTarget;
     const form = new FormData(formElement);
@@ -44,17 +51,20 @@ export function RegisterForm() {
     }
 
     if (senha !== confirmarSenha) {
-      setError("As senhas não conferem.");
+      setFieldError("confirmarSenha");
+      (formElement.elements.namedItem("confirmarSenha") as HTMLInputElement).focus();
       return;
     }
 
     if (!isStrongEnoughPassword(senha)) {
-      setError(PASSWORD_REQUIREMENTS);
+      setFieldError("senha");
+      (formElement.elements.namedItem("senha") as HTMLInputElement).focus();
       return;
     }
 
     const intent = start();
     if (!intent) return;
+    setFieldError(null);
     setError(null);
     try {
       await signUp({
@@ -74,69 +84,35 @@ export function RegisterForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col justify-center p-8 md:p-12 lg:p-16">
-      <p className="text-xs font-bold uppercase tracking-[0.28em] text-[#D3A900]">Nova conta</p>
-
-      <h2 className="mt-3 text-4xl font-black tracking-tight text-[#003A70]">Criar cadastro</h2>
-
-      <p className="mt-2 text-gray-500">Informe seus dados para salvar seu progresso.</p>
-
-      <div className="mt-8 space-y-4">
-        <input
-          className="auth-line-input"
-          placeholder="Seu nome"
-          name="nome"
-          autoComplete="name"
-          required
-        />
-        <input
-          className="auth-line-input"
-          placeholder="Seu email"
-          type="email"
-          name="email"
-          autoComplete="email"
-          required
-        />
-        <input
-          className="auth-line-input"
-          placeholder="Crie uma senha"
-          type="password"
-          name="senha"
-          autoComplete="new-password"
-          minLength={6}
-          required
-        />
-        <input
-          className="auth-line-input"
-          placeholder="Confirme sua senha"
-          type="password"
-          name="confirmarSenha"
-          autoComplete="new-password"
-          minLength={6}
-          required
-        />
+    <form method="post" onSubmit={handleSubmit} className="auth-form">
+      <div className="auth-intro">
+        <p className="auth-eyebrow">Nova conta</p>
+        <h2>Criar cadastro</h2>
+        <p>Informe seus dados para salvar seu progresso.</p>
       </div>
 
-      <p className="mt-4 text-sm text-gray-500">{PASSWORD_REQUIREMENTS}</p>
+      <div className="auth-fields">
+        <Input label="Seu nome" placeholder="Nome completo" name="nome" autoComplete="name" required />
+        <Input label="Seu e-mail" placeholder="Seu e-mail" type="email" name="email" autoComplete="email" required />
+        <Input label="Crie uma senha" placeholder="Digite sua senha" type="password" name="senha" autoComplete="new-password" minLength={6} required
+          announceError
+          error={fieldError === "senha" ? "A senha não atende aos requisitos informados." : undefined}
+          onChange={() => { if (fieldError) { setFieldError(null); setError(null); } }} />
+        <Input label="Confirme sua senha" placeholder="Repita sua senha" type="password" name="confirmarSenha" autoComplete="new-password" minLength={6} required
+          announceError
+          error={fieldError === "confirmarSenha" ? "As senhas não conferem." : undefined}
+          onChange={() => { if (fieldError) { setFieldError(null); setError(null); } }} />
+      </div>
 
-      {error && <p role="alert" className="mt-5 animate-fade-in rounded-xl border border-red-100 bg-red-50 p-4 text-sm font-medium text-red-600">{error}</p>}
-
-      <button
-        disabled={loading}
-        aria-busy={loading}
-        className="mt-8 w-full rounded-full bg-[#004B87] px-5 py-4 font-bold text-white transition-all hover:-translate-y-1 hover:bg-[#003366] hover:shadow-xl disabled:transform-none disabled:opacity-60"
-      >
-        {loading ? "Criando conta..." : "Criar conta"}
-      </button>
-      <p role="status" aria-atomic="true" className={progress ? "mt-3 text-center text-sm text-slate-600 dark:text-slate-300" : "sr-only"}>
+      <p className="auth-password-help">{PASSWORD_REQUIREMENTS}</p>
+      {error && <StatusNotice variant="error">{error}</StatusNotice>}
+      <Button type="submit" className="auth-submit" loading={loading} loadingLabel="Criando conta...">Criar conta</Button>
+      <p role="status" aria-atomic="true" className={progress ? "auth-password-help" : "sr-only"}>
         {progress ?? (loading ? "Criando conta..." : "")}
       </p>
 
-      <p className="mt-8 text-center text-sm text-gray-500">
-        Já tem conta?{" "}
-        <Link href="/login" className="font-bold text-[#004B87] transition-colors hover:text-[#FFCC00]">
-          Entrar
-        </Link>
+      <p className="auth-form-footer">
+        Já tem conta? <Link href="/login">Entrar</Link>
       </p>
     </form>
   );

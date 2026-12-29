@@ -1,10 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ContentPlayer } from "@/components/conteudos/ContentPlayer";
 import { MaterialSupportList } from "@/components/conteudos/MaterialSupportList";
 import { Badge } from "@/components/ui/Badge";
-import { Button } from "@/components/ui/Button";
+import { Button, LinkButton } from "@/components/ui/Button";
+import { Icon } from "@/components/ui/Icon";
+import { StatusNotice } from "@/components/ui/StatusNotice";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { Loading } from "@/components/ui/Loading";
 import {
@@ -21,72 +23,58 @@ type FormacaoDetailState =
   | { status: "ready"; conteudo: Conteudo; message?: never }
   | { status: "error"; conteudo: null; message: string };
 
-export function FormacaoDetailContent({ slug }: { slug: string }) {
+export function FormacaoDetailContent({ slug, returnHref }: { slug: string; returnHref: string }) {
   const [state, setState] = useState<FormacaoDetailState>({ status: "loading", conteudo: null });
-  const [actionMessage, setActionMessage] = useState("");
+  const [notice, setNotice] = useState<{ message: string; variant: "success" | "error"; action?: "favorito" | "conclusao" } | null>(null);
+  const [pending, setPending] = useState(false);
+  const pendingRef = useRef(false);
 
   useEffect(() => {
-    async function loadConteudo() {
+    let current = true;
+    async function load() {
       try {
         const conteudo = await getConteudoBySlug(slug);
-        setState({ status: "ready", conteudo });
+        if (current) setState({ status: "ready", conteudo });
       } catch {
-        setState({ status: "error", conteudo: null, message: "Não foi possível carregar esta formação." });
+        if (current) setState({ status: "error", conteudo: null, message: "Não foi possível carregar esta formação." });
       }
     }
-
-    void loadConteudo();
+    void load();
+    return () => { current = false; };
   }, [slug]);
 
-  async function toggleFavorito() {
-    if (state.status !== "ready") {
-      return;
-    }
-
+  async function toggleAction(action: "favorito" | "conclusao", undo = false) {
+    if (state.status !== "ready" || pendingRef.current) return;
     const previous = state.conteudo;
-    const nextFavorito = !previous.favorito;
-
-    setActionMessage("");
-    setState({ status: "ready", conteudo: { ...previous, favorito: nextFavorito } });
-
+    const isFavorite = action === "favorito";
+    const next = isFavorite ? !previous.favorito : !previous.concluido;
+    pendingRef.current = true;
+    setPending(true);
+    setNotice(null);
+    setState({ status: "ready", conteudo: { ...previous, [isFavorite ? "favorito" : "concluido"]: next } });
     try {
-      if (nextFavorito) {
-        await favoritarConteudo(previous.id);
+      if (isFavorite) {
+        if (next) await favoritarConteudo(previous.id);
+        else await desfavoritarConteudo(previous.id);
       } else {
-        await desfavoritarConteudo(previous.id);
+        if (next) await concluirConteudo(previous.id);
+        else await desmarcarConclusaoConteudo(previous.id);
       }
+      const message = isFavorite ? (next ? "Adicionado aos favoritos." : "Removido dos favoritos.")
+        : (next ? "Formação concluída." : "Conclusão desfeita.");
+      setNotice({ message, variant: "success", action: undo ? undefined : action });
     } catch {
       setState({ status: "ready", conteudo: previous });
-      setActionMessage("Não foi possível atualizar o favorito agora.");
-    }
-  }
-
-  async function toggleConclusao() {
-    if (state.status !== "ready") {
-      return;
-    }
-
-    const previous = state.conteudo;
-    const nextConcluido = !previous.concluido;
-
-    setActionMessage("");
-    setState({ status: "ready", conteudo: { ...previous, concluido: nextConcluido } });
-
-    try {
-      if (nextConcluido) {
-        await concluirConteudo(previous.id);
-      } else {
-        await desmarcarConclusaoConteudo(previous.id);
-      }
-    } catch {
-      setState({ status: "ready", conteudo: previous });
-      setActionMessage("Não foi possível atualizar a conclusão agora.");
+      setNotice({ message: isFavorite ? "Não foi possível atualizar o favorito agora." : "Não foi possível atualizar a conclusão agora.", variant: "error" });
+    } finally {
+      pendingRef.current = false;
+      setPending(false);
     }
   }
 
   if (state.status === "loading") {
     return (
-      <div className="mx-auto max-w-5xl animate-fade-in">
+      <div className="mx-auto max-w-5xl">
         <Loading label="Carregando formação..." />
       </div>
     );
@@ -94,7 +82,7 @@ export function FormacaoDetailContent({ slug }: { slug: string }) {
 
   if (state.status === "error") {
     return (
-      <div className="mx-auto max-w-5xl animate-fade-in">
+      <div className="mx-auto max-w-5xl">
         <EmptyState title="Formação indisponível" description={state.message} />
       </div>
     );
@@ -103,7 +91,8 @@ export function FormacaoDetailContent({ slug }: { slug: string }) {
   const conteudo = state.conteudo;
 
   return (
-    <div className="mx-auto grid max-w-5xl gap-6 animate-fade-in">
+    <div className="mx-auto grid max-w-5xl gap-6">
+      <LinkButton href={returnHref} variant="ghost" className="justify-self-start">{returnHref === "/app/favoritos" ? "Voltar aos favoritos" : "Voltar às formações"}</LinkButton>
       <div className="content-detail-stage relative overflow-hidden rounded-[2rem] bg-[#003A70] p-8 text-white shadow-xl md:p-12">
         <div className="content-detail-light" aria-hidden="true" />
         <div className="relative z-10">
@@ -120,16 +109,18 @@ export function FormacaoDetailContent({ slug }: { slug: string }) {
 
       <ContentPlayer conteudo={conteudo} />
 
-      <div className="flex flex-wrap gap-3">
-        <Button type="button" variant={conteudo.favorito ? "gold" : "secondary"} onClick={toggleFavorito}>
-          {conteudo.favorito ? "Remover favorito" : "Favoritar"}
+      <div className="sp-detail-actions">
+        <Button type="button" variant={conteudo.favorito ? "gold" : "secondary"} aria-pressed={Boolean(conteudo.favorito)} disabled={pending} onClick={() => void toggleAction("favorito")}>
+          <Icon name="heart" filled={Boolean(conteudo.favorito)} /> {conteudo.favorito ? "Remover favorito" : "Favoritar"}
         </Button>
-        <Button type="button" onClick={toggleConclusao}>
-          {conteudo.concluido ? "Desmarcar conclusão" : "Marcar como concluído"}
+        <Button type="button" aria-pressed={Boolean(conteudo.concluido)} disabled={pending} onClick={() => void toggleAction("conclusao")}>
+          <Icon name="check" /> {conteudo.concluido ? "Desmarcar conclusão" : "Marcar como concluído"}
         </Button>
       </div>
-
-      {actionMessage && <p className="rounded-xl bg-yellow-50 px-4 py-3 text-sm font-semibold text-gray-600">{actionMessage}</p>}
+      {notice && <StatusNotice variant={notice.variant}>
+        <span>{notice.message}</span>
+        {notice.action && <button className="sp-undo" type="button" disabled={pending} onClick={() => void toggleAction(notice.action!, true)}>Desfazer</button>}
+      </StatusNotice>}
 
       <MaterialSupportList materiais={conteudo.materiais} />
     </div>

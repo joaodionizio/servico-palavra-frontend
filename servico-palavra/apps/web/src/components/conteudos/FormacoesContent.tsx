@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { formationListHref, initialFormationQuery, readFormationQuery, type FormationQuery } from "@/lib/formationNavigation";
 import { ContentCard } from "@/components/conteudos/ContentCard";
 import { ContentFilters } from "@/components/conteudos/ContentFilters";
 import { Button } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/EmptyState";
-import { Loading } from "@/components/ui/Loading";
 import { listCategoriasConteudo } from "@/services/categoryService";
 import { listConteudos } from "@/services/contentService";
 import type { CategoriaConteudo, Conteudo, ConteudoPage, TipoConteudo } from "@/types/conteudo";
@@ -20,14 +20,21 @@ type CategoriasState =
   | { status: "ready"; categorias: CategoriaConteudo[]; message?: never }
   | { status: "error"; categorias: CategoriaConteudo[]; message: string };
 
-type FormacoesQuery = {
-  busca: string;
-  categoriaSlug: string;
-  tipo: TipoConteudo | "";
-  pagina: number;
-};
+function FormationGridSkeleton() {
+  return (
+    <div role="status" aria-label="Carregando formações" className="formation-grid grid gap-4 sm:grid-cols-2 sm:gap-6 xl:grid-cols-3">
+      {[0, 1, 2].map(item => (
+        <div key={item} className="sp-content-skeleton" aria-hidden="true">
+          <div className="sp-skeleton sp-content-skeleton-cover" />
+          <div className="sp-skeleton sp-skeleton-line" />
+          <div className="sp-skeleton sp-skeleton-bar" />
+        </div>
+      ))}
+    </div>
+  );
+}
 
-function fetchFormacoesPage({ busca, categoriaSlug, tipo, pagina }: FormacoesQuery) {
+function fetchFormacoesPage({ busca, categoriaSlug, tipo, pagina }: FormationQuery) {
   return listConteudos({
     busca,
     categoriaSlug: categoriaSlug === "todas" ? "" : categoriaSlug,
@@ -45,43 +52,68 @@ export function FormacoesContent() {
   const [state, setState] = useState<FormacoesState>({ status: "loading", page: null });
   const [categoriasState, setCategoriasState] = useState<CategoriasState>({ status: "loading", categorias: [] });
 
-  async function loadFormacoes(nextPage = 1) {
-    setState((current) => (nextPage === 1 ? { status: "loading", page: null } : current));
+  const applied = useRef<FormationQuery>(initialFormationQuery);
+  const requestVersion = useRef(0);
+  const loadingMore = useRef(false);
+  const [morePending, setMorePending] = useState(false);
+  const [moreError, setMoreError] = useState(false);
+  const [returnHref, setReturnHref] = useState("/app/formacoes");
 
+  async function loadFormacoes(query: FormationQuery, append = false, updateUrl = true) {
+    if (append && loadingMore.current) return;
+    const version = ++requestVersion.current;
+    if (append) {
+      loadingMore.current = true;
+      setMorePending(true);
+    } else {
+      loadingMore.current = false;
+      setMorePending(false);
+      setState({ status: "loading", page: null });
+    }
+    setMoreError(false);
     try {
-      const page = await fetchFormacoesPage({ busca, categoriaSlug, tipo, pagina: nextPage });
-
-      setState((current) => {
-        if (nextPage > 1 && current.status === "ready") {
-          return {
-            status: "ready",
-            page: {
-              ...page,
-              itens: [...current.page.itens, ...page.itens]
-            }
-          };
+      let page = await fetchFormacoesPage(!updateUrl && query.pagina > 1 ? { ...query, pagina: 1 } : query);
+      if (!updateUrl && query.pagina > 1) {
+        const last = Math.min(query.pagina, page.totalPaginas);
+        for (let index = 2; index <= last && version === requestVersion.current; index++) {
+          const next = await fetchFormacoesPage({ ...query, pagina: index });
+          page = { ...next, itens: [...page.itens, ...next.itens] };
         }
-
-        return { status: "ready", page };
-      });
-      setPagina(nextPage);
+        query = { ...query, pagina: Math.max(1, last) };
+      }
+      if (version !== requestVersion.current) return;
+      applied.current = query;
+      setPagina(query.pagina);
+      const href = formationListHref(query);
+      setReturnHref(href);
+      if (updateUrl) window.history.replaceState(null, "", href);
+      setState(current => append && current.status === "ready"
+        ? { status: "ready", page: { ...page, itens: [...current.page.itens, ...page.itens.filter(item => !current.page.itens.some(existing => existing.id === item.id))] } }
+        : { status: "ready", page });
     } catch {
-      setState({ status: "error", page: null, message: "Não foi possível carregar as formações agora." });
+      if (version !== requestVersion.current) return;
+      if (append) setMoreError(true);
+      else setState({ status: "error", page: null, message: "Não foi possível carregar as formações agora." });
+    } finally {
+      if (version === requestVersion.current) {
+        loadingMore.current = false;
+        setMorePending(false);
+      }
     }
   }
 
   useEffect(() => {
-    async function loadInitialFormacoes() {
-      try {
-        const page = await fetchFormacoesPage({ busca: "", categoriaSlug: "todas", tipo: "", pagina: 1 });
-        setState({ status: "ready", page });
-        setPagina(1);
-      } catch {
-        setState({ status: "error", page: null, message: "Não foi possível carregar as formações agora." });
-      }
-    }
-
-    void loadInitialFormacoes();
+    let active = true;
+    const version = requestVersion;
+    void Promise.resolve().then(() => {
+      if (!active) return;
+      const query = readFormationQuery(window.location.search);
+      setBusca(query.busca);
+      setCategoriaSlug(query.categoriaSlug);
+      setTipo(query.tipo);
+      void loadFormacoes(query, false, false);
+    });
+    return () => { active = false; version.current++; };
   }, []);
 
   useEffect(() => {
@@ -105,7 +137,7 @@ export function FormacoesContent() {
   const hasMore = state.status === "ready" && state.page.pagina < state.page.totalPaginas;
 
   return (
-    <div className="mx-auto max-w-6xl space-y-5 animate-fade-in sm:space-y-6">
+    <div className="mx-auto max-w-6xl space-y-5 sm:space-y-6">
       <section className="formation-hero relative overflow-hidden rounded-[var(--sp-radius-hero)] bg-[#003A70] p-6 text-white shadow-xl shadow-blue-950/10 sm:p-8 md:p-12 dark:bg-[#061D33]">
         <div className="formation-sculpture" aria-hidden="true"><i /><i /><i /></div>
         <div className="relative z-10 max-w-2xl">
@@ -126,13 +158,16 @@ export function FormacoesContent() {
         onBuscaChange={setBusca}
         onCategoriaChange={setCategoriaSlug}
         onTipoChange={setTipo}
-        onSubmit={() => loadFormacoes(1)}
+        onSubmit={() => void loadFormacoes({ busca, categoriaSlug, tipo, pagina: 1 })}
       />
 
       {categoriasState.status === "error" && <p role="status" className="text-sm font-semibold text-yellow-700 dark:text-yellow-300">{categoriasState.message}</p>}
 
-      {state.status === "loading" && <Loading label="Carregando formações..." />}
-      {state.status === "error" && <EmptyState title="Não foi possível carregar" description={`${state.message} Tente novamente ou ajuste os filtros.`} />}
+      {state.status === "loading" && <FormationGridSkeleton />}
+      {state.status === "error" && <>
+        <EmptyState title="Não foi possível carregar" description={`${state.message} Tente novamente ou ajuste os filtros.`} />
+        <Button onClick={() => void loadFormacoes({ busca, categoriaSlug, tipo, pagina: 1 })}>Tentar novamente</Button>
+      </>}
       {state.status === "ready" && conteudos.length === 0 && (
         <EmptyState title="Nenhuma formação encontrada" description="Remova filtros, tente outra busca ou aguarde novas formações publicadas." />
       )}
@@ -140,15 +175,16 @@ export function FormacoesContent() {
       {conteudos.length > 0 && (
         <div className="formation-grid grid gap-4 sm:grid-cols-2 sm:gap-6 xl:grid-cols-3">
           {conteudos.map((conteudo) => (
-            <ContentCard key={conteudo.id} conteudo={conteudo} />
+            <ContentCard key={conteudo.id} conteudo={conteudo} returnHref={returnHref} />
           ))}
         </div>
       )}
 
+      {moreError && <p role="alert">Não foi possível carregar mais formações. Tente novamente.</p>}
       {hasMore && (
         <div className="flex justify-center">
-          <Button type="button" onClick={() => loadFormacoes(pagina + 1)} className="w-full sm:w-auto">
-            Carregar mais
+          <Button type="button" disabled={morePending} onClick={() => void loadFormacoes({ ...applied.current, pagina: pagina + 1 }, true)} className="w-full sm:w-auto">
+            {morePending ? "Carregando..." : "Carregar mais"}
           </Button>
         </div>
       )}

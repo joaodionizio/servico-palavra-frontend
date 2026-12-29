@@ -1,5 +1,5 @@
 project: servico-palavra-frontend
-updated: 2026-10-30
+updated: 2026-12-25
 workflow: bmad-lite
 
 stories:
@@ -46,3 +46,23 @@ stories:
     blocked_by:
       - production-environment-validation
       - vercel-build-rate-limit
+
+  entrega-3.2-continuidade-sessao:
+    priority: P0
+    status: review
+    title: "Reconciliação local, continuidade de sessão e observabilidade"
+
+  entrega-3.3-observabilidade-resiliencia:
+    priority: P1
+    status: review
+    title: "Observabilidade geral e resiliência controlada"
+
+  entrega-4.2-design-system:
+    priority: P1
+    status: done
+    title: "Fundação visual e componentes compartilhados V12"
+
+  entrega-4.3-autenticacao:
+    priority: P1
+    status: review
+    title: "Autenticação com fotografia institucional V12"

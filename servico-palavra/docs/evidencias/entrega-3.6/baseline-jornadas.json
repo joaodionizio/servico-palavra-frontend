@@ -1,0 +1,1910 @@
+[
+  {
+    "profile": "desktop-local",
+    "repeat": 1,
+    "journey": "dashboard",
+    "ready_ms": 121.47966700000006,
+    "lcp_ms": 128,
+    "cls": 0,
+    "transfer_bytes": 323900,
+    "encoded_bytes": 318200,
+    "decoded_bytes": 768750,
+    "api": [
+      {
+        "path": "/api/backend/auth/me",
+        "status": 200,
+        "body_bytes": 187,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/dashboard/me",
+        "status": 200,
+        "body_bytes": 3655,
+        "encoding": "identity"
+      }
+    ],
+    "script_ms": 24.032999999999998
+  },
+  {
+    "profile": "desktop-local",
+    "repeat": 1,
+    "journey": "plano",
+    "ready_ms": 44.701082999999926,
+    "lcp_ms": 48,
+    "cls": 0,
+    "transfer_bytes": 76653,
+    "encoded_bytes": 250046,
+    "decoded_bytes": 696685,
+    "api": [
+      {
+        "path": "/api/backend/auth/me",
+        "status": 200,
+        "body_bytes": 187,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/planos-biblicos/ativo",
+        "status": 200,
+        "body_bytes": 369,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/planos-biblicos/5919287a-aea2-4c0d-9c33-4beee98ba765/dias",
+        "status": 200,
+        "body_bytes": 66332,
+        "encoding": "identity"
+      }
+    ],
+    "script_ms": 4.9399999999999995
+  },
+  {
+    "profile": "desktop-local",
+    "repeat": 1,
+    "journey": "cronograma",
+    "ready_ms": 45.89387500000021,
+    "lcp_ms": 52,
+    "cls": 0,
+    "transfer_bytes": 79912,
+    "encoded_bytes": 248108,
+    "decoded_bytes": 690149,
+    "api": [
+      {
+        "path": "/api/backend/auth/me",
+        "status": 200,
+        "body_bytes": 187,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/planos-biblicos/ativo",
+        "status": 200,
+        "body_bytes": 369,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/planos-biblicos/5919287a-aea2-4c0d-9c33-4beee98ba765/dias",
+        "status": 200,
+        "body_bytes": 66332,
+        "encoding": "identity"
+      }
+    ],
+    "script_ms": 13.419
+  },
+  {
+    "profile": "desktop-local",
+    "repeat": 1,
+    "journey": "historico",
+    "ready_ms": 42.49391700000024,
+    "lcp_ms": 44,
+    "cls": 0,
+    "transfer_bytes": 11962,
+    "encoded_bytes": 186835,
+    "decoded_bytes": 627188,
+    "api": [
+      {
+        "path": "/api/backend/auth/me",
+        "status": 200,
+        "body_bytes": 187,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/planos-biblicos/me/historico",
+        "status": 200,
+        "body_bytes": 636,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/planos-biblicos/f9ae6774-ac6b-f44b-9a0d-0edfb6da6df8/dias",
+        "status": 200,
+        "body_bytes": 5436,
+        "encoding": "identity"
+      }
+    ],
+    "script_ms": 6.129
+  },
+  {
+    "profile": "desktop-local",
+    "repeat": 1,
+    "journey": "formacoes",
+    "ready_ms": 43.15970800000014,
+    "lcp_ms": 48,
+    "cls": 0.0003487594039351852,
+    "transfer_bytes": 16116,
+    "encoded_bytes": 184312,
+    "decoded_bytes": 622414,
+    "api": [
+      {
+        "path": "/api/backend/auth/me",
+        "status": 200,
+        "body_bytes": 187,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/conteudos",
+        "status": 200,
+        "body_bytes": 4765,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/categorias",
+        "status": 200,
+        "body_bytes": 586,
+        "encoding": "identity"
+      }
+    ],
+    "script_ms": 6.819000000000001
+  },
+  {
+    "profile": "desktop-local",
+    "repeat": 1,
+    "journey": "detalhe",
+    "ready_ms": 96.30254100000002,
+    "lcp_ms": 68,
+    "cls": 0,
+    "transfer_bytes": 12102,
+    "encoded_bytes": 180598,
+    "decoded_bytes": 618009,
+    "api": [
+      {
+        "path": "/api/backend/auth/me",
+        "status": 200,
+        "body_bytes": 187,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/conteudos/sp344-item-000001",
+        "status": 200,
+        "body_bytes": 1904,
+        "encoding": "identity"
+      }
+    ],
+    "script_ms": 5.313
+  },
+  {
+    "profile": "desktop-local",
+    "repeat": 1,
+    "journey": "favoritos",
+    "ready_ms": 20.844250000000102,
+    "lcp_ms": 48,
+    "cls": 0,
+    "transfer_bytes": 18335,
+    "encoded_bytes": 186831,
+    "decoded_bytes": 621764,
+    "api": [
+      {
+        "path": "/api/backend/auth/me",
+        "status": 200,
+        "body_bytes": 187,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/favoritos",
+        "status": 200,
+        "body_bytes": 9044,
+        "encoding": "identity"
+      }
+    ],
+    "script_ms": 4.794
+  },
+  {
+    "profile": "desktop-local",
+    "repeat": 1,
+    "journey": "dashboard-formacoes",
+    "ready_ms": 27.12566700000025
+  },
+  {
+    "profile": "desktop-local",
+    "repeat": 2,
+    "journey": "dashboard",
+    "ready_ms": 107.22520899999927,
+    "lcp_ms": 128,
+    "cls": 0,
+    "transfer_bytes": 323900,
+    "encoded_bytes": 318200,
+    "decoded_bytes": 768750,
+    "api": [
+      {
+        "path": "/api/backend/auth/me",
+        "status": 200,
+        "body_bytes": 187,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/dashboard/me",
+        "status": 200,
+        "body_bytes": 3655,
+        "encoding": "identity"
+      }
+    ],
+    "script_ms": 23.786
+  },
+  {
+    "profile": "desktop-local",
+    "repeat": 2,
+    "journey": "plano",
+    "ready_ms": 44.54333399999996,
+    "lcp_ms": 48,
+    "cls": 0,
+    "transfer_bytes": 76653,
+    "encoded_bytes": 250046,
+    "decoded_bytes": 696685,
+    "api": [
+      {
+        "path": "/api/backend/auth/me",
+        "status": 200,
+        "body_bytes": 187,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/planos-biblicos/ativo",
+        "status": 200,
+        "body_bytes": 369,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/planos-biblicos/9e706851-cba4-9dde-1255-d4fbb6499380/dias",
+        "status": 200,
+        "body_bytes": 66332,
+        "encoding": "identity"
+      }
+    ],
+    "script_ms": 4.937
+  },
+  {
+    "profile": "desktop-local",
+    "repeat": 2,
+    "journey": "cronograma",
+    "ready_ms": 44.0629170000002,
+    "lcp_ms": 48,
+    "cls": 0,
+    "transfer_bytes": 79912,
+    "encoded_bytes": 248108,
+    "decoded_bytes": 690149,
+    "api": [
+      {
+        "path": "/api/backend/auth/me",
+        "status": 200,
+        "body_bytes": 187,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/planos-biblicos/ativo",
+        "status": 200,
+        "body_bytes": 369,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/planos-biblicos/9e706851-cba4-9dde-1255-d4fbb6499380/dias",
+        "status": 200,
+        "body_bytes": 66332,
+        "encoding": "identity"
+      }
+    ],
+    "script_ms": 12.559000000000001
+  },
+  {
+    "profile": "desktop-local",
+    "repeat": 2,
+    "journey": "historico",
+    "ready_ms": 42.14637500000026,
+    "lcp_ms": 44,
+    "cls": 0,
+    "transfer_bytes": 11962,
+    "encoded_bytes": 186835,
+    "decoded_bytes": 627188,
+    "api": [
+      {
+        "path": "/api/backend/auth/me",
+        "status": 200,
+        "body_bytes": 187,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/planos-biblicos/me/historico",
+        "status": 200,
+        "body_bytes": 636,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/planos-biblicos/00d6c0b7-f611-c55e-7c97-a09a27b6325b/dias",
+        "status": 200,
+        "body_bytes": 5436,
+        "encoding": "identity"
+      }
+    ],
+    "script_ms": 6.119000000000001
+  },
+  {
+    "profile": "desktop-local",
+    "repeat": 2,
+    "journey": "formacoes",
+    "ready_ms": 40.067667000000256,
+    "lcp_ms": 44,
+    "cls": 0.0003487594039351852,
+    "transfer_bytes": 16116,
+    "encoded_bytes": 184312,
+    "decoded_bytes": 622414,
+    "api": [
+      {
+        "path": "/api/backend/auth/me",
+        "status": 200,
+        "body_bytes": 187,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/categorias",
+        "status": 200,
+        "body_bytes": 586,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/conteudos",
+        "status": 200,
+        "body_bytes": 4765,
+        "encoding": "identity"
+      }
+    ],
+    "script_ms": 6.517
+  },
+  {
+    "profile": "desktop-local",
+    "repeat": 2,
+    "journey": "detalhe",
+    "ready_ms": 42.3734170000007,
+    "lcp_ms": 52,
+    "cls": 0,
+    "transfer_bytes": 12102,
+    "encoded_bytes": 180598,
+    "decoded_bytes": 618009,
+    "api": [
+      {
+        "path": "/api/backend/auth/me",
+        "status": 200,
+        "body_bytes": 187,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/conteudos/sp344-item-000001",
+        "status": 200,
+        "body_bytes": 1904,
+        "encoding": "identity"
+      }
+    ],
+    "script_ms": 5.35
+  },
+  {
+    "profile": "desktop-local",
+    "repeat": 2,
+    "journey": "favoritos",
+    "ready_ms": 18.729832999999417,
+    "lcp_ms": 48,
+    "cls": 0,
+    "transfer_bytes": 18335,
+    "encoded_bytes": 186831,
+    "decoded_bytes": 621764,
+    "api": [
+      {
+        "path": "/api/backend/auth/me",
+        "status": 200,
+        "body_bytes": 187,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/favoritos",
+        "status": 200,
+        "body_bytes": 9044,
+        "encoding": "identity"
+      }
+    ],
+    "script_ms": 5.0809999999999995
+  },
+  {
+    "profile": "desktop-local",
+    "repeat": 2,
+    "journey": "dashboard-formacoes",
+    "ready_ms": 28.935417000000598
+  },
+  {
+    "profile": "desktop-local",
+    "repeat": 3,
+    "journey": "dashboard",
+    "ready_ms": 104.48316700000032,
+    "lcp_ms": 104,
+    "cls": 0,
+    "transfer_bytes": 323900,
+    "encoded_bytes": 318200,
+    "decoded_bytes": 768750,
+    "api": [
+      {
+        "path": "/api/backend/auth/me",
+        "status": 200,
+        "body_bytes": 187,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/dashboard/me",
+        "status": 200,
+        "body_bytes": 3655,
+        "encoding": "identity"
+      }
+    ],
+    "script_ms": 24.129
+  },
+  {
+    "profile": "desktop-local",
+    "repeat": 3,
+    "journey": "plano",
+    "ready_ms": 44.71787500000028,
+    "lcp_ms": 48,
+    "cls": 0,
+    "transfer_bytes": 76653,
+    "encoded_bytes": 250046,
+    "decoded_bytes": 696685,
+    "api": [
+      {
+        "path": "/api/backend/auth/me",
+        "status": 200,
+        "body_bytes": 187,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/planos-biblicos/ativo",
+        "status": 200,
+        "body_bytes": 369,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/planos-biblicos/5b1acc3d-cc09-b3bc-1438-a30d4603dbb3/dias",
+        "status": 200,
+        "body_bytes": 66332,
+        "encoding": "identity"
+      }
+    ],
+    "script_ms": 5.099
+  },
+  {
+    "profile": "desktop-local",
+    "repeat": 3,
+    "journey": "cronograma",
+    "ready_ms": 46.821749999999156,
+    "lcp_ms": 52,
+    "cls": 0,
+    "transfer_bytes": 79912,
+    "encoded_bytes": 248108,
+    "decoded_bytes": 690149,
+    "api": [
+      {
+        "path": "/api/backend/auth/me",
+        "status": 200,
+        "body_bytes": 187,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/planos-biblicos/ativo",
+        "status": 200,
+        "body_bytes": 369,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/planos-biblicos/5b1acc3d-cc09-b3bc-1438-a30d4603dbb3/dias",
+        "status": 200,
+        "body_bytes": 66332,
+        "encoding": "identity"
+      }
+    ],
+    "script_ms": 13.336
+  },
+  {
+    "profile": "desktop-local",
+    "repeat": 3,
+    "journey": "historico",
+    "ready_ms": 42.911833000000115,
+    "lcp_ms": 44,
+    "cls": 0,
+    "transfer_bytes": 11962,
+    "encoded_bytes": 186835,
+    "decoded_bytes": 627188,
+    "api": [
+      {
+        "path": "/api/backend/auth/me",
+        "status": 200,
+        "body_bytes": 187,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/planos-biblicos/me/historico",
+        "status": 200,
+        "body_bytes": 636,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/planos-biblicos/77636004-d5bf-7f61-a06c-6c39833a7dab/dias",
+        "status": 200,
+        "body_bytes": 5436,
+        "encoding": "identity"
+      }
+    ],
+    "script_ms": 6.208
+  },
+  {
+    "profile": "desktop-local",
+    "repeat": 3,
+    "journey": "formacoes",
+    "ready_ms": 42.519874999999956,
+    "lcp_ms": 48,
+    "cls": 0.0003487594039351852,
+    "transfer_bytes": 16116,
+    "encoded_bytes": 184312,
+    "decoded_bytes": 622414,
+    "api": [
+      {
+        "path": "/api/backend/auth/me",
+        "status": 200,
+        "body_bytes": 187,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/categorias",
+        "status": 200,
+        "body_bytes": 586,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/conteudos",
+        "status": 200,
+        "body_bytes": 4765,
+        "encoding": "identity"
+      }
+    ],
+    "script_ms": 6.891
+  },
+  {
+    "profile": "desktop-local",
+    "repeat": 3,
+    "journey": "detalhe",
+    "ready_ms": 45.27904200000012,
+    "lcp_ms": 52,
+    "cls": 0,
+    "transfer_bytes": 12102,
+    "encoded_bytes": 180598,
+    "decoded_bytes": 618009,
+    "api": [
+      {
+        "path": "/api/backend/auth/me",
+        "status": 200,
+        "body_bytes": 187,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/conteudos/sp344-item-000001",
+        "status": 200,
+        "body_bytes": 1904,
+        "encoding": "identity"
+      }
+    ],
+    "script_ms": 5.275
+  },
+  {
+    "profile": "desktop-local",
+    "repeat": 3,
+    "journey": "favoritos",
+    "ready_ms": 18.77545800000007,
+    "lcp_ms": 44,
+    "cls": 0,
+    "transfer_bytes": 18335,
+    "encoded_bytes": 186831,
+    "decoded_bytes": 621764,
+    "api": [
+      {
+        "path": "/api/backend/auth/me",
+        "status": 200,
+        "body_bytes": 187,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/favoritos",
+        "status": 200,
+        "body_bytes": 9044,
+        "encoding": "identity"
+      }
+    ],
+    "script_ms": 4.921
+  },
+  {
+    "profile": "desktop-local",
+    "repeat": 3,
+    "journey": "dashboard-formacoes",
+    "ready_ms": 16.087666000001263
+  },
+  {
+    "profile": "desktop-limitado",
+    "repeat": 1,
+    "journey": "dashboard",
+    "ready_ms": 2030.4726250000022,
+    "lcp_ms": 1672,
+    "cls": 0,
+    "transfer_bytes": 323900,
+    "encoded_bytes": 318200,
+    "decoded_bytes": 768750,
+    "api": [
+      {
+        "path": "/api/backend/auth/me",
+        "status": 200,
+        "body_bytes": 187,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/dashboard/me",
+        "status": 200,
+        "body_bytes": 3655,
+        "encoding": "identity"
+      }
+    ],
+    "script_ms": 112.106
+  },
+  {
+    "profile": "desktop-limitado",
+    "repeat": 1,
+    "journey": "plano",
+    "ready_ms": 945.9239579999994,
+    "lcp_ms": 828,
+    "cls": 0,
+    "transfer_bytes": 76653,
+    "encoded_bytes": 250046,
+    "decoded_bytes": 696685,
+    "api": [
+      {
+        "path": "/api/backend/auth/me",
+        "status": 200,
+        "body_bytes": 187,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/planos-biblicos/ativo",
+        "status": 200,
+        "body_bytes": 369,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/planos-biblicos/7203eb8c-777b-3615-bc3b-8b21b4039f78/dias",
+        "status": 200,
+        "body_bytes": 66332,
+        "encoding": "identity"
+      }
+    ],
+    "script_ms": 24.264
+  },
+  {
+    "profile": "desktop-limitado",
+    "repeat": 1,
+    "journey": "cronograma",
+    "ready_ms": 935.1331250000003,
+    "lcp_ms": 884,
+    "cls": 0,
+    "transfer_bytes": 79912,
+    "encoded_bytes": 248108,
+    "decoded_bytes": 690149,
+    "api": [
+      {
+        "path": "/api/backend/auth/me",
+        "status": 200,
+        "body_bytes": 187,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/planos-biblicos/ativo",
+        "status": 200,
+        "body_bytes": 369,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/planos-biblicos/7203eb8c-777b-3615-bc3b-8b21b4039f78/dias",
+        "status": 200,
+        "body_bytes": 66332,
+        "encoding": "identity"
+      }
+    ],
+    "script_ms": 64.60499999999999
+  },
+  {
+    "profile": "desktop-limitado",
+    "repeat": 1,
+    "journey": "historico",
+    "ready_ms": 255.04270800000086,
+    "lcp_ms": 504,
+    "cls": 0,
+    "transfer_bytes": 11962,
+    "encoded_bytes": 186835,
+    "decoded_bytes": 627188,
+    "api": [
+      {
+        "path": "/api/backend/auth/me",
+        "status": 200,
+        "body_bytes": 187,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/planos-biblicos/me/historico",
+        "status": 200,
+        "body_bytes": 636,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/planos-biblicos/ebe7dc2a-8a34-0b11-c294-bd1ccb6e2647/dias",
+        "status": 200,
+        "body_bytes": 5436,
+        "encoding": "identity"
+      }
+    ],
+    "script_ms": 29.522
+  },
+  {
+    "profile": "desktop-limitado",
+    "repeat": 1,
+    "journey": "formacoes",
+    "ready_ms": 496.0471249999973,
+    "lcp_ms": 528,
+    "cls": 0.0003487594039351852,
+    "transfer_bytes": 16116,
+    "encoded_bytes": 184312,
+    "decoded_bytes": 622414,
+    "api": [
+      {
+        "path": "/api/backend/auth/me",
+        "status": 200,
+        "body_bytes": 187,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/categorias",
+        "status": 200,
+        "body_bytes": 586,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/conteudos",
+        "status": 200,
+        "body_bytes": 4765,
+        "encoding": "identity"
+      }
+    ],
+    "script_ms": 48.02
+  },
+  {
+    "profile": "desktop-limitado",
+    "repeat": 1,
+    "journey": "detalhe",
+    "ready_ms": 394.6109159999978,
+    "lcp_ms": 400,
+    "cls": 0,
+    "transfer_bytes": 12102,
+    "encoded_bytes": 180598,
+    "decoded_bytes": 618009,
+    "api": [
+      {
+        "path": "/api/backend/auth/me",
+        "status": 200,
+        "body_bytes": 187,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/conteudos/sp344-item-000001",
+        "status": 200,
+        "body_bytes": 1904,
+        "encoding": "identity"
+      }
+    ],
+    "script_ms": 39.745999999999995
+  },
+  {
+    "profile": "desktop-limitado",
+    "repeat": 1,
+    "journey": "favoritos",
+    "ready_ms": 217.11662499999875,
+    "lcp_ms": 512,
+    "cls": 0,
+    "transfer_bytes": 18335,
+    "encoded_bytes": 186831,
+    "decoded_bytes": 621764,
+    "api": [
+      {
+        "path": "/api/backend/auth/me",
+        "status": 200,
+        "body_bytes": 187,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/favoritos",
+        "status": 200,
+        "body_bytes": 9044,
+        "encoding": "identity"
+      }
+    ],
+    "script_ms": 40.573
+  },
+  {
+    "profile": "desktop-limitado",
+    "repeat": 1,
+    "journey": "dashboard-formacoes",
+    "ready_ms": 267.71266599999944
+  },
+  {
+    "profile": "desktop-limitado",
+    "repeat": 2,
+    "journey": "dashboard",
+    "ready_ms": 2032.1387090000026,
+    "lcp_ms": 1956,
+    "cls": 0,
+    "transfer_bytes": 323900,
+    "encoded_bytes": 318200,
+    "decoded_bytes": 768750,
+    "api": [
+      {
+        "path": "/api/backend/auth/me",
+        "status": 200,
+        "body_bytes": 187,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/dashboard/me",
+        "status": 200,
+        "body_bytes": 3655,
+        "encoding": "identity"
+      }
+    ],
+    "script_ms": 211.458
+  },
+  {
+    "profile": "desktop-limitado",
+    "repeat": 2,
+    "journey": "plano",
+    "ready_ms": 1037.4487499999996,
+    "lcp_ms": 892,
+    "cls": 0,
+    "transfer_bytes": 76653,
+    "encoded_bytes": 250046,
+    "decoded_bytes": 696685,
+    "api": [
+      {
+        "path": "/api/backend/auth/me",
+        "status": 200,
+        "body_bytes": 187,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/planos-biblicos/ativo",
+        "status": 200,
+        "body_bytes": 369,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/planos-biblicos/bc8cef28-ea2b-55fa-a1b1-88a24f3b6858/dias",
+        "status": 200,
+        "body_bytes": 66332,
+        "encoding": "identity"
+      }
+    ],
+    "script_ms": 38.063
+  },
+  {
+    "profile": "desktop-limitado",
+    "repeat": 2,
+    "journey": "cronograma",
+    "ready_ms": 974.0644580000007,
+    "lcp_ms": 932,
+    "cls": 0,
+    "transfer_bytes": 79912,
+    "encoded_bytes": 248108,
+    "decoded_bytes": 690149,
+    "api": [
+      {
+        "path": "/api/backend/auth/me",
+        "status": 200,
+        "body_bytes": 187,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/planos-biblicos/ativo",
+        "status": 200,
+        "body_bytes": 369,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/planos-biblicos/bc8cef28-ea2b-55fa-a1b1-88a24f3b6858/dias",
+        "status": 200,
+        "body_bytes": 66332,
+        "encoding": "identity"
+      }
+    ],
+    "script_ms": 103.452
+  },
+  {
+    "profile": "desktop-limitado",
+    "repeat": 2,
+    "journey": "historico",
+    "ready_ms": 383.5795829999988,
+    "lcp_ms": 548,
+    "cls": 0,
+    "transfer_bytes": 11962,
+    "encoded_bytes": 186835,
+    "decoded_bytes": 627188,
+    "api": [
+      {
+        "path": "/api/backend/auth/me",
+        "status": 200,
+        "body_bytes": 187,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/planos-biblicos/me/historico",
+        "status": 200,
+        "body_bytes": 636,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/planos-biblicos/ef9d5f6e-3d42-6c87-6364-7705f545accf/dias",
+        "status": 200,
+        "body_bytes": 5436,
+        "encoding": "identity"
+      }
+    ],
+    "script_ms": 50.742000000000004
+  },
+  {
+    "profile": "desktop-limitado",
+    "repeat": 2,
+    "journey": "formacoes",
+    "ready_ms": 508.5072500000024,
+    "lcp_ms": 552,
+    "cls": 0.0003487594039351852,
+    "transfer_bytes": 16116,
+    "encoded_bytes": 184312,
+    "decoded_bytes": 622414,
+    "api": [
+      {
+        "path": "/api/backend/auth/me",
+        "status": 200,
+        "body_bytes": 187,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/categorias",
+        "status": 200,
+        "body_bytes": 586,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/conteudos",
+        "status": 200,
+        "body_bytes": 4765,
+        "encoding": "identity"
+      }
+    ],
+    "script_ms": 57.096000000000004
+  },
+  {
+    "profile": "desktop-limitado",
+    "repeat": 2,
+    "journey": "detalhe",
+    "ready_ms": 511.5383339999971,
+    "lcp_ms": 464,
+    "cls": 0,
+    "transfer_bytes": 12102,
+    "encoded_bytes": 180598,
+    "decoded_bytes": 618009,
+    "api": [
+      {
+        "path": "/api/backend/auth/me",
+        "status": 200,
+        "body_bytes": 187,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/conteudos/sp344-item-000001",
+        "status": 200,
+        "body_bytes": 1904,
+        "encoding": "identity"
+      }
+    ],
+    "script_ms": 46.938
+  },
+  {
+    "profile": "desktop-limitado",
+    "repeat": 2,
+    "journey": "favoritos",
+    "ready_ms": 220.98024999999325,
+    "lcp_ms": 532,
+    "cls": 0,
+    "transfer_bytes": 18335,
+    "encoded_bytes": 186831,
+    "decoded_bytes": 621764,
+    "api": [
+      {
+        "path": "/api/backend/auth/me",
+        "status": 200,
+        "body_bytes": 187,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/favoritos",
+        "status": 200,
+        "body_bytes": 9044,
+        "encoding": "identity"
+      }
+    ],
+    "script_ms": 44.498999999999995
+  },
+  {
+    "profile": "desktop-limitado",
+    "repeat": 2,
+    "journey": "dashboard-formacoes",
+    "ready_ms": 276.3124590000007
+  },
+  {
+    "profile": "desktop-limitado",
+    "repeat": 3,
+    "journey": "dashboard",
+    "ready_ms": 2054.413042,
+    "lcp_ms": 1936,
+    "cls": 0,
+    "transfer_bytes": 323900,
+    "encoded_bytes": 318200,
+    "decoded_bytes": 768750,
+    "api": [
+      {
+        "path": "/api/backend/auth/me",
+        "status": 200,
+        "body_bytes": 187,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/dashboard/me",
+        "status": 200,
+        "body_bytes": 3655,
+        "encoding": "identity"
+      }
+    ],
+    "script_ms": 206.453
+  },
+  {
+    "profile": "desktop-limitado",
+    "repeat": 3,
+    "journey": "plano",
+    "ready_ms": 1099.0563330000004,
+    "lcp_ms": 900,
+    "cls": 0,
+    "transfer_bytes": 76653,
+    "encoded_bytes": 250046,
+    "decoded_bytes": 696685,
+    "api": [
+      {
+        "path": "/api/backend/auth/me",
+        "status": 200,
+        "body_bytes": 187,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/planos-biblicos/ativo",
+        "status": 200,
+        "body_bytes": 369,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/planos-biblicos/5a081e0c-92bd-97d2-1835-2a935b4c2f1c/dias",
+        "status": 200,
+        "body_bytes": 66332,
+        "encoding": "identity"
+      }
+    ],
+    "script_ms": 43.842
+  },
+  {
+    "profile": "desktop-limitado",
+    "repeat": 3,
+    "journey": "cronograma",
+    "ready_ms": 1020.6024580000012,
+    "lcp_ms": 960,
+    "cls": 0,
+    "transfer_bytes": 79912,
+    "encoded_bytes": 248108,
+    "decoded_bytes": 690149,
+    "api": [
+      {
+        "path": "/api/backend/auth/me",
+        "status": 200,
+        "body_bytes": 187,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/planos-biblicos/ativo",
+        "status": 200,
+        "body_bytes": 369,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/planos-biblicos/5a081e0c-92bd-97d2-1835-2a935b4c2f1c/dias",
+        "status": 200,
+        "body_bytes": 66332,
+        "encoding": "identity"
+      }
+    ],
+    "script_ms": 118.414
+  },
+  {
+    "profile": "desktop-limitado",
+    "repeat": 3,
+    "journey": "historico",
+    "ready_ms": 373.02108299999963,
+    "lcp_ms": 544,
+    "cls": 0,
+    "transfer_bytes": 11962,
+    "encoded_bytes": 186835,
+    "decoded_bytes": 627188,
+    "api": [
+      {
+        "path": "/api/backend/auth/me",
+        "status": 200,
+        "body_bytes": 187,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/planos-biblicos/me/historico",
+        "status": 200,
+        "body_bytes": 636,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/planos-biblicos/3ae8f631-556d-629a-4ceb-00e484497491/dias",
+        "status": 200,
+        "body_bytes": 5436,
+        "encoding": "identity"
+      }
+    ],
+    "script_ms": 40.695
+  },
+  {
+    "profile": "desktop-limitado",
+    "repeat": 3,
+    "journey": "formacoes",
+    "ready_ms": 440.7221669999999,
+    "lcp_ms": 500,
+    "cls": 0.0003487594039351852,
+    "transfer_bytes": 16116,
+    "encoded_bytes": 184312,
+    "decoded_bytes": 622414,
+    "api": [
+      {
+        "path": "/api/backend/auth/me",
+        "status": 200,
+        "body_bytes": 187,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/categorias",
+        "status": 200,
+        "body_bytes": 586,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/conteudos",
+        "status": 200,
+        "body_bytes": 4765,
+        "encoding": "identity"
+      }
+    ],
+    "script_ms": 41.967999999999996
+  },
+  {
+    "profile": "desktop-limitado",
+    "repeat": 3,
+    "journey": "detalhe",
+    "ready_ms": 504.5847500000018,
+    "lcp_ms": 460,
+    "cls": 0,
+    "transfer_bytes": 12102,
+    "encoded_bytes": 180598,
+    "decoded_bytes": 618009,
+    "api": [
+      {
+        "path": "/api/backend/auth/me",
+        "status": 200,
+        "body_bytes": 187,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/conteudos/sp344-item-000001",
+        "status": 200,
+        "body_bytes": 1904,
+        "encoding": "identity"
+      }
+    ],
+    "script_ms": 42.846000000000004
+  },
+  {
+    "profile": "desktop-limitado",
+    "repeat": 3,
+    "journey": "favoritos",
+    "ready_ms": 210.69916699999885,
+    "lcp_ms": 548,
+    "cls": 0,
+    "transfer_bytes": 18335,
+    "encoded_bytes": 186831,
+    "decoded_bytes": 621764,
+    "api": [
+      {
+        "path": "/api/backend/auth/me",
+        "status": 200,
+        "body_bytes": 187,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/favoritos",
+        "status": 200,
+        "body_bytes": 9044,
+        "encoding": "identity"
+      }
+    ],
+    "script_ms": 35.591
+  },
+  {
+    "profile": "desktop-limitado",
+    "repeat": 3,
+    "journey": "dashboard-formacoes",
+    "ready_ms": 193.81304100000125
+  },
+  {
+    "profile": "mobile-limitado",
+    "repeat": 1,
+    "journey": "dashboard",
+    "ready_ms": 2625.7550000000047,
+    "lcp_ms": 2196,
+    "cls": 0,
+    "transfer_bytes": 323900,
+    "encoded_bytes": 318200,
+    "decoded_bytes": 768750,
+    "api": [
+      {
+        "path": "/api/backend/auth/me",
+        "status": 200,
+        "body_bytes": 187,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/dashboard/me",
+        "status": 200,
+        "body_bytes": 3655,
+        "encoding": "identity"
+      }
+    ],
+    "script_ms": 211.82799999999997
+  },
+  {
+    "profile": "mobile-limitado",
+    "repeat": 1,
+    "journey": "plano",
+    "ready_ms": 1619.4724999999962,
+    "lcp_ms": 1168,
+    "cls": 0,
+    "transfer_bytes": 76653,
+    "encoded_bytes": 250046,
+    "decoded_bytes": 696685,
+    "api": [
+      {
+        "path": "/api/backend/auth/me",
+        "status": 200,
+        "body_bytes": 187,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/planos-biblicos/ativo",
+        "status": 200,
+        "body_bytes": 369,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/planos-biblicos/6a5736ed-35bb-45a7-b818-82cca12d4b13/dias",
+        "status": 200,
+        "body_bytes": 66332,
+        "encoding": "identity"
+      }
+    ],
+    "script_ms": 48.754
+  },
+  {
+    "profile": "mobile-limitado",
+    "repeat": 1,
+    "journey": "cronograma",
+    "ready_ms": 1605.5217089999933,
+    "lcp_ms": 1280,
+    "cls": 0,
+    "transfer_bytes": 79912,
+    "encoded_bytes": 248108,
+    "decoded_bytes": 690149,
+    "api": [
+      {
+        "path": "/api/backend/auth/me",
+        "status": 200,
+        "body_bytes": 187,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/planos-biblicos/ativo",
+        "status": 200,
+        "body_bytes": 369,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/planos-biblicos/6a5736ed-35bb-45a7-b818-82cca12d4b13/dias",
+        "status": 200,
+        "body_bytes": 66332,
+        "encoding": "identity"
+      }
+    ],
+    "script_ms": 129.98499999999999
+  },
+  {
+    "profile": "mobile-limitado",
+    "repeat": 1,
+    "journey": "historico",
+    "ready_ms": 486.8049170000013,
+    "lcp_ms": 820,
+    "cls": 0,
+    "transfer_bytes": 11962,
+    "encoded_bytes": 186835,
+    "decoded_bytes": 627188,
+    "api": [
+      {
+        "path": "/api/backend/auth/me",
+        "status": 200,
+        "body_bytes": 187,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/planos-biblicos/me/historico",
+        "status": 200,
+        "body_bytes": 636,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/planos-biblicos/730dba7e-e734-4860-d615-9e5ad3e0c314/dias",
+        "status": 200,
+        "body_bytes": 5436,
+        "encoding": "identity"
+      }
+    ],
+    "script_ms": 54.117
+  },
+  {
+    "profile": "mobile-limitado",
+    "repeat": 1,
+    "journey": "formacoes",
+    "ready_ms": 1084.3673750000016,
+    "lcp_ms": 844,
+    "cls": 0,
+    "transfer_bytes": 16116,
+    "encoded_bytes": 184312,
+    "decoded_bytes": 622414,
+    "api": [
+      {
+        "path": "/api/backend/auth/me",
+        "status": 200,
+        "body_bytes": 187,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/categorias",
+        "status": 200,
+        "body_bytes": 586,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/conteudos",
+        "status": 200,
+        "body_bytes": 4765,
+        "encoding": "identity"
+      }
+    ],
+    "script_ms": 65.788
+  },
+  {
+    "profile": "mobile-limitado",
+    "repeat": 1,
+    "journey": "detalhe",
+    "ready_ms": 1084.0422499999986,
+    "lcp_ms": 664,
+    "cls": 0,
+    "transfer_bytes": 12102,
+    "encoded_bytes": 180598,
+    "decoded_bytes": 618009,
+    "api": [
+      {
+        "path": "/api/backend/auth/me",
+        "status": 200,
+        "body_bytes": 187,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/conteudos/sp344-item-000001",
+        "status": 200,
+        "body_bytes": 1904,
+        "encoding": "identity"
+      }
+    ],
+    "script_ms": 46.588
+  },
+  {
+    "profile": "mobile-limitado",
+    "repeat": 1,
+    "journey": "favoritos",
+    "ready_ms": 295.25720799999544,
+    "lcp_ms": 840,
+    "cls": 0,
+    "transfer_bytes": 18335,
+    "encoded_bytes": 186831,
+    "decoded_bytes": 621764,
+    "api": [
+      {
+        "path": "/api/backend/auth/me",
+        "status": 200,
+        "body_bytes": 187,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/favoritos",
+        "status": 200,
+        "body_bytes": 9044,
+        "encoding": "identity"
+      }
+    ],
+    "script_ms": 51.839999999999996
+  },
+  {
+    "profile": "mobile-limitado",
+    "repeat": 1,
+    "journey": "dashboard-formacoes",
+    "ready_ms": 453.5671249999941
+  },
+  {
+    "profile": "mobile-limitado",
+    "repeat": 2,
+    "journey": "dashboard",
+    "ready_ms": 2226.8193330000067,
+    "lcp_ms": 2228,
+    "cls": 0,
+    "transfer_bytes": 323900,
+    "encoded_bytes": 318200,
+    "decoded_bytes": 768750,
+    "api": [
+      {
+        "path": "/api/backend/auth/me",
+        "status": 200,
+        "body_bytes": 187,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/dashboard/me",
+        "status": 200,
+        "body_bytes": 3655,
+        "encoding": "identity"
+      }
+    ],
+    "script_ms": 220.631
+  },
+  {
+    "profile": "mobile-limitado",
+    "repeat": 2,
+    "journey": "plano",
+    "ready_ms": 1636.8080839999893,
+    "lcp_ms": 1192,
+    "cls": 0,
+    "transfer_bytes": 76653,
+    "encoded_bytes": 250046,
+    "decoded_bytes": 696685,
+    "api": [
+      {
+        "path": "/api/backend/auth/me",
+        "status": 200,
+        "body_bytes": 187,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/planos-biblicos/ativo",
+        "status": 200,
+        "body_bytes": 369,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/planos-biblicos/a93ebf2e-d2f2-375f-92c9-6d0ce5e38501/dias",
+        "status": 200,
+        "body_bytes": 66332,
+        "encoding": "identity"
+      }
+    ],
+    "script_ms": 37.933
+  },
+  {
+    "profile": "mobile-limitado",
+    "repeat": 2,
+    "journey": "cronograma",
+    "ready_ms": 1607.949833999999,
+    "lcp_ms": 1240,
+    "cls": 0,
+    "transfer_bytes": 79912,
+    "encoded_bytes": 248108,
+    "decoded_bytes": 690149,
+    "api": [
+      {
+        "path": "/api/backend/auth/me",
+        "status": 200,
+        "body_bytes": 187,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/planos-biblicos/ativo",
+        "status": 200,
+        "body_bytes": 369,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/planos-biblicos/a93ebf2e-d2f2-375f-92c9-6d0ce5e38501/dias",
+        "status": 200,
+        "body_bytes": 66332,
+        "encoding": "identity"
+      }
+    ],
+    "script_ms": 126.29399999999998
+  },
+  {
+    "profile": "mobile-limitado",
+    "repeat": 2,
+    "journey": "historico",
+    "ready_ms": 493.8807919999963,
+    "lcp_ms": 852,
+    "cls": 0,
+    "transfer_bytes": 11962,
+    "encoded_bytes": 186835,
+    "decoded_bytes": 627188,
+    "api": [
+      {
+        "path": "/api/backend/auth/me",
+        "status": 200,
+        "body_bytes": 187,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/planos-biblicos/me/historico",
+        "status": 200,
+        "body_bytes": 636,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/planos-biblicos/4d98d9f6-4981-15e2-5ded-a1bf327da57b/dias",
+        "status": 200,
+        "body_bytes": 5436,
+        "encoding": "identity"
+      }
+    ],
+    "script_ms": 46.980000000000004
+  },
+  {
+    "profile": "mobile-limitado",
+    "repeat": 2,
+    "journey": "formacoes",
+    "ready_ms": 1079.9232080000074,
+    "lcp_ms": 820,
+    "cls": 0,
+    "transfer_bytes": 16116,
+    "encoded_bytes": 184312,
+    "decoded_bytes": 622414,
+    "api": [
+      {
+        "path": "/api/backend/auth/me",
+        "status": 200,
+        "body_bytes": 187,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/categorias",
+        "status": 200,
+        "body_bytes": 586,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/conteudos",
+        "status": 200,
+        "body_bytes": 4765,
+        "encoding": "identity"
+      }
+    ],
+    "script_ms": 66.451
+  },
+  {
+    "profile": "mobile-limitado",
+    "repeat": 2,
+    "journey": "detalhe",
+    "ready_ms": 1062.2108750000043,
+    "lcp_ms": 632,
+    "cls": 0,
+    "transfer_bytes": 12102,
+    "encoded_bytes": 180598,
+    "decoded_bytes": 618009,
+    "api": [
+      {
+        "path": "/api/backend/auth/me",
+        "status": 200,
+        "body_bytes": 187,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/conteudos/sp344-item-000001",
+        "status": 200,
+        "body_bytes": 1904,
+        "encoding": "identity"
+      }
+    ],
+    "script_ms": 41.763
+  },
+  {
+    "profile": "mobile-limitado",
+    "repeat": 2,
+    "journey": "favoritos",
+    "ready_ms": 277.4560829999973,
+    "lcp_ms": 788,
+    "cls": 0,
+    "transfer_bytes": 18335,
+    "encoded_bytes": 186831,
+    "decoded_bytes": 621764,
+    "api": [
+      {
+        "path": "/api/backend/auth/me",
+        "status": 200,
+        "body_bytes": 187,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/favoritos",
+        "status": 200,
+        "body_bytes": 9044,
+        "encoding": "identity"
+      }
+    ],
+    "script_ms": 41.975
+  },
+  {
+    "profile": "mobile-limitado",
+    "repeat": 2,
+    "journey": "dashboard-formacoes",
+    "ready_ms": 428.98104199999943
+  },
+  {
+    "profile": "mobile-limitado",
+    "repeat": 3,
+    "journey": "dashboard",
+    "ready_ms": 2076.5598749999917,
+    "lcp_ms": 1964,
+    "cls": 0,
+    "transfer_bytes": 323900,
+    "encoded_bytes": 318200,
+    "decoded_bytes": 768750,
+    "api": [
+      {
+        "path": "/api/backend/auth/me",
+        "status": 200,
+        "body_bytes": 187,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/dashboard/me",
+        "status": 200,
+        "body_bytes": 3655,
+        "encoding": "identity"
+      }
+    ],
+    "script_ms": 110.827
+  },
+  {
+    "profile": "mobile-limitado",
+    "repeat": 3,
+    "journey": "plano",
+    "ready_ms": 1547.7787500000122,
+    "lcp_ms": 1120,
+    "cls": 0,
+    "transfer_bytes": 76653,
+    "encoded_bytes": 250046,
+    "decoded_bytes": 696685,
+    "api": [
+      {
+        "path": "/api/backend/auth/me",
+        "status": 200,
+        "body_bytes": 187,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/planos-biblicos/ativo",
+        "status": 200,
+        "body_bytes": 369,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/planos-biblicos/0e378572-2f7d-2d39-7072-a1aa4fbeedb9/dias",
+        "status": 200,
+        "body_bytes": 66332,
+        "encoding": "identity"
+      }
+    ],
+    "script_ms": 28.762
+  },
+  {
+    "profile": "mobile-limitado",
+    "repeat": 3,
+    "journey": "cronograma",
+    "ready_ms": 1554.0728329999984,
+    "lcp_ms": 1196,
+    "cls": 0,
+    "transfer_bytes": 79912,
+    "encoded_bytes": 248108,
+    "decoded_bytes": 690149,
+    "api": [
+      {
+        "path": "/api/backend/auth/me",
+        "status": 200,
+        "body_bytes": 187,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/planos-biblicos/ativo",
+        "status": 200,
+        "body_bytes": 369,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/planos-biblicos/0e378572-2f7d-2d39-7072-a1aa4fbeedb9/dias",
+        "status": 200,
+        "body_bytes": 66332,
+        "encoding": "identity"
+      }
+    ],
+    "script_ms": 93.992
+  },
+  {
+    "profile": "mobile-limitado",
+    "repeat": 3,
+    "journey": "historico",
+    "ready_ms": 465.2314580000093,
+    "lcp_ms": 840,
+    "cls": 0,
+    "transfer_bytes": 11962,
+    "encoded_bytes": 186835,
+    "decoded_bytes": 627188,
+    "api": [
+      {
+        "path": "/api/backend/auth/me",
+        "status": 200,
+        "body_bytes": 187,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/planos-biblicos/me/historico",
+        "status": 200,
+        "body_bytes": 636,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/planos-biblicos/164a73f0-057d-5ffb-c371-9da73ea4f350/dias",
+        "status": 200,
+        "body_bytes": 5436,
+        "encoding": "identity"
+      }
+    ],
+    "script_ms": 48.227
+  },
+  {
+    "profile": "mobile-limitado",
+    "repeat": 3,
+    "journey": "formacoes",
+    "ready_ms": 1056.050166999994,
+    "lcp_ms": 816,
+    "cls": 0,
+    "transfer_bytes": 16116,
+    "encoded_bytes": 184312,
+    "decoded_bytes": 622414,
+    "api": [
+      {
+        "path": "/api/backend/auth/me",
+        "status": 200,
+        "body_bytes": 187,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/categorias",
+        "status": 200,
+        "body_bytes": 586,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/conteudos",
+        "status": 200,
+        "body_bytes": 4765,
+        "encoding": "identity"
+      }
+    ],
+    "script_ms": 52.687999999999995
+  },
+  {
+    "profile": "mobile-limitado",
+    "repeat": 3,
+    "journey": "detalhe",
+    "ready_ms": 1071.0702080000046,
+    "lcp_ms": 644,
+    "cls": 0,
+    "transfer_bytes": 12102,
+    "encoded_bytes": 180598,
+    "decoded_bytes": 618009,
+    "api": [
+      {
+        "path": "/api/backend/auth/me",
+        "status": 200,
+        "body_bytes": 187,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/conteudos/sp344-item-000001",
+        "status": 200,
+        "body_bytes": 1904,
+        "encoding": "identity"
+      }
+    ],
+    "script_ms": 37.534
+  },
+  {
+    "profile": "mobile-limitado",
+    "repeat": 3,
+    "journey": "favoritos",
+    "ready_ms": 223.9587909999973,
+    "lcp_ms": 764,
+    "cls": 0,
+    "transfer_bytes": 18335,
+    "encoded_bytes": 186831,
+    "decoded_bytes": 621764,
+    "api": [
+      {
+        "path": "/api/backend/auth/me",
+        "status": 200,
+        "body_bytes": 187,
+        "encoding": "identity"
+      },
+      {
+        "path": "/api/backend/favoritos",
+        "status": 200,
+        "body_bytes": 9044,
+        "encoding": "identity"
+      }
+    ],
+    "script_ms": 22.264
+  },
+  {
+    "profile": "mobile-limitado",
+    "repeat": 3,
+    "journey": "dashboard-formacoes",
+    "ready_ms": 427.96587500000896
+  }
+]

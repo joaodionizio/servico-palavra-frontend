@@ -1,0 +1,86 @@
+[
+  {
+    "profile": "desktop-local",
+    "repeat": 1,
+    "initial": {
+      "images": 12,
+      "bytes": 1564368,
+      "lcp_ms": 464
+    },
+    "after_scroll": {
+      "images": 12,
+      "bytes": 1564368,
+      "lcp_ms": 464
+    }
+  },
+  {
+    "profile": "desktop-local",
+    "repeat": 2,
+    "initial": {
+      "images": 12,
+      "bytes": 1564368,
+      "lcp_ms": 128
+    },
+    "after_scroll": {
+      "images": 12,
+      "bytes": 1564368,
+      "lcp_ms": 128
+    }
+  },
+  {
+    "profile": "desktop-local",
+    "repeat": 3,
+    "initial": {
+      "images": 12,
+      "bytes": 1564368,
+      "lcp_ms": 112
+    },
+    "after_scroll": {
+      "images": 12,
+      "bytes": 1564368,
+      "lcp_ms": 112
+    }
+  },
+  {
+    "profile": "mobile-limitado",
+    "repeat": 1,
+    "initial": {
+      "images": 12,
+      "bytes": 1564368,
+      "lcp_ms": 5728
+    },
+    "after_scroll": {
+      "images": 12,
+      "bytes": 1564368,
+      "lcp_ms": 5728
+    }
+  },
+  {
+    "profile": "mobile-limitado",
+    "repeat": 2,
+    "initial": {
+      "images": 12,
+      "bytes": 1564368,
+      "lcp_ms": 5728
+    },
+    "after_scroll": {
+      "images": 12,
+      "bytes": 1564368,
+      "lcp_ms": 5728
+    }
+  },
+  {
+    "profile": "mobile-limitado",
+    "repeat": 3,
+    "initial": {
+      "images": 12,
+      "bytes": 1564368,
+      "lcp_ms": 5720
+    },
+    "after_scroll": {
+      "images": 12,
+      "bytes": 1564368,
+      "lcp_ms": 5720
+    }
+  }
+]

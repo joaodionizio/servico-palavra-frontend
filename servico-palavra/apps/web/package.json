@@ -10,8 +10,9 @@
     "lint": "eslint .",
     "test:e2e": "playwright test",
     "test": "npm run test:e2e",
-    "verify": "npm run typecheck && npm run lint && npm run build && npm run test:e2e",
-    "smoke:production": "node scripts/production-smoke.mjs"
+    "verify": "npm run typecheck && npm run lint && npm run test:unit && npm run build && npm run test:e2e",
+    "smoke:production": "node scripts/production-smoke.mjs",
+    "test:unit": "node --test tests/unit/*.test.mjs"
   },
   "dependencies": {
     "next": "16.4.5",
@@ -27,7 +28,8 @@
     "eslint": "9.39.5",
     "eslint-config-next": "16.4.5",
     "tailwindcss": "4.2.1",
-    "typescript": "5.8.3"
+    "typescript": "5.8.3",
+    "axe-core": "4.14.0"
   },
   "overrides": {
     "source-map-js": "1.2.2"

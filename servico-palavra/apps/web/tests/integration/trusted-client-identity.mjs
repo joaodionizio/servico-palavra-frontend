@@ -20,6 +20,7 @@ const password = `LocalA1${randomBytes(12).toString("hex")}`;
 const email = "proxy-integration@example.test";
 const memberEmail = "member-integration@example.test";
 const postgresPort = process.env.SERVICO_PALAVRA_TEST_POSTGRES_PORT;
+const fixtureDatabase = `servico_palavra_proxy_tests_${randomBytes(6).toString("hex")}`;
 if (postgresPort !== undefined) {
   assert.ok(/^\d+$/.test(postgresPort) && Number(postgresPort) > 0 && Number(postgresPort) <= 65535);
 }
@@ -111,12 +112,14 @@ try {
     ASPNETCORE_URLS: direct,
     DATABASE_PROVIDER: postgresPort ? "postgresql" : "sqlite",
     ConnectionStrings__DefaultConnection: postgresPort
-      ? `Host=127.0.0.1;Port=${postgresPort};Database=servico_palavra_proxy_tests;Username=servico_palavra_tests;Password=disposable-content-tests`
+      ? `Host=127.0.0.1;Port=${postgresPort};Database=${fixtureDatabase};Username=servico_palavra_tests;Password=disposable-content-tests`
       : `Data Source=${join(scratch, "api.db")}`,
     INITIAL_ADMIN_EMAIL: email,
     INITIAL_ADMIN_NAME: "Proxy Integration",
     INITIAL_ADMIN_PASSWORD: password,
     RENDER: "true",
+    Maintenance__Mode: "open",
+    Email__PasswordReset__Enabled: "false",
     TrustedClientIdentity__Mode: "required",
     TRUSTED_CLIENT_IDENTITY_KEY: secret,
     RateLimiting__Testing__auth: "2"
@@ -215,10 +218,10 @@ try {
 
   const memberPage = await browser.newPage({ ignoreHTTPSErrors: true });
   await memberPage.goto(`${memberOrigin}/cadastro`);
-  await memberPage.getByPlaceholder("Seu nome").fill("Member Integration");
+  await memberPage.getByLabel("Seu nome").fill("Member Integration");
   await memberPage.locator('input[name="email"]').fill(memberEmail);
-  await memberPage.getByPlaceholder("Crie uma senha").fill(password);
-  await memberPage.getByPlaceholder("Confirme sua senha").fill(password);
+  await memberPage.getByLabel("Crie uma senha").fill(password);
+  await memberPage.getByLabel("Confirme sua senha").fill(password);
   await memberPage.getByRole("button", { name: "Criar conta", exact: true }).click();
   await memberPage.waitForURL(/\/app$/);
   const memberProfile = await memberPage.request.get(`${memberOrigin}/api/backend/auth/me`);
@@ -235,16 +238,40 @@ try {
   await memberPage.goto(`${memberOrigin}/login?redirect=${encodeURIComponent(returnPath)}`);
   coldStart = true;
   await memberPage.getByLabel("Endereço de e-mail").fill(memberEmail);
-  await memberPage.getByLabel("Senha", { exact: true }).fill(password);
+  await memberPage.getByLabel("Sua senha", { exact: true }).fill(password);
   await memberPage.getByRole("button", { name: "Entrar" }).click();
   await memberPage.getByText("Estamos conectando ao servidor.", { exact: true }).waitFor({ timeout: 7_000 });
   await memberPage.waitForURL(`${memberOrigin}${returnPath}`, { timeout: 15_000 });
   assert.equal(loginRequestsDuringColdStart, 1);
   coldStart = false;
 
+  // Reproduce the 3.1 incident class with a real HttpOnly cookie and real
+  // PostgreSQL session. Only this browser GET is replaced by a synthetic 503.
+  let revalidationFailures = 0;
+  let recoveryLoginPosts = 0;
+  memberPage.on("request", (outgoing) => {
+    if (outgoing.method() === "POST" && new URL(outgoing.url()).pathname === "/api/backend/auth/login") recoveryLoginPosts++;
+  });
+  const revalidationRoute = "**/api/backend/auth/me";
+  await memberPage.route(revalidationRoute, async (route) => {
+    revalidationFailures++;
+    await route.fulfill({ status: 503, json: { success: false } });
+  });
+  const protectedDestination = `${memberOrigin}/app/dashboard?origem=continuity#main-content`;
+  await memberPage.goto(protectedDestination);
+  await memberPage.getByRole("heading", { name: "Não foi possível verificar sua sessão" }).waitFor();
+  assert.equal(memberPage.url(), protectedDestination);
+  assert.equal(revalidationFailures, 2);
+  assert.equal(recoveryLoginPosts, 0);
+  await memberPage.unroute(revalidationRoute);
+  await memberPage.getByRole("button", { name: "Tentar novamente" }).click();
+  await memberPage.getByRole("heading", { name: "Olá, Member.", exact: true }).waitFor();
+  assert.equal(memberPage.url(), protectedDestination);
+  assert.equal(recoveryLoginPosts, 0);
+
   const combined = logs.join("");
   assert.ok(!combined.toLowerCase().includes(secret) && !combined.includes(password), "Server logs contain test credentials.");
-  console.log(`Trusted client identity (${postgresPort ? "PostgreSQL" : "SQLite"}): registration, login, logout, separate users, admin authorization, cookies, CSRF, quotas, 429, direct access, and simulated cold start passed.`);
+  console.log(`Trusted client identity (${postgresPort ? "PostgreSQL" : "SQLite"}): registration, login, logout, separate users, admin authorization, cookies, CSRF, quotas, 429, direct access, simulated cold start, and same-cookie revalidation after 503 passed.`);
 } finally {
   await browser?.close();
   await Promise.all(contexts.map((client) => client.dispose()));

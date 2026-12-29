@@ -1,0 +1,11 @@
+{
+  "unavailable": {
+    "/planos-biblicos/me/ativo/resumo": 503,
+    "/auth/me": 503
+  },
+  "session_after_resume": 200,
+  "same_plan": true,
+  "same_progress": true,
+  "same_next": true,
+  "revoked_status": 401
+}

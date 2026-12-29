@@ -1,21 +1,28 @@
 "use client";
 
-import Link from "next/link";
+import { NavigationLink } from "@/components/layout/NavigationLink";
+import { IconButton } from "@/components/ui/IconButton";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { useFocusTrap } from "@/hooks/useFocusTrap";
-import { BrandEyebrow } from "@/components/branding/BrandEyebrow";
+import Image from "next/image";
+import { Icon, type IconName } from "@/components/ui/Icon";
 import { SessionTransitionTimeoutError } from "@/lib/api";
 
-const items = [
-  ["Início", "/app", "⌂"],
-  ["Formações", "/app/formacoes", "◫"],
-  ["Favoritos", "/app/favoritos", "◇"],
-  ["Plano", "/app/plano-biblico", "✦"],
-  ["Cronograma", "/app/cronograma", "◷"],
-  ["Perfil", "/app/perfil", "○"]
+const items: ReadonlyArray<readonly [string, string, IconName]> = [
+  ["Início", "/app", "home"],
+  ["Formações", "/app/formacoes", "library"],
+  ["Plano bíblico", "/app/plano-biblico", "book"],
+  ["Cronograma", "/app/cronograma", "calendar"],
+  ["Favoritos", "/app/favoritos", "heart"],
+  ["Perfil", "/app/perfil", "user"]
 ];
+const mobileItems = [items[0], items[1], items[2], items[4], items[5]];
+
+function initials(name?: string) {
+  return (name?.trim().split(/\s+/).filter(Boolean).slice(0, 2).map(part => part[0]).join("") || "P").toLocaleUpperCase("pt-BR");
+}
 
 const RAIL_STORAGE_KEY = "servico-palavra-rail";
 const RAIL_CHANGE_EVENT = "servico-palavra-rail-change";
@@ -53,6 +60,25 @@ function getRailPreferenceSnapshot() {
   }
 }
 
+const THEME_CHANGE_EVENT = "servico-palavra-theme-change";
+
+function subscribeTheme(onChange: () => void) {
+  window.addEventListener(THEME_CHANGE_EVENT, onChange);
+  window.addEventListener("storage", onChange);
+  return () => {
+    window.removeEventListener(THEME_CHANGE_EVENT, onChange);
+    window.removeEventListener("storage", onChange);
+  };
+}
+
+function getDarkThemeSnapshot() {
+  return document.documentElement.classList.contains("dark");
+}
+
+function getServerThemeSnapshot() {
+  return false;
+}
+
 function getServerRailPreferenceSnapshot() {
   return false;
 }
@@ -62,6 +88,7 @@ export function AppShell({ children, admin = false }: { children: React.ReactNod
   const { signOut, usuario } = useAuth();
   const showAdminLink = admin || hasAdminRole(usuario?.roles);
   const [menuOpen, setMenuOpen] = useState(false);
+  const darkTheme = useSyncExternalStore(subscribeTheme, getDarkThemeSnapshot, getServerThemeSnapshot);
   const railCollapsed = useSyncExternalStore(subscribeRailPreference, getRailPreferenceSnapshot, getServerRailPreferenceSnapshot);
   const [signingOut, setSigningOut] = useState(false);
   const [logoutError, setLogoutError] = useState<string | null>(null);
@@ -139,6 +166,7 @@ export function AppShell({ children, admin = false }: { children: React.ReactNod
   function toggleTheme() {
     const nextDark = !document.documentElement.classList.contains("dark");
     document.documentElement.classList.toggle("dark", nextDark);
+    window.dispatchEvent(new Event(THEME_CHANGE_EVENT));
     try { window.localStorage.setItem("servico-palavra-theme", nextDark ? "dark" : "light"); } catch {}
   }
 
@@ -165,33 +193,34 @@ export function AppShell({ children, admin = false }: { children: React.ReactNod
     window.dispatchEvent(new Event(RAIL_CHANGE_EVENT));
   }
 
+  const activeLabel = admin || pathname.includes("/admin") ? "Admin" :
+    items.find(([, href]) => isActivePath(pathname, href))?.[0] ?? "Serviço da Palavra";
+
   const navigation = (
     <>
       <nav className="app-rail-nav" aria-label={admin ? "Navegação administrativa" : "Navegação principal"}>
         {items.map(([label, href, icon]) => {
           const active = !admin && isActivePath(pathname, href);
+          const displayLabel = label;
           return (
-            <Link key={href} href={href} aria-current={active ? "page" : undefined} className={active ? "active" : ""} onClick={closeMenu}>
-              <span aria-hidden="true">{icon}</span><b>{label}</b>
-            </Link>
+            <NavigationLink key={href} href={href} aria-label={displayLabel} aria-current={active ? "page" : undefined} className={active ? "active" : ""} onClick={closeMenu}>
+              <Icon name={icon} /><b>{displayLabel}</b>
+            </NavigationLink>
           );
         })}
         {showAdminLink && (
-          <Link href="/app/admin/conteudos" className={admin || pathname.includes("/admin") ? "active" : ""} onClick={closeMenu}>
-            <span aria-hidden="true">□</span><b>Admin</b>
-          </Link>
+          <NavigationLink href="/app/admin/conteudos" aria-label="Admin" aria-current={pathname.includes("/admin") ? "page" : undefined} className={admin || pathname.includes("/admin") ? "active" : ""} onClick={closeMenu}>
+            <Icon name="admin" /><b>Admin</b>
+          </NavigationLink>
         )}
       </nav>
       <div className="app-rail-actions">
-        {logoutError && <p role="alert" className="px-3 py-2 text-sm text-red-700 dark:text-red-300">{logoutError}</p>}
-        <button type="button" onClick={toggleTheme} aria-label="Alternar tema">
-          <span aria-hidden="true" className="dark:hidden">◐</span>
-          <span className="dark:hidden">Modo escuro</span>
-          <span aria-hidden="true" className="hidden dark:inline">☀</span>
-          <span className="hidden dark:inline">Modo claro</span>
+        {logoutError && <p role="alert">{logoutError}</p>}
+        <button type="button" onClick={toggleTheme} aria-label={darkTheme ? "Modo claro" : "Modo escuro"}>
+          <Icon name={darkTheme ? "sun" : "moon"} /><span>{darkTheme ? "Modo claro" : "Modo escuro"}</span>
         </button>
         <button type="button" onClick={sair} disabled={signingOut} aria-busy={signingOut}>
-          {signingOut ? <i className="action-orbit rail-spinner" aria-hidden="true" /> : "↗"}
+          {signingOut ? <i className="action-orbit rail-spinner" aria-hidden="true" /> : <Icon name="logout" />}
           <span>{signingOut ? "Saindo..." : "Sair"}</span>
         </button>
       </div>
@@ -199,33 +228,44 @@ export function AppShell({ children, admin = false }: { children: React.ReactNod
   );
 
   return (
-    <div className={`app-experience min-h-screen bg-[#F4F7F8] text-gray-800 dark:bg-[#050505] dark:text-slate-100 ${railCollapsed ? "rail-collapsed" : ""}`}>
-      <header className="app-mobile-header">
-        <Link href="/app" onClick={closeMenu}><BrandEyebrow variant="light" className="text-lg font-black" /></Link>
-        <button
-          type="button"
-          aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
-          aria-expanded={menuOpen}
-          aria-controls="app-navigation-drawer"
-          onClick={() => setMenuOpen((value) => !value)}
-        >
-          {menuOpen ? "×" : "☰"}
-        </button>
+    <div className={`app-experience ${railCollapsed ? "rail-collapsed" : ""}`}>
+      <a className="sp-skip-link" href="#main-content">Ir para o conteúdo</a>
+      <header className="sp-topbar">
+        <div className="sp-topbar-desktop">
+          <IconButton className="sp-rail-toggle" onClick={toggleRail}
+            label={railCollapsed ? "Expandir menu" : "Recolher menu"} icon={railCollapsed ? "›" : "‹"} />
+          <span>{admin ? "Admin Serviço da Palavra" : "Serviço da Palavra"}</span><Icon name="right" /><strong>{activeLabel}</strong></div>
+        <NavigationLink href="/app" className="sp-mobile-brand" onClick={closeMenu}>
+          <Image src="/sentinelas-96.png" width={42} height={35} alt="" unoptimized />
+          <span><small>Sentinelas da Manhã</small><strong>{admin ? "Admin Serviço da Palavra" : "Serviço da Palavra"}</strong></span>
+        </NavigationLink>
+        <div className="sp-topbar-actions">
+          <NavigationLink href="/app/perfil" className="sp-profile-link" onClick={closeMenu}>
+            <span className="sp-profile-name">{usuario?.nome}</span><span className="sp-avatar" aria-hidden="true">{initials(usuario?.nome)}</span><span className="sr-only">Abrir perfil{usuario?.nome ? ` de ${usuario.nome}` : ""}</span>
+          </NavigationLink>
+          <button type="button" className="sp-menu-toggle" aria-label={menuOpen ? "Fechar menu" : "Abrir menu"} aria-expanded={menuOpen} aria-controls="app-navigation-drawer" onClick={() => setMenuOpen(value => !value)}>
+            <Icon name={menuOpen ? "close" : "menu"} />
+          </button>
+        </div>
       </header>
-
       <aside ref={drawerRef} id="app-navigation-drawer" className={`app-rail ${menuOpen ? "open" : ""}`} aria-label="Menu da aplicação">
-        <button type="button" className="app-rail-toggle" onClick={toggleRail} aria-label={railCollapsed ? "Expandir menu" : "Recolher menu"} title={railCollapsed ? "Expandir menu" : "Recolher menu"}>{railCollapsed ? "›" : "‹"}</button>
-        <Link href="/app" className="app-rail-brand" onClick={closeMenu}>
-          <BrandEyebrow variant="onBlue" className="text-xl font-semibold" />
-          <strong>{admin ? "Admin Serviço da Palavra" : "Serviço da Palavra"}</strong>
-        </Link>
-        <div className="app-rail-art" aria-hidden="true"><i /><i /><i /></div>
+        <button className="sp-drawer-close" type="button" aria-label="Fechar menu" onClick={closeMenu}><Icon name="close" /></button>
+        <NavigationLink href="/app" className="app-rail-brand" onClick={closeMenu}>
+          <Image src="/sentinelas-96.png" width={48} height={40} alt="" unoptimized />
+          <span><small>Sentinelas da Manhã</small><strong>{admin ? "Admin Serviço da Palavra" : "Serviço da Palavra"}</strong></span>
+        </NavigationLink>
         {navigation}
       </aside>
-
       {menuOpen && <button className="app-menu-backdrop" aria-label="Fechar menu" tabIndex={-1} onClick={closeMenu} />}
-
-      <main ref={mainRef} className="app-main" id="main-content"><div className="animate-fade-in">{children}</div></main>
+      <main ref={mainRef} className="app-main" id="main-content" tabIndex={-1}><div>{children}</div></main>
+      <nav className="sp-bottom-nav" aria-label="Navegação rápida" hidden={menuOpen}>
+        {mobileItems.map(([label, href, icon]) => {
+          const active = !admin && isActivePath(pathname, href);
+          return <NavigationLink key={href} href={href} aria-label={label} aria-current={active ? "page" : undefined} onClick={closeMenu}>
+            <Icon name={icon} /><span>{label}</span>
+          </NavigationLink>;
+        })}
+      </nav>
     </div>
   );
 }

@@ -95,7 +95,7 @@ export function PlanSetupForm({ mode = "create", onSubmit, submitLabel }: PlanSe
 
   return (
     <Card className="rounded-[2rem] p-8 md:p-12">
-      <p className="text-sm font-bold uppercase tracking-wider text-[#FFCC00]">Plano bíblico</p>
+      <p className="text-sm font-bold uppercase tracking-wider text-[var(--sp-auth-text-gold)]">Plano bíblico</p>
       <h2 className="mt-3 max-w-3xl text-3xl font-black tracking-[-.035em] text-[#004B87] md:text-5xl">Escolha em quanto tempo deseja concluir a leitura da Bíblia</h2>
       <p className="mt-2 text-gray-500">Você pode usar uma duração pronta ou definir seu próprio tempo em meses ou anos.</p>
       <form className="mt-6" onSubmit={handleSubmit}>
@@ -105,9 +105,8 @@ export function PlanSetupForm({ mode = "create", onSubmit, submitLabel }: PlanSe
               key={value}
               type="button"
               onClick={() => selectDuration(value)}
-              className={`rounded-xl border px-4 py-4 text-sm font-bold transition-all hover:-translate-y-0.5 ${
-                duracao === value ? "border-[#FFCC00] bg-yellow-50 text-[#004B87] shadow-sm" : "border-gray-100 bg-white text-gray-500 hover:bg-blue-50 hover:text-[#004B87]"
-              }`}
+              aria-pressed={duracao === value}
+              className="ui-choice text-sm"
             >
               {label}
             </button>
@@ -123,11 +122,7 @@ export function PlanSetupForm({ mode = "create", onSubmit, submitLabel }: PlanSe
                   type="button"
                   onClick={() => setUnidadePersonalizada(unidade)}
                   aria-pressed={unidadePersonalizada === unidade}
-                  className={`rounded-xl border px-5 py-3 text-sm font-bold transition-all ${
-                    unidadePersonalizada === unidade
-                      ? "border-[#FFCC00] bg-yellow-50 text-[#004B87] shadow-sm"
-                      : "border-gray-100 bg-white text-gray-500 hover:bg-blue-50 hover:text-[#004B87]"
-                  }`}
+                  className="ui-choice text-sm"
                 >
                   {unidade === "meses" ? "Meses" : "Anos"}
                 </button>
@@ -152,18 +147,16 @@ export function PlanSetupForm({ mode = "create", onSubmit, submitLabel }: PlanSe
             <button
               type="button"
               onClick={() => setManterProgresso(true)}
-              className={`rounded-xl border px-5 py-4 text-left font-bold shadow-sm ${
-                manterProgresso ? "border-[#FFCC00] bg-yellow-50 text-[#004B87]" : "border-gray-100 bg-white text-gray-500 transition-all hover:bg-blue-50 hover:text-[#004B87]"
-              }`}
+              aria-pressed={manterProgresso}
+              className="ui-choice text-left"
             >
               Continuar de onde parei
             </button>
             <button
               type="button"
               onClick={() => setManterProgresso(false)}
-              className={`rounded-xl border px-5 py-4 text-left font-bold shadow-sm ${
-                !manterProgresso ? "border-[#FFCC00] bg-yellow-50 text-[#004B87]" : "border-gray-100 bg-white text-gray-500 transition-all hover:bg-blue-50 hover:text-[#004B87]"
-              }`}
+              aria-pressed={!manterProgresso}
+              className="ui-choice text-left"
             >
               Recomeçar do início
             </button>

@@ -1,10 +1,11 @@
 "use client";
 
-import { useCallback, useMemo, useRef, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
-import { useFocusTrap } from "@/hooks/useFocusTrap";
+import { Modal } from "@/components/ui/Modal";
+import { Icon } from "@/components/ui/Icon";
 import type { DiaPlanoBiblico } from "@/types/planoBiblico";
 
 type MonthlyScheduleProps = {
@@ -48,29 +49,32 @@ function normalizeText(value: string) {
   return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 }
 
-function hasBook(text: string, book: string) {
-  return new RegExp(`(^|[^a-z0-9])${book.replace(/\s+/g, "\\s+")}([^a-z0-9]|$)`).test(text);
-}
-
-function getReadingGroups(reading: string) {
-  const text = normalizeText(reading);
-  const groups = new Set<string>();
-
-  for (const [group, books] of BOOK_GROUPS) {
-    if (books.some((book) => hasBook(text, book))) {
-      groups.add(group);
-    }
-  }
-
-  return groups;
-}
+// As alternativas são nomes fixos de livros. Preserve os limites de palavra
+// para distinguir, por exemplo, Jó de João e Eclesiastes de Eclesiástico.
+const groupPatterns = BOOK_GROUPS.map(([group, books]) => ({
+  group,
+  pattern: new RegExp(`(^|[^a-z0-9])(?:${books.map(book => book.replace(/\s+/g, "\\s+")).join("|")})([^a-z0-9]|$)`)
+}));
 
 function inferPhase(dias: DiaPlanoBiblico[]) {
   const groups = new Set<string>();
 
   for (const dia of dias) {
-    for (const group of getReadingGroups(dia.leitura)) {
-      groups.add(group);
+    const text = normalizeText(dia.leitura);
+    for (const { group, pattern } of groupPatterns) {
+      if (!groups.has(group) && pattern.test(text)) groups.add(group);
+    }
+  }
+
+  // A classificação pastoral prioriza os livros reconhecidos pelo cronograma.
+  // João e Salmos isolados também precisam de uma classificação legível.
+  if (groups.size === 0) {
+    for (const dia of dias) {
+      for (const reference of dia.leitura.split(/[;,]/)) {
+        const book = normalizeText(reference.trim()).replace(/\s+\d+.*$/, "");
+        if (book === "joao") groups.add("Evangelhos");
+        if (book === "salmos" || book === "salmo") groups.add("Sapienciais");
+      }
     }
   }
 
@@ -125,20 +129,23 @@ function groupByMonth(dias: DiaPlanoBiblico[]) {
 
   for (const dia of dias) {
     const mes = dia.mes ?? Math.max(1, Math.ceil(dia.dia / 30));
-    groups.set(mes, [...(groups.get(mes) ?? []), dia]);
+    const days = groups.get(mes);
+    if (days) days.push(dia);
+    else groups.set(mes, [dia]);
   }
 
   return Array.from(groups.entries())
     .sort(([a], [b]) => a - b)
     .map(([mes, groupDias]): MonthGroup => {
       const sorted = [...groupDias].sort((a, b) => a.dia - b.dia);
+      const concluidos = sorted.filter(dia => dia.status === "concluido").length;
       return {
         mes,
         dias: sorted,
-        concluidos: sorted.filter((dia) => dia.status === "concluido").length,
+        concluidos,
         fase: inferPhase(sorted),
         resumo: getMonthSummary(sorted),
-        status: getMonthStatus(sorted.filter((dia) => dia.status === "concluido").length, sorted.length)
+        status: getMonthStatus(concluidos, sorted.length)
       };
     });
 }
@@ -154,17 +161,7 @@ function groupIntoSections(groups: MonthGroup[]) {
 }
 
 function getDominantPhase(groups: MonthGroup[]) {
-  const sectionGroups = new Set<string>();
-
-  for (const group of groups) {
-    for (const dia of group.dias) {
-      for (const pastoralGroup of getReadingGroups(dia.leitura)) {
-        sectionGroups.add(pastoralGroup);
-      }
-    }
-  }
-
-  return formatPhaseLabel(GROUP_PRIORITY.filter((group) => sectionGroups.has(group)));
+  return inferPhase(groups.flatMap(group => group.dias));
 }
 
 function getStatusLabel(status: MonthGroup["status"]) {
@@ -181,18 +178,14 @@ function getStatusLabel(status: MonthGroup["status"]) {
 
 export function MonthlySchedule({ dias, onToggleDay, pendingDayId }: MonthlyScheduleProps) {
   const groups = useMemo(() => groupByMonth(dias), [dias]);
-  const sections = useMemo(() => groupIntoSections(groups), [groups]);
+  const sections = useMemo(() => groupIntoSections(groups).map(section => ({
+    section, phase: getDominantPhase(section)
+  })), [groups]);
   const [selectedMonthNumber, setSelectedMonthNumber] = useState<number | null>(null);
-  const dialogRef = useRef<HTMLElement>(null);
+  const [collapsedSections, setCollapsedSections] = useState<number[]>([]);
   const closeMonth = useCallback(() => setSelectedMonthNumber(null), []);
   const selectedMonth = groups.find((group) => group.mes === selectedMonthNumber) ?? null;
 
-  useFocusTrap({
-    active: selectedMonth !== null,
-    containerRef: dialogRef,
-    onEscape: closeMonth,
-    initialFocusSelector: "[data-dialog-close='true']"
-  });
 
   if (dias.length === 0) {
     return <Card className="text-gray-500 dark:text-slate-300">Nenhuma leitura foi gerada para este plano.</Card>;
@@ -201,19 +194,28 @@ export function MonthlySchedule({ dias, onToggleDay, pendingDayId }: MonthlySche
   return (
     <>
       <div className="space-y-9 sm:space-y-12 lg:space-y-14">
-        {sections.map((section) => {
+        {sections.map(({ section, phase }) => {
           const firstMonth = section[0]?.mes ?? 1;
           const lastMonth = section[section.length - 1]?.mes ?? firstMonth;
-          const title = `Meses ${firstMonth} ao ${lastMonth}: ${getDominantPhase(section)}`;
+          const title = `Meses ${firstMonth} ao ${lastMonth}: ${phase}`;
 
+          const collapsed = collapsedSections.includes(firstMonth) || (firstMonth !== 1 && !collapsedSections.includes(-firstMonth));
           return (
-            <section key={`${firstMonth}-${lastMonth}`} className="space-y-5 sm:space-y-8">
-              <div className="grid items-center gap-4 md:grid-cols-[1fr_auto_1fr]">
+            <section key={`${firstMonth}-${lastMonth}`} className="sp-month-section space-y-5 sm:space-y-8" data-collapsed={collapsed}>
+              <button type="button" className="sp-month-toggle" aria-expanded={!collapsed} aria-controls={`month-section-${firstMonth}`}
+                onClick={() => setCollapsedSections(previous => {
+                  const marker = firstMonth === 1 ? firstMonth : -firstMonth;
+                  return previous.includes(marker) ? previous.filter(item => item !== marker) : [...previous, marker];
+                })}>
+                <span><strong>Meses {firstMonth} ao {lastMonth}</strong><small>{phase}</small></span>
+                <Icon name="down" />
+              </button>
+              <div className="sp-month-title grid items-center gap-4 md:grid-cols-[1fr_auto_1fr]">
                 <div className="hidden h-px bg-[#FFCC00] md:block" />
                 <h2 className="break-words text-center text-xl font-black uppercase tracking-wider text-[var(--sp-brand)] sm:text-2xl md:text-3xl md:tracking-widest dark:text-sky-100">{title}</h2>
                 <div className="hidden h-px bg-[#FFCC00] md:block" />
               </div>
-              <div className="grid gap-4 sm:gap-6 md:grid-cols-2 xl:grid-cols-3">
+              <div id={`month-section-${firstMonth}`} className="sp-month-grid grid gap-4 sm:gap-6 md:grid-cols-2 xl:grid-cols-3">
                 {section.map((group) => (
                   <button
                     key={group.mes}
@@ -225,7 +227,7 @@ export function MonthlySchedule({ dias, onToggleDay, pendingDayId }: MonthlySche
                     <div className="flex items-start justify-between gap-4">
                       <div className="min-w-0">
                         <p className="text-lg font-black uppercase tracking-wider text-[var(--sp-brand)] sm:text-xl dark:text-sky-100">Mês {group.mes}</p>
-                        <p className="mt-2 break-words text-sm font-bold uppercase tracking-wider text-[#C99600] dark:text-[#FFCC00]">{group.fase}</p>
+                        <p className="mt-2 break-words text-sm font-bold uppercase tracking-wider text-[var(--sp-auth-text-gold)]">{group.fase}</p>
                       </div>
                       <span className="mt-1 h-3 w-3 shrink-0 rotate-45 bg-[#FFCC00]" aria-hidden />
                     </div>
@@ -247,20 +249,12 @@ export function MonthlySchedule({ dias, onToggleDay, pendingDayId }: MonthlySche
       </div>
 
       {selectedMonth && (
-        <div className="fixed inset-0 z-50 grid place-items-center bg-[#003366]/55 px-3 py-5 backdrop-blur-sm sm:px-4 sm:py-8" onClick={closeMonth}>
-          <section
-            ref={dialogRef}
-            className="max-h-[90vh] w-full max-w-4xl overflow-hidden rounded-[var(--sp-radius-card)] border border-slate-200 bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-950"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="month-schedule-title"
-            aria-describedby="month-schedule-description"
-            onClick={(event) => event.stopPropagation()}
-          >
+        <Modal labelledBy="month-schedule-title" describedBy="month-schedule-description" onClose={closeMonth} initialFocusSelector="[data-dialog-close='true']">
+          <div>
             <div className="border-b border-gray-100 p-5 sm:p-6 md:p-8 dark:border-slate-800">
               <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                 <div className="min-w-0">
-                  <p className="text-sm font-bold uppercase tracking-widest text-[#C99600] dark:text-[#FFCC00]">Mês {selectedMonth.mes}</p>
+                  <p className="text-sm font-bold uppercase tracking-widest text-[var(--sp-auth-text-gold)]">Mês {selectedMonth.mes}</p>
                   <h2 id="month-schedule-title" className="mt-2 break-words text-2xl font-black text-[var(--sp-brand)] sm:text-3xl dark:text-sky-100">
                     {selectedMonth.fase}
                   </h2>
@@ -277,12 +271,12 @@ export function MonthlySchedule({ dias, onToggleDay, pendingDayId }: MonthlySche
                 </span>
               </div>
             </div>
-            <div className="max-h-[58vh] overflow-y-auto">
+            <div>
               {selectedMonth.dias.map((dia) => (
                 <div key={dia.id} className="grid gap-3 border-b border-gray-100 p-4 sm:p-5 last:border-0 md:grid-cols-[120px_1fr_170px] md:items-center dark:border-slate-800">
                   <div>
                     <strong className="text-[var(--sp-brand)] dark:text-sky-100">Dia {dia.dia}</strong>
-                    {(dia.dataPrevista ?? dia.data) && <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-gray-400 dark:text-slate-400">{dia.dataPrevista ?? dia.data}</p>}
+                    {(dia.dataPrevista ?? dia.data) && <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-[var(--sp-text-muted)]">{dia.dataPrevista ?? dia.data}</p>}
                   </div>
                   <span className="break-words text-gray-500 dark:text-slate-300">{dia.leitura}</span>
                   <div className="flex flex-wrap items-center gap-2 md:justify-end">
@@ -292,6 +286,7 @@ export function MonthlySchedule({ dias, onToggleDay, pendingDayId }: MonthlySche
                         className="px-3 py-2"
                         variant={dia.status === "concluido" ? "secondary" : "ghost"}
                         onClick={() => onToggleDay(dia)}
+                        disabled={Boolean(pendingDayId)}
                         loading={pendingDayId === dia.id}
                         loadingLabel="Salvando"
                       >
@@ -302,8 +297,8 @@ export function MonthlySchedule({ dias, onToggleDay, pendingDayId }: MonthlySche
                 </div>
               ))}
             </div>
-          </section>
-        </div>
+          </div>
+        </Modal>
       )}
     </>
   );

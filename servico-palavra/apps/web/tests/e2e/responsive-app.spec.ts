@@ -125,6 +125,7 @@ async function mockApi(page: Page) {
   await page.route("**/mock-api/**", async (route) => {
     const request = route.request();
     const path = new URL(request.url()).pathname;
+    if (/\/api\/planos-biblicos\/me\/ativo\/(resumo|cronograma)$/.test(path)) return route.fulfill({ status: 404 });
 
     if (path.endsWith("/api/auth/csrf")) {
       return json(route, { success: true, data: { token: "test-csrf-token" } });
@@ -189,10 +190,10 @@ async function signIn(page: Page) {
   await mockApi(page);
   await page.goto("/login");
   await page.getByLabel("Endereço de e-mail").fill("teste@example.com");
-  await page.getByPlaceholder("Sua senha").fill("senha-teste");
+  await page.getByLabel("Sua senha", { exact: true }).fill("senha-teste");
   await page.getByRole("button", { name: "Entrar" }).click();
   await expect(page).toHaveURL(/\/app(?:$|[/?#])/, { timeout: 10_000 });
-  await expect(page.getByRole("heading", { name: "Sua jornada de formação" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /^Olá, / })).toBeVisible();
 }
 
 async function expectNoHorizontalOverflow(page: Page) {
@@ -219,7 +220,7 @@ for (const viewport of viewports) {
     await page.setViewportSize(viewport);
     await signIn(page);
 
-    await expect(page.getByRole("heading", { name: "Sua jornada de formação" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: /^Olá, / })).toBeVisible();
     await expect(page.getByText("Formação bíblica com um título propositalmente longo", { exact: false }).first()).toBeVisible();
     await expectNoHorizontalOverflow(page);
 
@@ -264,7 +265,7 @@ for (const viewport of viewports) {
     await signIn(page);
     await page.goto("/app/plano-biblico");
 
-    await expect(page.getByText("Leitura do dia 1", { exact: true })).toBeVisible();
+    await expect(page.getByText(/Leitura do dia \d+/)).toBeVisible();
     await expect(page.getByRole("button", { name: "Marcar como concluído" })).toBeVisible();
     await expect(page.getByText("Gênesis 1–3", { exact: false }).first()).toBeVisible();
     await expectNoHorizontalOverflow(page);

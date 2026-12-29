@@ -73,6 +73,7 @@ async function mockApi(page: Page) {
   await page.route("**/mock-api/**", async (route) => {
     const request = route.request();
     const path = new URL(request.url()).pathname;
+    if (/\/api\/planos-biblicos\/me\/ativo\/(resumo|cronograma)$/.test(path)) return route.fulfill({ status: 404 });
 
     if (path.endsWith("/api/auth/csrf")) return json(route, { success: true, data: { token: "test-csrf-token" } });
     if (path.endsWith("/api/auth/login") && request.method() === "POST") return json(route, { success: true, data: { usuario } });
@@ -100,7 +101,7 @@ async function signIn(page: Page, theme: "light" | "dark") {
   await mockApi(page);
   await page.goto("/login");
   await page.getByLabel("Endereço de e-mail").fill("teste@example.com");
-  await page.getByPlaceholder("Sua senha").fill("senha-teste");
+  await page.getByLabel("Sua senha", { exact: true }).fill("senha-teste");
   await page.getByRole("button", { name: "Entrar" }).click();
   await expect(page).toHaveURL(/\/app(?:$|[/?#])/, { timeout: 10_000 });
   await expect(page.locator("html")).toHaveClass(theme === "dark" ? /dark/ : /^(?!.*\bdark\b)/);
@@ -163,7 +164,7 @@ for (const theme of ["light", "dark"] as const) {
     expect(contrastRatio(parseRgb(headingColors.foreground), parseRgb(headingColors.background))).toBeGreaterThanOrEqual(4.5);
 
     await page.goto("/app/plano-biblico");
-    await expect(page.getByText("Leitura do dia 1", { exact: true })).toBeVisible();
+    await expect(page.getByText(/Leitura do dia \d+/)).toBeVisible();
     await expectReadable(page.getByRole("button", { name: "Marcar como concluído" }));
   });
 }

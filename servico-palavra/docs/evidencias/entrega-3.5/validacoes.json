@@ -1,0 +1,25 @@
+{
+  "typecheck": "aprovado",
+  "lint": {
+    "errors": 0,
+    "warnings": 3
+  },
+  "build_producao": "aprovado",
+  "e2e_recuperacao_habilitada_local": {
+    "passed": 207,
+    "failed": 0
+  },
+  "e2e_recuperacao_desabilitada": {
+    "passed": 1,
+    "failed": 0
+  },
+  "npm_audit": {
+    "total_vulnerabilities": 0
+  },
+  "gitleaks": {
+    "findings": 0,
+    "scope": "diff e arquivos textuais novos"
+  },
+  "integracao": "integracao.jsonl",
+  "observacao": "E2E em Chromium, webpack, um worker, cópia local isolada."
+}
