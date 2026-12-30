@@ -14,7 +14,7 @@ Os critérios de aceitação incluem continuidade e revogação de sessão, isol
 
 O typecheck, o lint e o build de produção passaram com recuperação desabilitada. O lint conserva três avisos de imagens nativas. A suíte Chromium aprovou 208 testes e o cenário adicional de recuperação desabilitada. A integração local real com Next, API e PostgreSQL verificou 503, recuperação manual, logout e revogação.
 
-A comparação intercalada de builds de produção inicial e final consta no [relatório do backend](../../../servico-palavra-backend/docs/ENTREGA-3.8.md) e nos [dados de navegação](../../../servico-palavra-backend/docs/evidencias/entrega-3.8/navegacao-browser.json). Os viewports de 1440×900 e 390×844 não apresentaram overflow horizontal nas páginas medidas. A navegação de dashboard para formações teve amostras mais lentas na versão final, especialmente em mobile. A amostra pequena exige nova medição representativa antes de atribuir causa.
+A comparação intercalada de builds de produção inicial e final consta no [relatório do backend](https://github.com/joaodionizio/servico-palavra-backend/blob/main/docs/ENTREGA-3.8.md) e nos [dados de navegação](https://github.com/joaodionizio/servico-palavra-backend/blob/main/docs/evidencias/entrega-3.8/navegacao-browser.json). Os viewports de 1440×900 e 390×844 não apresentaram overflow horizontal nas páginas medidas. A navegação de dashboard para formações teve amostras mais lentas na versão final, especialmente em mobile. A amostra pequena exige nova medição representativa antes de atribuir causa.
 
 ## Recomendações para a Entrega 4
 

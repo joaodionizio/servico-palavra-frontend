@@ -1,14 +1,54 @@
-# Serviço da Palavra · V14 · Frontend
+# Serviço da Palavra — Frontend
 
-[Aplicação pública](https://app-servico-da-palavra.vercel.app/login) · [Notas da V14](CHANGELOG.md) · [Operação e homologação](servico-palavra/docs/V14.md) · [Roadmap](servico-palavra/docs/ROADMAP.md) · [Release v14](https://github.com/joaodionizio/servico-palavra-frontend/releases/tag/v14)
+> Plataforma full-stack de formação bíblica, espiritual e pastoral, com usuários reais e versão V14 em produção.
 
-A aplicação reúne formações, favoritos e leitura bíblica no mesmo painel. A V14 está publicada. Para usar o serviço, entre com a conta da aplicação ou escolha **Criar conta**. A Vercel não exige identificação no endereço de produção. A recuperação de senha está desligada e o login omite a ação e a legenda enquanto o recurso estiver inativo.
+[**Backend .NET**](https://github.com/joaodionizio/servico-palavra-backend) · [**Release v14**](https://github.com/joaodionizio/servico-palavra-frontend/releases/tag/v14) · [CI](https://github.com/joaodionizio/servico-palavra-frontend/actions)
+
+A aplicação atende usuários reais; o endereço de produção não é divulgado nesta documentação de portfólio.
+
+## Visão do projeto
+
+O Serviço da Palavra reúne acompanhamento formativo e um plano bíblico individual em uma aplicação web responsiva. A V14 modernizou a interface sem substituir a identidade institucional nem interromper a evolução dos contratos existentes. O frontend possui experiência adaptada a celular, tablet e desktop, temas claro e escuro, navegação contextual e estados de carregamento, erro e sucesso.
+
+| Camada | Tecnologia |
+|---|---|
+| Interface | Next.js 16 · React 19 · TypeScript |
+| Estilo | Tailwind CSS 4 |
+| Testes | Playwright · Node test runner · axe-core |
+| Integração | API REST em ASP.NET Core, proxy de mesma origem |
+| Entrega | GitHub Actions · Vercel |
+
+## Funcionalidades
+
+- Autenticação e perfil com sessões mantidas por cookies HttpOnly.
+- Dashboard, busca e filtros de formações, materiais, favoritos e progresso.
+- Plano bíblico personalizado, calendário adaptativo, cronograma e histórico de leitura.
+- Administração de conteúdos e categorias, com autorização validada pela API.
+- Layout responsivo, iconografia consistente, microinterações e suporte à preferência de movimento reduzido.
+
+## Engenharia em destaque
+
+- **Integração segura:** proxy de mesma origem mantém a comunicação autenticada no domínio da aplicação; escritas usam antiforgery (CSRF). A API valida autorização e titularidade.
+- **Compatibilidade:** o cliente usa os contratos agregados do plano com fallback para versões anteriores da API, permitindo uma transição controlada.
+- **Performance:** imagens responsivas em AVIF/WebP, fontes locais e carregamento progressivo. O conteúdo personalizado não é compartilhado em cache público.
+- **Qualidade:** verificação de tipos, lint, build, testes unitários e E2E em CI, incluindo a configuração com recuperação de senha desativada.
+
+## Resultados da V14
+
+| Evidência | Resultado registrado |
+|---|---|
+| Testes em CI | 315 E2E com API simulada + 5 cenários com recuperação desabilitada |
+| Login publicado | LCP de 692–832 ms na primeira navegação em três larguras no ensaio de homologação |
+| Cronograma | Compatibilidade verificada entre versões do frontend e backend |
+| Revisão operacional | Backup cifrado restaurado em PostgreSQL isolado; validação dos dois perfis em produção |
+
+Os tempos de LCP são amostras pontuais de laboratório em ambiente hospedado, não métricas de campo. A homologação física móvel e alguns cenários de escrita em produção permanecem como trabalho futuro. Consulte o [relatório da V14](servico-palavra/docs/V14.md) e o [changelog](CHANGELOG.md).
 
 ## Navegação
 
 | Perfil | Percurso | O que conferir |
 |---|---|---|
-| Visitante | [Login](https://app-servico-da-palavra.vercel.app/login) e [cadastro](https://app-servico-da-palavra.vercel.app/cadastro) | Campos, retorno ao login e foco. Não compartilhar links com dados de autenticação. |
+| Visitante | Login e cadastro | Campos, retorno ao login e foco. Não compartilhar links com dados de autenticação. |
 | Usuário | Início → Formações → detalhe → Favoritos | Retomada, filtros, progresso e estado vazio por titular. |
 | Usuário | Plano bíblico → Cronograma → Histórico | Datas, capítulos, registro da leitura e planos anteriores. Reajuste exige decisão do titular. |
 | Usuário | Perfil e tema | Identidade da sessão, teclado, contraste e preferência visual. |
@@ -33,7 +73,7 @@ npm run lint
 npm --prefix servico-palavra/apps/web run test:unit
 npm run build
 npm run test:e2e
-PRODUCTION_BASE_URL=https://app-servico-da-palavra.vercel.app npm run smoke:production
+PRODUCTION_BASE_URL="$URL_PUBLICA_AUTORIZADA" npm run smoke:production
 ```
 
 Execute os testes de escrita em loopback descartável. O último comando verifica o domínio publicado, as páginas públicas, os cabeçalhos e o proxy sem cadastro. Consulte os dois perfis de compilação em [verify.yml](.github/workflows/verify.yml). No build otimizado do Next.js 16, a opção de desenvolvimento não ativa a recuperação.
